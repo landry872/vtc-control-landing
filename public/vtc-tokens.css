@@ -1,0 +1,131 @@
+/* VTC Control — UI Kit v1 · design tokens
+   Derived from the live landing (Nov 2026), consolidated for the redesign. */
+:root {
+  /* Primary — Bleu VTC (base #2554AE, the site's main brand blue) */
+  --vtc-primary-50: #EEF3FB;
+  --vtc-primary-100: #DDE7F7;
+  --vtc-primary-200: #BACDEE;
+  --vtc-primary-300: #8DABE0;
+  --vtc-primary-400: #5A82CB;
+  --vtc-primary-500: #2554AE;
+  --vtc-primary-600: #1F4896;
+  --vtc-primary-700: #193B7C;
+  --vtc-primary-800: #132F63;
+  --vtc-primary-900: #0E234A;
+  --vtc-primary-950: #0A1A38;
+
+  /* Accent — Jaune Signal (CTA) */
+  --vtc-accent-50: #FEFCE8;
+  --vtc-accent-100: #FEF9C3;
+  --vtc-accent-200: #FEF08A;
+  --vtc-accent-300: #FDE047;
+  --vtc-accent-400: #FACC15;
+  --vtc-accent-500: #EAB308;
+  --vtc-accent-600: #CA8A04;
+  --vtc-accent-700: #A16207;
+
+  /* Neutral — Ardoise */
+  --vtc-neutral-0: #FFFFFF;
+  --vtc-neutral-25: #FBFAF9;
+  --vtc-neutral-50: #F8FAFC;
+  --vtc-neutral-100: #F1F5F9;
+  --vtc-neutral-200: #E2E8F0;
+  --vtc-neutral-300: #CBD5E1;
+  --vtc-neutral-400: #94A3B8;
+  --vtc-neutral-500: #64748B;
+  --vtc-neutral-600: #475569;
+  --vtc-neutral-700: #374151;
+  --vtc-neutral-800: #1F2937;
+  --vtc-neutral-900: #111827;
+  --vtc-neutral-950: #0B1120;
+
+  /* Semantic */
+  --vtc-success-50: #E6F6EC;
+  --vtc-success-600: #00A63E;
+  --vtc-success-700: #007A33;
+  --vtc-warning-100: #FFEDD5;
+  --vtc-warning-700: #9A3412;
+  --vtc-danger-50: #FEF2F2;
+  --vtc-danger-600: #DC2626;
+  --vtc-danger-700: #B91C1C;
+
+  /* Roles */
+  --vtc-bg-page: var(--vtc-neutral-25);
+  --vtc-bg-surface: var(--vtc-neutral-0);
+  --vtc-bg-subtle: var(--vtc-neutral-100);
+  --vtc-bg-brand-soft: var(--vtc-primary-50);
+  --vtc-bg-dark: linear-gradient(180deg, var(--vtc-primary-600) 0%, var(--vtc-primary-950) 100%);
+  --vtc-text-strong: var(--vtc-neutral-900);
+  --vtc-text-body: var(--vtc-neutral-700);
+  --vtc-text-muted: var(--vtc-neutral-500);
+  --vtc-text-inverse: var(--vtc-neutral-0);
+  --vtc-text-brand: var(--vtc-primary-500);
+  --vtc-border: var(--vtc-neutral-200);
+  --vtc-border-strong: var(--vtc-neutral-900);
+  --vtc-focus: 0 0 0 3px rgba(37, 84, 174, 0.35);
+
+  /* Typography */
+  --vtc-font: 'Inter Tight', 'Inter', system-ui, sans-serif;
+  --vtc-font-quote: 'DM Serif Display', Georgia, serif;
+
+  /* Radius */
+  --vtc-radius-xs: 3px;
+  --vtc-radius-sm: 6px;
+  --vtc-radius-md: 10px;
+  --vtc-radius-lg: 16px;
+  --vtc-radius-xl: 24px;
+  --vtc-radius-2xl: 30px;
+  --vtc-radius-full: 999px;
+
+  /* Elevation */
+  --vtc-shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.08);
+  --vtc-shadow-md: 0 3px 24px rgba(0, 0, 0, 0.08);
+  --vtc-shadow-lg: 0 4px 32px rgba(0, 0, 0, 0.08);
+  --vtc-shadow-brand: 0 8px 40px rgba(37, 84, 174, 0.18);
+  --vtc-shadow-float: 0 8px 24px rgba(0, 0, 0, 0.18);
+
+  /* Motion */
+  --vtc-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --vtc-ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+  --vtc-dur-fast: 150ms;
+  --vtc-dur-base: 200ms;
+  --vtc-dur-slow: 700ms;
+}
+
+/* Interaction helpers (hover / focus states the inline styles cannot express) */
+.vtc-int { transition: background-color var(--vtc-dur-fast) ease, color var(--vtc-dur-fast) ease, border-color var(--vtc-dur-fast) ease, box-shadow var(--vtc-dur-fast) ease, transform var(--vtc-dur-fast) ease, opacity var(--vtc-dur-fast) ease; }
+.vtc-int:focus-visible { outline: none; box-shadow: var(--vtc-focus); }
+.vtc-int:hover { filter: brightness(0.96); }
+.vtc-int[data-variant="secondary"]:hover { background-color: var(--vtc-primary-800) !important; filter: none; }
+.vtc-int[data-variant="outline"]:hover { background-color: var(--vtc-neutral-100) !important; filter: none; }
+.vtc-int[data-variant="ghost"]:hover { background-color: var(--vtc-primary-50) !important; filter: none; }
+.vtc-int[data-variant="inverse"]:hover { background-color: rgba(255, 255, 255, 0.85) !important; filter: none; }
+.vtc-lift { transition: transform var(--vtc-dur-base) var(--vtc-ease-out), box-shadow var(--vtc-dur-base) var(--vtc-ease-out); }
+.vtc-lift:hover { transform: translateY(-4px); box-shadow: var(--vtc-shadow-brand) !important; }
+.vtc-link:hover { color: var(--vtc-primary-500) !important; }
+.vtc-row:hover { background-color: var(--vtc-neutral-100); }
+.vtc-field:focus-within { border-color: var(--vtc-primary-500) !important; box-shadow: var(--vtc-focus); }
+.vtc-field input::placeholder { color: var(--vtc-neutral-400); }
+
+/* Responsive helpers for NavHeader / Footer */
+.vtc-nav-links, .vtc-nav-ctas { display: flex; }
+.vtc-nav-burger { display: none; }
+@media (max-width: 1023px) {
+  .vtc-nav-links, .vtc-nav-ctas { display: none; }
+  .vtc-nav-burger { display: flex; }
+}
+
+.vtc-footer-bg { background-image: url("./assets/1dd5f0b172933d8e6b0420b17715875f.png"); background-size: cover; background-position: center; }
+
+/* Motion presets */
+@keyframes vtcRevealUp { from { opacity: 0; transform: translateY(24px); filter: blur(8px); } to { opacity: 1; transform: none; filter: blur(0); } }
+@keyframes vtcFadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes vtcProgress { from { width: 0%; } to { width: 100%; } }
+@keyframes vtcPulse { from { transform: scale(1); opacity: 1; } to { transform: scale(1.2); opacity: 0.35; } }
+@keyframes vtcPop { from { opacity: 0; transform: translateY(-4px) scale(0.97); } to { opacity: 1; transform: none; } }
+@keyframes vtcAccordion { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+.vtc-anim-reveal { animation: vtcRevealUp var(--vtc-dur-slow) var(--vtc-ease-out) both; }
+.vtc-anim-pop { animation: vtcPop var(--vtc-dur-fast) ease-out both; }
+.vtc-anim-accordion { animation: vtcAccordion 250ms var(--vtc-ease-out) both; }
+.vtc-anim-progress { animation: vtcProgress 10s linear infinite; }
+.vtc-anim-pulse { animation: vtcPulse 1.4s ease-in-out infinite alternate; }
