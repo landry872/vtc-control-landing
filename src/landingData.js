@@ -1131,7 +1131,6 @@ export function getLandingData(st, setState, actions) {
     items: items.map(([label, href]) => ({ label, href })),
   }));
 
-  const yard = "./assets/ca069876d7b4fe3fa09fc7d46bca5bbd.webp";
   const slides = [
     [
       "./assets/hero-cars-poster.webp",
@@ -1142,7 +1141,15 @@ export function getLandingData(st, setState, actions) {
       "Cars",
       import.meta.env.VITE_HERO_VIDEO_URL || "./assets/hero-cars.mp4",
     ],
-    [yard, "0% 30%", "8% 32%", 1.9, "Camions", "Trucks"],
+    [
+      "./assets/hero-trucks-poster.webp",
+      "50% 50%",
+      "50% 50%",
+      1,
+      "Camions",
+      "Trucks",
+      "./assets/hero-trucks.mp4",
+    ],
     [
       "./assets/hero-motorcycles-poster.webp",
       "50% 50%",
@@ -1152,7 +1159,15 @@ export function getLandingData(st, setState, actions) {
       "Motorbikes",
       "./assets/hero-motorcycles.mp4",
     ],
-    [yard, "70% 35%", "65% 40%", 1.04, "Toute la flotte", "Whole fleet"],
+    [
+      "./assets/hero-fleet-poster.webp",
+      "50% 50%",
+      "50% 50%",
+      1,
+      "Toute la flotte",
+      "Whole fleet",
+      "./assets/hero-fleet.mp4",
+    ],
   ].map(([src, pos, origin, sc, fr, enl, video], i) => ({
     src,
     pos,
