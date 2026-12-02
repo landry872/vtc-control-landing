@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { createLandingMotion } from "./motion.js";
 import { getLandingData } from "./landingData.js";
@@ -22,6 +22,7 @@ const initialState = {
   steps: [0, 0, 0, 0],
   proc: 0,
   playing: !reducedMotion.matches,
+  heroActive: false,
   lang: "fr",
   slide: 0,
   pAll: false,
@@ -32,18 +33,22 @@ function Landing() {
   const page = useRef(null);
   const motion = useRef(null);
   const set = (patch) => setState((previous) => ({ ...previous, ...patch }));
+  const nextSlide = useCallback((index, count) => {
+    setState((previous) =>
+      previous.slide === index &&
+      previous.playing &&
+      previous.heroActive &&
+      !previous.menu
+        ? { ...previous, slide: (index + 1) % count }
+        : previous,
+    );
+  }, []);
 
   useEffect(() => {
     motion.current = createLandingMotion(page.current, {
       update: (key, value) =>
         setState((previous) =>
           previous[key] === value ? previous : { ...previous, [key]: value },
-        ),
-      nextSlide: () =>
-        setState((previous) =>
-          previous.playing
-            ? { ...previous, slide: (previous.slide + 1) % 4 }
-            : previous,
         ),
     });
     return () => motion.current.destroy();
@@ -103,17 +108,8 @@ function Landing() {
     enterHero: () => motion.current.enterHero(),
     pickProcess: (step) => motion.current.pickProcess(step),
     moveTestimonials: (direction) => motion.current.moveTestimonials(direction),
-    restartReel: () => motion.current.restartReel(),
-    togglePlay: () => {
-      const playing = !state.playing;
-      const video = page.current.querySelector("video");
-      if (video) {
-        if (playing) video.play().catch(() => {});
-        else video.pause();
-      }
-      set({ playing });
-      motion.current.restartReel();
-    },
+    nextSlide,
+    togglePlay: () => set({ playing: !state.playing }),
   });
 
   return (

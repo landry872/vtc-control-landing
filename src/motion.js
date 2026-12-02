@@ -1,6 +1,5 @@
 const INTRO_DISTANCE = 1400;
 const PROCESS_DISTANCE = 1200;
-const CHAPTER_DURATION = 5000;
 const clamp = (value) => Math.max(0, Math.min(1, value));
 
 function smooth(start, end, progress) {
@@ -50,7 +49,7 @@ function drawWindshield(stage, cars, photoBox, progress) {
   const centerProgress = smooth(0, 0.6, progress);
   const centerX = focusX + (width / 2 - focusX) * centerProgress;
   const centerY = focusY + (height / 2 - focusY) * centerProgress;
-  const edgeProgress = smooth(0.6, 0.9, progress);
+  const edgeProgress = smooth(0.56, 0.82, progress);
   const edges = [
     [-2, height + 2],
     [-2, height / 2],
@@ -79,8 +78,9 @@ function drawWindshield(stage, cars, photoBox, progress) {
   const properties = {
     "--clip": progress >= 1 ? "none" : `polygon(${polygon.join(", ")})`,
     "--hl": smooth(0.03, 0.3, progress),
-    "--cars-o": 1 - smooth(0.86, 1, progress),
-    "--cars-v": progress >= 1 ? "hidden" : "visible",
+    "--cars-o": 1 - smooth(0.79, 0.89, progress),
+    "--cars-v": progress >= 0.89 ? "hidden" : "visible",
+    "--windshield-detail": smooth(0.36, 0.57, progress),
     "--tx": smooth(0.62, 0.95, progress),
     "--sh": 1 - smooth(0.12, 0.6, progress),
     "--cue": 1 - smooth(0, 0.1, progress),
@@ -90,14 +90,13 @@ function drawWindshield(stage, cars, photoBox, progress) {
     stage.style.setProperty(name, value);
 }
 
-export function createLandingMotion(page, { update, nextSlide }) {
+export function createLandingMotion(page, { update }) {
   const intro = page.querySelector(".rd-intro");
   const stage = intro.querySelector(".rd-intro-stage");
   const cars = stage.querySelector(".rd-cars");
   const photoBox = stage.querySelector(".rd-photo-box");
   const hero = stage.querySelector(".rd-hero-layer");
   const cue = stage.querySelector(".rd-cue");
-  const video = hero.querySelector("video");
   const process = page.querySelector(".rd-proc-sec");
   const processTrack = process.parentElement;
   const carousel = page.querySelector(".rd-tcar");
@@ -109,10 +108,9 @@ export function createLandingMotion(page, { update, nextSlide }) {
   const root = document.documentElement;
   let stageSize = [0, 0];
   let processTop = 0;
-  let heroOpen = false;
+  let heroActive = false;
   let drawnProgress = -1;
   let handleAnimation = 0;
-  let reel = 0;
   let driftProgress = 0;
   let driftOffset = 0;
   let previousAutomaticScroll = null;
@@ -129,11 +127,6 @@ export function createLandingMotion(page, { update, nextSlide }) {
     },
     { rootMargin: "0px 0px -8% 0px", threshold: 0.06 },
   );
-
-  function restartReel() {
-    clearInterval(reel);
-    if (heroOpen) reel = window.setInterval(nextSlide, CHAPTER_DURATION);
-  }
 
   function resize() {
     root.classList.toggle("rd-live", !media.matches);
@@ -177,17 +170,6 @@ export function createLandingMotion(page, { update, nextSlide }) {
     stage.classList.toggle("rd-intro-done", open);
     hero.inert = !open;
     cue.tabIndex = open ? -1 : 0;
-    if (open !== heroOpen) {
-      heroOpen = open;
-      if (video) {
-        if (open && !media.matches && !hero.classList.contains("rd-paused")) {
-          video.play().catch(() => {});
-        } else {
-          video.pause();
-        }
-      }
-      restartReel();
-    }
   }
 
   function rememberCarouselScroll() {
@@ -209,6 +191,14 @@ export function createLandingMotion(page, { update, nextSlide }) {
       ? 1
       : clamp(-introBounds.top / INTRO_DISTANCE);
     updateHero(progress);
+    const active =
+      progress > 0.9 &&
+      introBounds.bottom > stageSize[1] * 0.35 &&
+      document.visibilityState === "visible";
+    if (active !== heroActive) {
+      heroActive = active;
+      update("heroActive", active);
+    }
     const solid = media.matches ? introBounds.bottom < 88 : progress >= 1;
     if (solid !== navSolid) {
       navSolid = solid;
@@ -254,7 +244,6 @@ export function createLandingMotion(page, { update, nextSlide }) {
 
   function onMotionPreference() {
     update("playing", !media.matches);
-    if (media.matches) video?.pause();
     resizeAndPaint();
   }
 
@@ -276,6 +265,7 @@ export function createLandingMotion(page, { update, nextSlide }) {
   layout.observe(carousel);
   window.addEventListener("scroll", schedulePaint, { passive: true });
   window.addEventListener("resize", resizeAndPaint);
+  document.addEventListener("visibilitychange", schedulePaint);
   carousel.addEventListener("scroll", rememberCarouselScroll, {
     passive: true,
   });
@@ -292,7 +282,6 @@ export function createLandingMotion(page, { update, nextSlide }) {
   }
 
   return {
-    restartReel,
     enterHero() {
       window.scrollTo({
         top:
@@ -323,13 +312,13 @@ export function createLandingMotion(page, { update, nextSlide }) {
       });
     },
     destroy() {
-      clearInterval(reel);
       cancelAnimationFrame(handleAnimation);
       reveal.disconnect();
       layout.disconnect();
       root.classList.remove("fm-ready", "rd-live");
       window.removeEventListener("scroll", schedulePaint);
       window.removeEventListener("resize", resizeAndPaint);
+      document.removeEventListener("visibilitychange", schedulePaint);
       carousel.removeEventListener("scroll", rememberCarouselScroll);
       footer.removeEventListener("pointermove", followPointer);
       media.removeEventListener("change", onMotionPreference);

@@ -1,11 +1,95 @@
 import { links } from "../links.js";
-import { Fragment } from "react";
+import {
+  Fragment,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
+
+const stillDuration = 5000;
+
+function HeroBackdrop({ slide, running, onProgress, onAdvance }) {
+  const videoRef = useRef(null);
+  const elapsed = useRef(0);
+  const [videoFailed, setVideoFailed] = useState(false);
+  const videoSrc = videoFailed ? undefined : slide.video;
+
+  useLayoutEffect(() => onProgress(0), [onProgress]);
+
+  useEffect(() => {
+    if (!running) return;
+    const video = videoRef.current;
+    if (videoSrc && video) {
+      let cancelled = false;
+      video.play().catch(() => {
+        if (!cancelled) setVideoFailed(true);
+      });
+      return () => {
+        cancelled = true;
+        video.pause();
+      };
+    }
+
+    let frame;
+    const started = performance.now() - elapsed.current;
+    const tick = (now) => {
+      elapsed.current = Math.min(stillDuration, now - started);
+      onProgress(elapsed.current / stillDuration);
+      if (elapsed.current === stillDuration) onAdvance();
+      else frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [running, videoSrc, onProgress, onAdvance]);
+
+  return (
+    <div className="rd-slide">
+      {videoSrc ? (
+        <video
+          ref={videoRef}
+          className="rd-video"
+          src={videoSrc}
+          poster={slide.src}
+          style={{ objectPosition: slide.pos }}
+          muted
+          playsInline
+          preload="none"
+          onTimeUpdate={({ currentTarget }) => {
+            if (
+              Number.isFinite(currentTarget.duration) &&
+              currentTarget.duration > 0
+            ) {
+              onProgress(
+                Math.min(1, currentTarget.currentTime / currentTarget.duration),
+              );
+            }
+          }}
+          onEnded={onAdvance}
+          onError={() => setVideoFailed(true)}
+        />
+      ) : (
+        <img
+          className="rd-kbs"
+          src={slide.src}
+          alt=""
+          style={{
+            objectPosition: slide.pos,
+            transformOrigin: slide.origin,
+            "--s": slide.s,
+          }}
+        />
+      )}
+    </div>
+  );
+}
 
 export function Hero({
   enterHero,
-  hasVideo,
-  heroVideo,
-  noVideo,
+  activeSlideIndex,
+  nextSlide,
+  reelPlaying,
   notPlaying,
   pausedCls,
   playLabel,
@@ -15,6 +99,15 @@ export function Hero({
   t,
   togglePlay,
 }) {
+  const hero = useRef(null);
+  const updateProgress = useCallback((value) => {
+    hero.current?.style.setProperty("--rd-reel-progress", String(value));
+  }, []);
+  const advance = useCallback(
+    () => nextSlide(activeSlideIndex, slides.length),
+    [nextSlide, activeSlideIndex, slides.length],
+  );
+
   return (
     <>
       <div id="top" className="rd-intro">
@@ -22,72 +115,37 @@ export function Hero({
           <div className="rd-cars" aria-hidden="true" onClick={enterHero}>
             {/* photo box = the photo at its "cover" size */}
             <div className="rd-photo-box">
+              <picture>
+                <source type="image/webp" srcSet="./assets/hero-road-hd.webp" />
+                <img
+                  className="rd-photo"
+                  src="./assets/1c558a235c733ba834d87b48cdf71a50.jpg"
+                  fetchPriority="high"
+                  alt=""
+                />
+              </picture>
               <img
-                className="rd-photo"
-                src="./assets/1c558a235c733ba834d87b48cdf71a50.jpg"
-                fetchPriority="high"
+                className="rd-photo-detail"
+                src="./assets/hero-windshield-hd.webp"
+                decoding="async"
+                fetchPriority="low"
                 alt=""
               />
             </div>
           </div>
-          <header className={`rd-hero-layer ${pausedCls}`}>
+          <header className={`rd-hero-layer ${pausedCls}`} ref={hero}>
             <div
               className="rd-bg"
               aria-hidden="true"
               style={{ position: "absolute", inset: "0" }}
             >
-              {hasVideo && (
-                <>
-                  <video
-                    className="rd-video"
-                    src={heroVideo}
-                    muted
-                    loop
-                    playsInline
-                    preload="metadata"
-                    poster="./assets/7e57af77c8d9b2cd7308bde0e0a55fd1.webp"
-                    style={{
-                      width: "100%",
-                      height: "100%",
-                      objectFit: "cover",
-                    }}
-                  ></video>
-                </>
-              )}
-              {noVideo && (
-                <>
-                  {slides.map((sl, index) => (
-                    <Fragment key={index}>
-                      {sl.on && (
-                        <>
-                          <div
-                            className="rd-slide"
-                            style={{
-                              position: "absolute",
-                              inset: "0",
-                              overflow: "hidden",
-                            }}
-                          >
-                            <img
-                              className="rd-kbs"
-                              src={sl.src}
-                              alt=""
-                              style={{
-                                width: "100%",
-                                height: "100%",
-                                objectFit: "cover",
-                                objectPosition: sl.pos,
-                                transformOrigin: sl.origin,
-                                "--s": sl.s,
-                              }}
-                            />
-                          </div>
-                        </>
-                      )}
-                    </Fragment>
-                  ))}
-                </>
-              )}
+              <HeroBackdrop
+                key={activeSlideIndex}
+                slide={slides[activeSlideIndex]}
+                running={reelPlaying}
+                onProgress={updateProgress}
+                onAdvance={advance}
+              />
             </div>
             <div
               aria-hidden="true"

@@ -13,7 +13,7 @@ npm run dev
 
 | Variable | Usage |
 | --- | --- |
-| `VITE_HERO_VIDEO_URL` | Vidéo du hero. Le carrousel des visuels V5 s’affiche en l’absence de vidéo. |
+| `VITE_HERO_VIDEO_URL` | URL facultative pour remplacer la vidéo du chapitre Voitures. |
 | `VITE_DEMO_URL` | Lien du parcours de démonstration. Le lien par défaut ouvre un e-mail prérempli au support VTC Control. |
 | `VITE_WHATSAPP_URL` | Lien WhatsApp de l’équipe support. Le lien par défaut reprend le numéro publié par VTC Control. |
 | `VITE_FACEBOOK_URL`, `VITE_YOUTUBE_URL` | Liens des comptes officiels à afficher dans le pied de page. |

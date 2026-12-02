@@ -1131,31 +1131,46 @@ export function getLandingData(st, setState, actions) {
     items: items.map(([label, href]) => ({ label, href })),
   }));
 
-  const PARK = "./assets/7e57af77c8d9b2cd7308bde0e0a55fd1.webp",
-    YARD = "./assets/ca069876d7b4fe3fa09fc7d46bca5bbd.webp";
+  const yard = "./assets/ca069876d7b4fe3fa09fc7d46bca5bbd.webp";
   const slides = [
-    [PARK, "30% 65%", "30% 65%", 1.12, "Voitures", "Cars"],
-    [YARD, "0% 30%", "8% 32%", 1.9, "Camions", "Trucks"],
-    [YARD, "20% 80%", "42% 88%", 2.1, "Motos", "Motorbikes"],
-    [YARD, "70% 35%", "65% 40%", 1.04, "Toute la flotte", "Whole fleet"],
-  ].map(([src, pos, origin, sc, fr, enl], i) => ({
+    [
+      "./assets/hero-cars-poster.webp",
+      "50% 50%",
+      "50% 50%",
+      1,
+      "Voitures",
+      "Cars",
+      import.meta.env.VITE_HERO_VIDEO_URL || "./assets/hero-cars.mp4",
+    ],
+    [yard, "0% 30%", "8% 32%", 1.9, "Camions", "Trucks"],
+    [
+      "./assets/hero-motorcycles-poster.webp",
+      "50% 50%",
+      "50% 50%",
+      1,
+      "Motos",
+      "Motorbikes",
+      "./assets/hero-motorcycles.mp4",
+    ],
+    [yard, "70% 35%", "65% 40%", 1.04, "Toute la flotte", "Whole fleet"],
+  ].map(([src, pos, origin, sc, fr, enl, video], i) => ({
     src,
     pos,
     origin,
+    video,
     s: sc,
     label: en ? enl : fr,
-    on: st.slide === i,
     sel: st.slide === i ? "true" : "false",
     progCls: st.slide === i ? "is-on" : "",
-    pick: () => {
-      setState({ slide: i });
-      actions.restartReel();
-    },
+    pick: () => setState({ slide: i }),
   }));
 
-  const heroVideo = import.meta.env.VITE_HERO_VIDEO_URL || "";
+  const reelPlaying = st.heroActive && st.playing && !st.menu;
   return {
     slides,
+    activeSlideIndex: st.slide,
+    nextSlide: actions.nextSlide,
+    reelPlaying,
     t,
     lang,
     yes: true,
@@ -1178,12 +1193,9 @@ export function getLandingData(st, setState, actions) {
     goProcess: goto("process"),
     goTarifs: goto("tarifs"),
     goFaq: goto("faq"),
-    heroVideo,
-    hasVideo: !!heroVideo,
-    noVideo: !heroVideo,
     playing: st.playing,
     notPlaying: !st.playing,
-    pausedCls: st.playing ? "" : "rd-paused",
+    pausedCls: reelPlaying ? "" : "rd-paused",
     playLabel: st.playing ? t.pause : t.play,
     togglePlay: actions.togglePlay,
     c1rows,
