@@ -12,6 +12,7 @@ body {
 }
 
 .rd {
+  --rd-section-title-size: 48px;
   width: 100%;
   background: #fbfaf9;
   color: #111827;
@@ -27,13 +28,57 @@ body {
 .rd h2 {
   width: 100%;
   min-width: 0;
+  margin: 0;
   white-space: nowrap;
-  letter-spacing: -0.05em !important;
+  font-size: var(--rd-section-title-size) !important;
+  font-weight: 700 !important;
+  line-height: 1.16 !important;
+  letter-spacing: -0.03em !important;
 }
 
 .rd h2[data-title-fitted] {
   font-size: var(--rd-title-fit) !important;
-  line-height: 1.18 !important;
+}
+
+.rd-product-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+
+.rd-product-heading h2 {
+  flex: 1 1 30rem;
+}
+
+.rd-product-more {
+  display: inline-flex;
+  align-items: center;
+  color: #2554ae;
+}
+
+.rd-chapter-label {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: -0.01em;
+}
+
+@media (max-width: 1100px) {
+  .rd {
+    --rd-section-title-size: 40px;
+  }
+}
+
+@media (max-width: 640px) {
+  .rd {
+    --rd-section-title-size: 32px;
+  }
+
+  .rd h2.rd-devices-title {
+    font-size: clamp(24px, 7.6vw, 32px) !important;
+  }
 }
 
 .rd :is(a, button):focus-visible {
@@ -200,22 +245,6 @@ body {
   margin-bottom: clamp(24px, 4vw, 44px);
 }
 
-.rd-use-cases-heading p {
-  margin: 0 0 12px;
-  color: #2554ae;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.rd-use-cases-heading h2 {
-  margin: 0;
-  font-size: clamp(32px, 4vw, 48px);
-  font-weight: 400;
-  line-height: 1.12;
-}
-
 .rd-use-case-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -285,9 +314,6 @@ body {
 .rd-contact h2 {
   margin: 0 0 18px;
   color: #0a1a38;
-  font-size: clamp(32px, 4.5vw, 52px);
-  font-weight: 400;
-  line-height: 1.08;
   letter-spacing: -0.04em;
 }
 

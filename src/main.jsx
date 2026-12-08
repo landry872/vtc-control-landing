@@ -67,7 +67,7 @@ function Landing() {
   }, []);
 
   useLayoutEffect(() => {
-    const headings = page.current.querySelectorAll("h2");
+    const headings = page.current.querySelectorAll("h2:not(.rd-devices-title)");
     const fit = () => fitSectionHeadings(headings);
     let active = true;
 
