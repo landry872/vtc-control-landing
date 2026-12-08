@@ -12,6 +12,7 @@ import { Devices } from "./sections/Devices.jsx";
 import { Process } from "./sections/Process.jsx";
 import { Pricing } from "./sections/Pricing.jsx";
 import { Faq } from "./sections/Faq.jsx";
+import { Contact } from "./sections/Contact.jsx";
 import { Footer } from "./sections/Footer.jsx";
 import "./landing.css";
 
@@ -126,6 +127,7 @@ function Landing() {
         <Process {...data} />
         <Pricing {...data} />
         <Faq {...data} />
+        <Contact t={data.t} />
       </main>
       <div inert={state.menu || undefined}>
         <Footer {...data} />
