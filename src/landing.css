@@ -313,7 +313,12 @@ body {
 
 @media (prefers-reduced-motion: no-preference) and (min-height: 660px) {
   .rd-profile-story {
-    padding-bottom: clamp(72px, 15svh, 144px);
+    grid-template-rows: repeat(var(--rd-profile-count, 3), 1fr) auto;
+  }
+
+  .rd-profile-story::after {
+    content: "";
+    height: clamp(96px, 19svh, 160px);
   }
 
   /* Later in-flow chapters paint over the previous sticky chapter. */
