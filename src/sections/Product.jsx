@@ -1,3 +1,4 @@
+import { ButtonArrow } from "../components.jsx";
 import { Fragment } from "react";
 
 export function Product({ c1rows, c2toasts, c3bars, t }) {
@@ -13,51 +14,15 @@ export function Product({ c1rows, c2toasts, c3bars, t }) {
           className="rd-wrap"
           style={{ display: "flex", flexDirection: "column", gap: "56px" }}
         >
-          <div
-            data-rv=""
-            style={{
-              display: "flex",
-              flexWrap: "wrap",
-              alignItems: "flex-end",
-              justifyContent: "space-between",
-              gap: "24px",
-            }}
-          >
-            <div
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                gap: "18px",
-                maxWidth: "760px",
-              }}
+          <div className="rd-product-heading" data-rv="">
+            <h2 className="rd-h2">{t.produitTitle}</h2>
+            <a
+              className="rd-btn rd-btn-link rd-product-more"
+              href="#fonctionnalites"
             >
-              <span
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: "10px",
-                  fontSize: "12px",
-                  fontWeight: "600",
-                  letterSpacing: "0.14em",
-                  textTransform: "uppercase",
-                  color: "#2554AE",
-                }}
-              >
-                {t.ebProduit}
-              </span>
-              <h2
-                className="rd-h2"
-                style={{
-                  margin: "0",
-                  fontSize: "48px",
-                  lineHeight: "56px",
-                  fontWeight: "400",
-                  letterSpacing: "-0.035em",
-                }}
-              >
-                {t.produitTitle}
-              </h2>
-            </div>
+              {t.seeFeatures}
+              <ButtonArrow />
+            </a>
           </div>
           <div className="rd-four">
             {/* card 1 · unified view */}
@@ -172,7 +137,7 @@ export function Product({ c1rows, c2toasts, c3bars, t }) {
                     margin: "0",
                     fontSize: "20px",
                     lineHeight: "28px",
-                    fontWeight: "500",
+                    fontWeight: "700",
                   }}
                 >
                   {t.p1t}
@@ -295,7 +260,7 @@ export function Product({ c1rows, c2toasts, c3bars, t }) {
                     margin: "0",
                     fontSize: "20px",
                     lineHeight: "28px",
-                    fontWeight: "500",
+                    fontWeight: "700",
                   }}
                 >
                   {t.p2t}
@@ -418,7 +383,7 @@ export function Product({ c1rows, c2toasts, c3bars, t }) {
                     margin: "0",
                     fontSize: "20px",
                     lineHeight: "28px",
-                    fontWeight: "500",
+                    fontWeight: "700",
                   }}
                 >
                   {t.p3t}
@@ -588,7 +553,7 @@ export function Product({ c1rows, c2toasts, c3bars, t }) {
                     margin: "0",
                     fontSize: "20px",
                     lineHeight: "28px",
-                    fontWeight: "500",
+                    fontWeight: "700",
                   }}
                 >
                   {t.p4t}

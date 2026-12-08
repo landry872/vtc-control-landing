@@ -36,20 +36,6 @@ export function Features({ kbCols, revRows, t, todoRows, ui }) {
                 maxWidth: "760px",
               }}
             >
-              <span
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: "10px",
-                  fontSize: "12px",
-                  fontWeight: "600",
-                  letterSpacing: "0.14em",
-                  textTransform: "uppercase",
-                  color: "#2554AE",
-                }}
-              >
-                {t.ebFonc}
-              </span>
               <h2
                 className="rd-h2"
                 style={{
@@ -88,16 +74,6 @@ export function Features({ kbCols, revRows, t, todoRows, ui }) {
                   maxWidth: "520px",
                 }}
               >
-                <span
-                  style={{
-                    fontSize: "12px",
-                    fontWeight: "600",
-                    letterSpacing: "0.12em",
-                    color: "#FACC15",
-                  }}
-                >
-                  {t.bAk}
-                </span>
                 <h3
                   style={{
                     margin: "0",
@@ -521,16 +497,6 @@ export function Features({ kbCols, revRows, t, todoRows, ui }) {
                   gap: "14px",
                 }}
               >
-                <span
-                  style={{
-                    fontSize: "12px",
-                    fontWeight: "600",
-                    letterSpacing: "0.12em",
-                    color: "#2554AE",
-                  }}
-                >
-                  {t.bBk}
-                </span>
                 <h3
                   style={{
                     margin: "0",
@@ -701,16 +667,6 @@ export function Features({ kbCols, revRows, t, todoRows, ui }) {
                   gap: "14px",
                 }}
               >
-                <span
-                  style={{
-                    fontSize: "12px",
-                    fontWeight: "600",
-                    letterSpacing: "0.12em",
-                    color: "#2554AE",
-                  }}
-                >
-                  {t.bCk}
-                </span>
                 <h3
                   style={{
                     margin: "0",
@@ -995,16 +951,6 @@ export function Features({ kbCols, revRows, t, todoRows, ui }) {
                   maxWidth: "400px",
                 }}
               >
-                <span
-                  style={{
-                    fontSize: "12px",
-                    fontWeight: "600",
-                    letterSpacing: "0.12em",
-                    color: "#FACC15",
-                  }}
-                >
-                  {t.bDk}
-                </span>
                 <h3
                   style={{
                     margin: "0",

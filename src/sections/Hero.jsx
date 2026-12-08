@@ -1,3 +1,4 @@
+import { ButtonArrow } from "../components.jsx";
 import { links } from "../links.js";
 import {
   Fragment,
@@ -201,15 +202,13 @@ export function Hero({
                     style={{
                       margin: "0",
                       maxWidth: "1100px",
-                      fontWeight: "400",
-                      letterSpacing: "-0.045em",
+                      fontWeight: "700",
                       color: "#FFFFFF",
                       textShadow: "0 2px 30px rgba(10, 26, 56, 0.35)",
                     }}
                   >
                     {t.h1a}
                     <span style={{ color: "#FACC15" }}>{t.h1c}</span>
-                    {"."}
                   </h1>
                 </div>
                 <p
@@ -258,22 +257,7 @@ export function Hero({
                       }}
                     >
                       {t.ctaContact}
-                      <span className="rd-arrow">
-                        <svg
-                          width="16"
-                          height="16"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          aria-hidden="true"
-                        >
-                          <path d="M5 12h14"></path>
-                          <path d="m12 5 7 7-7 7"></path>
-                        </svg>
-                      </span>
+                      <ButtonArrow />
                     </a>
                     <a
                       href={links.login}
@@ -290,22 +274,7 @@ export function Hero({
                       }}
                     >
                       {t.login}
-                      <span className="rd-arrow">
-                        <svg
-                          width="16"
-                          height="16"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          aria-hidden="true"
-                        >
-                          <path d="M5 12h14"></path>
-                          <path d="m12 5 7 7-7 7"></path>
-                        </svg>
-                      </span>
+                      <ButtonArrow />
                     </a>
                   </div>
                 </div>
@@ -340,26 +309,7 @@ export function Hero({
                     color: "#FFFFFF",
                   }}
                 >
-                  <span
-                    style={{
-                      fontSize: "14px",
-                      fontWeight: "600",
-                      letterSpacing: "0.08em",
-                      color: "#FACC15",
-                    }}
-                  >
-                    <span
-                      className="rd-lead"
-                      style={{
-                        ...leadTypography,
-                        fontWeight: "500",
-                        letterSpacing: "-0.01em",
-                        color: "rgb(255, 255, 255)",
-                      }}
-                    >
-                      {slideLabel}
-                    </span>
-                  </span>
+                  <span className="rd-chapter-label">{slideLabel}</span>
                 </div>
                 <div
                   style={{ display: "flex", alignItems: "center", gap: "10px" }}
