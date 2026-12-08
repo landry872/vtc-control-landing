@@ -181,21 +181,36 @@ export function Hero({
                   gap: "28px",
                 }}
               >
-                <h1
-                  className="rd-h1"
-                  style={{
-                    margin: "0",
-                    maxWidth: "1100px",
-                    fontWeight: "400",
-                    letterSpacing: "-0.045em",
-                    color: "#FFFFFF",
-                    textShadow: "0 2px 30px rgba(10, 26, 56, 0.35)",
-                  }}
-                >
-                  {t.h1a}
-                  <span style={{ color: "#FACC15" }}>{t.h1c}</span>
-                  {"."}
-                </h1>
+                <div className="rd-hero-heading">
+                  <p className="rd-hero-award">
+                    <svg viewBox="0 0 32 32" aria-hidden="true">
+                      <rect width="32" height="32" fill="#F6821F" />
+                      <rect
+                        x="6.1719"
+                        y="23.7466"
+                        width="19.6562"
+                        height="3.26891"
+                        fill="#FFF"
+                      />
+                    </svg>
+                    <span>{t.heroAward}</span>
+                  </p>
+                  <h1
+                    className="rd-h1"
+                    style={{
+                      margin: "0",
+                      maxWidth: "1100px",
+                      fontWeight: "400",
+                      letterSpacing: "-0.045em",
+                      color: "#FFFFFF",
+                      textShadow: "0 2px 30px rgba(10, 26, 56, 0.35)",
+                    }}
+                  >
+                    {t.h1a}
+                    <span style={{ color: "#FACC15" }}>{t.h1c}</span>
+                    {"."}
+                  </h1>
+                </div>
                 <p
                   className="rd-lead"
                   style={{

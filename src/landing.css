@@ -124,11 +124,61 @@ body {
   visibility: hidden;
 }
 
+.rd-hero-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+}
+
+.rd-hero-award {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 2.275rem;
+  margin: 0;
+  padding: 0.375rem 0.875rem;
+  border-radius: 999px;
+  background: rgb(14 21 33 / 62%);
+  backdrop-filter: blur(4px);
+  color: #fff;
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.rd-hero-award svg {
+  flex: none;
+  width: 1.237rem;
+  height: 1.237rem;
+}
+
 .rd-proc-sec {
   scroll-margin-top: 75px;
 }
 
 @media (max-width: 640px) {
+  .rd-hero-heading {
+    gap: 12px;
+  }
+
+  .rd-hero-award {
+    gap: 0.375rem;
+    min-height: 1.85rem;
+    padding-inline: 0.6875rem;
+    font-size: 0.8125rem;
+  }
+
+  .rd-hero-award svg {
+    width: 0.928rem;
+    height: 0.928rem;
+  }
+
   .rd-faq-question {
     padding-inline: 16px;
   }
