@@ -137,7 +137,7 @@ export function Product({ c1rows, c2toasts, c3bars, t }) {
                     margin: "0",
                     fontSize: "20px",
                     lineHeight: "28px",
-                    fontWeight: "700",
+                    fontWeight: "600",
                   }}
                 >
                   {t.p1t}
@@ -260,7 +260,7 @@ export function Product({ c1rows, c2toasts, c3bars, t }) {
                     margin: "0",
                     fontSize: "20px",
                     lineHeight: "28px",
-                    fontWeight: "700",
+                    fontWeight: "600",
                   }}
                 >
                   {t.p2t}
@@ -383,7 +383,7 @@ export function Product({ c1rows, c2toasts, c3bars, t }) {
                     margin: "0",
                     fontSize: "20px",
                     lineHeight: "28px",
-                    fontWeight: "700",
+                    fontWeight: "600",
                   }}
                 >
                   {t.p3t}
@@ -553,7 +553,7 @@ export function Product({ c1rows, c2toasts, c3bars, t }) {
                     margin: "0",
                     fontSize: "20px",
                     lineHeight: "28px",
-                    fontWeight: "700",
+                    fontWeight: "600",
                   }}
                 >
                   {t.p4t}
