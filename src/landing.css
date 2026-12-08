@@ -24,6 +24,18 @@ body {
   letter-spacing: -0.02em !important;
 }
 
+.rd h2 {
+  width: 100%;
+  min-width: 0;
+  white-space: nowrap;
+  letter-spacing: -0.05em !important;
+}
+
+.rd h2[data-title-fitted] {
+  font-size: var(--rd-title-fit) !important;
+  line-height: 1.18 !important;
+}
+
 .rd :is(a, button):focus-visible {
   outline: 2px solid #2554ae;
   outline-offset: 3px;
@@ -146,20 +158,14 @@ body {
   width: 100%;
 }
 
-.rd-hero-awards {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  max-width: 100%;
-  gap: 8px;
-}
-
 .rd-hero-award {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 0.4375rem;
   box-sizing: border-box;
-  min-width: 0;
+  width: fit-content;
+  max-width: 100%;
   min-height: 2.05rem;
   margin: 0;
   padding: 0.34rem 0.7875rem;
@@ -177,13 +183,6 @@ body {
   flex: none;
   width: 1.125rem;
   height: 1.125rem;
-}
-
-.rd-award-primat {
-  flex: none;
-  width: 2.45rem;
-  height: auto;
-  filter: url(#rd-primat-knockout) brightness(1.8);
 }
 
 .rd-proc-sec {
@@ -377,10 +376,6 @@ body {
     min-height: 1.665rem;
     padding-inline: 0.625rem;
     font-size: 0.75rem;
-  }
-
-  .rd-award-primat {
-    width: 1.875rem;
   }
 
   .rd-award-orange {

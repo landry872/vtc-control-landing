@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { createLandingMotion } from "./motion.js";
 import { getLandingData } from "./landingData.js";
@@ -30,6 +30,26 @@ const initialState = {
   pAll: false,
 };
 
+function fitSectionHeadings(headings) {
+  const range = document.createRange();
+
+  for (const heading of headings) {
+    heading.removeAttribute("data-title-fitted");
+
+    const availableWidth = heading.clientWidth;
+    let size = Number.parseFloat(getComputedStyle(heading).fontSize);
+    range.selectNodeContents(heading);
+    let textWidth = range.getBoundingClientRect().width;
+
+    while (textWidth > availableWidth && size > 1 && availableWidth > 0) {
+      size = Math.max(1, Math.floor((size * (availableWidth - 1)) / textWidth));
+      heading.style.setProperty("--rd-title-fit", `${size}px`);
+      heading.setAttribute("data-title-fitted", "");
+      textWidth = range.getBoundingClientRect().width;
+    }
+  }
+}
+
 function Landing() {
   const [state, setState] = useState(initialState);
   const page = useRef(null);
@@ -45,6 +65,23 @@ function Landing() {
         : previous,
     );
   }, []);
+
+  useLayoutEffect(() => {
+    const headings = page.current.querySelectorAll("h2");
+    const fit = () => fitSectionHeadings(headings);
+    let active = true;
+
+    fit();
+    document.fonts.ready.then(() => {
+      if (active) fit();
+    });
+    window.addEventListener("resize", fit);
+
+    return () => {
+      active = false;
+      window.removeEventListener("resize", fit);
+    };
+  }, [state.lang]);
 
   useEffect(() => {
     motion.current = createLandingMotion(page.current, {
