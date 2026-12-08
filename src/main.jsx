@@ -6,7 +6,6 @@ import { Navigation } from "./sections/Navigation.jsx";
 import { Hero } from "./sections/Hero.jsx";
 import { Product } from "./sections/Product.jsx";
 import { Features } from "./sections/Features.jsx";
-import { Profiles } from "./sections/Profiles.jsx";
 import { Testimonials } from "./sections/Testimonials.jsx";
 import { Devices } from "./sections/Devices.jsx";
 import { Process } from "./sections/Process.jsx";
@@ -121,7 +120,6 @@ function Landing() {
         <Hero {...data} />
         <Product {...data} />
         <Features {...data} />
-        <Profiles t={data.t} />
         <Testimonials {...data} />
         <Devices {...data} />
         <Process {...data} />
