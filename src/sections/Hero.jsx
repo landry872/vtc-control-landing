@@ -183,19 +183,36 @@ export function Hero({
                 }}
               >
                 <div className="rd-hero-heading">
-                  <p className="rd-hero-award">
-                    <svg viewBox="0 0 32 32" aria-hidden="true">
-                      <rect width="32" height="32" fill="#F6821F" />
-                      <rect
-                        x="6.1719"
-                        y="23.7466"
-                        width="19.6562"
-                        height="3.26891"
-                        fill="#FFF"
-                      />
-                    </svg>
-                    <span>{t.heroAward}</span>
-                  </p>
+                  <div className="rd-hero-awards">
+                    <p className="rd-hero-award">
+                      <svg className="rd-award-orange" viewBox="0 0 32 32" aria-hidden="true">
+                        <rect width="32" height="32" fill="#F6821F" />
+                        <rect
+                          x="6.1719"
+                          y="23.7466"
+                          width="19.6562"
+                          height="3.26891"
+                          fill="#FFF"
+                        />
+                      </svg>
+                      <span>{t.heroAward}</span>
+                    </p>
+                    <p className="rd-hero-award">
+                      <svg aria-hidden="true" width="0" height="0" style={{ position: "absolute" }}>
+                        <filter id="rd-primat-knockout" colorInterpolationFilters="sRGB">
+                          <feColorMatrix
+                            type="matrix"
+                            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -.3333 -.3333 -.3334 1 0"
+                          />
+                          <feComponentTransfer>
+                            <feFuncA type="linear" slope="1.9" />
+                          </feComponentTransfer>
+                        </filter>
+                      </svg>
+                      <img className="rd-award-primat" src="/assets/primat.png" alt="" />
+                      <span>{t.heroAwardPrimat}</span>
+                    </p>
+                  </div>
                   <h1
                     className="rd-h1"
                     style={{
