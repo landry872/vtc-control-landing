@@ -13,7 +13,10 @@ export function UseCases({ t }) {
     >
       <div className="rd-wrap">
         <h2 id="use-cases-title">{t.useCasesTitle}</h2>
-        <div className="rd-profile-story">
+        <div
+          className="rd-profile-story"
+          style={{ "--rd-profile-count": t.useCasesByRole.length }}
+        >
           {t.useCasesByRole.map(({ role, scenarios }, index) => (
             <article
               className="rd-profile-chapter"
