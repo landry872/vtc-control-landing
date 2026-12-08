@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "Syne";
+  src: url("/assets/Syne-Variable.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+}
+
 body {
   margin: 0;
   background: #fbfaf9;
@@ -8,6 +16,10 @@ body {
   background: #fbfaf9;
   color: #111827;
   font-family: "Inter Tight", system-ui, sans-serif;
+}
+
+.rd :is(h1, h2, h3, h4, h5, h6) {
+  font-family: "Syne", "Inter Tight", system-ui, sans-serif;
 }
 
 .rd :is(a, button):focus-visible {
@@ -244,104 +256,7 @@ body {
   }
 }
 
-.rd-contact {
-  padding-block: clamp(48px, 8vw, 104px);
-  scroll-margin-top: 98px;
-  background: #fff;
-}
-
-.rd-contact-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-  align-items: start;
-  gap: clamp(28px, 6vw, 88px);
-}
-
-.rd-contact h2 {
-  margin: 0 0 18px;
-  color: #0a1a38;
-  font-size: clamp(32px, 4.5vw, 52px);
-  font-weight: 400;
-  line-height: 1.08;
-  letter-spacing: -0.04em;
-}
-
-.rd-contact-intro p {
-  max-width: 36ch;
-  margin: 0;
-  color: #475569;
-  font-size: 18px;
-  line-height: 1.55;
-}
-
-.rd-contact-form {
-  display: grid;
-  gap: 18px;
-  padding: clamp(20px, 4vw, 36px);
-  border: 1px solid #e2e8f0;
-  border-radius: 20px;
-  background: #f8fafc;
-}
-
-.rd-contact-form label {
-  display: grid;
-  gap: 8px;
-  color: #0a1a38;
-  font-size: 15px;
-  font-weight: 600;
-}
-
-.rd-contact-form :is(input, textarea) {
-  box-sizing: border-box;
-  width: 100%;
-  min-height: 46px;
-  padding: 12px 14px;
-  border: 1px solid #cbd5e1;
-  border-radius: 10px;
-  background: #fff;
-  color: #0a1a38;
-  font: inherit;
-  font-size: 16px;
-  font-weight: 400;
-}
-
-.rd-contact-form :is(input, textarea):focus-visible {
-  outline: 2px solid #2554ae;
-  outline-offset: 2px;
-}
-
-.rd-contact-form textarea {
-  resize: vertical;
-}
-
-.rd-contact-form .rd-btn {
-  justify-self: start;
-  min-height: 48px;
-  padding-inline: 20px;
-  border: 0;
-  border-radius: 12px;
-  background: #facc15;
-  color: #111827;
-  font: inherit;
-  font-weight: 600;
-}
-
-.rd-contact-form p {
-  margin: -6px 0 0;
-  color: #475569;
-  font-size: 14px;
-  line-height: 1.45;
-}
-
 @media (max-width: 640px) {
-  .rd-contact {
-    scroll-margin-top: 78px;
-  }
-
-  .rd-contact-layout {
-    grid-template-columns: 1fr;
-  }
-
   .rd-hero-heading {
     gap: 12px;
   }
