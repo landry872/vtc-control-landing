@@ -18,6 +18,6 @@ export const links = {
   phone: "tel:" + contactNumber,
   phoneLabel: "+225 07 18 38 87 31",
   linkedin: "https://www.linkedin.com/company/vtccontrol/",
-  facebook: import.meta.env.VITE_FACEBOOK_URL,
+  facebook: import.meta.env.VITE_FACEBOOK_URL || "https://www.facebook.com/vtccontrol/",
   youtube: import.meta.env.VITE_YOUTUBE_URL,
 };
