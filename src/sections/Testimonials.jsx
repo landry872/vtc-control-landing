@@ -24,20 +24,6 @@ export function Testimonials({ t, tcarNext, tcarPrev, testiList }) {
             data-rv=""
             style={{ display: "flex", flexDirection: "column", gap: "18px" }}
           >
-            <span
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "10px",
-                fontSize: "12px",
-                fontWeight: "600",
-                letterSpacing: "0.14em",
-                textTransform: "uppercase",
-                color: "#2554AE",
-              }}
-            >
-              {t.ebRes}
-            </span>
             <h2
               className="rd-h2"
               style={{

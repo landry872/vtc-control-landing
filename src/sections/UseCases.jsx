@@ -7,7 +7,6 @@ export function UseCases({ t }) {
     >
       <div className="rd-wrap">
         <div className="rd-use-cases-heading">
-          <p>{t.useCasesLabel}</p>
           <h2 id="use-cases-title">{t.useCasesTitle}</h2>
         </div>
         <div className="rd-use-case-grid">
