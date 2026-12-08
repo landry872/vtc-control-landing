@@ -241,7 +241,7 @@ export function Hero({
                     }}
                   >
                     <a
-                      href={links.demo}
+                      href={links.contact}
                       className="rd-btn rd-btn-y"
                       style={{
                         display: "inline-flex",
@@ -257,7 +257,7 @@ export function Hero({
                         fontWeight: "600",
                       }}
                     >
-                      {t.ctaDemo}
+                      {t.ctaContact}
                       <span className="rd-arrow">
                         <svg
                           width="16"
@@ -276,7 +276,7 @@ export function Hero({
                       </span>
                     </a>
                     <a
-                      href={links.trial}
+                      href={links.login}
                       className="rd-btn rd-btn-link"
                       style={{
                         display: "inline-flex",
@@ -289,7 +289,7 @@ export function Hero({
                         fontWeight: "600",
                       }}
                     >
-                      {t.ctaTrial}
+                      {t.login}
                       <span className="rd-arrow">
                         <svg
                           width="16"

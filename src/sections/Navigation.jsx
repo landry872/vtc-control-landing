@@ -97,7 +97,7 @@ export function Navigation({
               {t.login}
             </a>
             <a
-              href={links.demo}
+              href={links.contact}
               className="rd-btn rd-btn-y rd-nav-cta"
               style={{
                 display: "inline-flex",
@@ -112,7 +112,7 @@ export function Navigation({
                 fontWeight: "600",
               }}
             >
-              {t.ctaDemo}
+              {t.ctaContact}
               <span className="rd-arrow">
                 <svg
                   width="16"
@@ -296,7 +296,7 @@ export function Navigation({
               }}
             >
               <a
-                href={links.demo}
+                href={links.contact}
                 className="rd-btn rd-btn-y"
                 style={{
                   display: "flex",
@@ -311,7 +311,7 @@ export function Navigation({
                   fontWeight: "600",
                 }}
               >
-                {t.ctaDemo}
+                {t.ctaContact}
                 <span className="rd-arrow">
                   <svg
                     width="16"

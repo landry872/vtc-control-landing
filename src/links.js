@@ -3,11 +3,6 @@ const email = "mailto:support@vtccontrol.com";
 const contactNumber = "+2250718388731";
 
 export const links = {
-  demo:
-    import.meta.env.VITE_DEMO_URL ||
-    email +
-      "?subject=" +
-      encodeURIComponent("Demande de démonstration VTC Control"),
   trial: officialSite + "/auth/register",
   login: officialSite + "/dashboard",
   about: officialSite + "/about",
