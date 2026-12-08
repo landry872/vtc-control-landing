@@ -1,6 +1,7 @@
 import { links } from "../links.js";
 import { BrandLogo } from "../BrandLogo.jsx";
 export function Navigation({
+  goContact,
   goFaq,
   goFonc,
   goProcess,
@@ -297,6 +298,7 @@ export function Navigation({
             >
               <a
                 href={links.contact}
+                onClick={goContact}
                 className="rd-btn rd-btn-y"
                 style={{
                   display: "flex",

@@ -166,7 +166,7 @@ export function Footer({ en, enDark, footCols, fr, frDark, setEn, setFr, t }) {
                   </span>
                   <a
                     className="rd-flink"
-                    href={links.contact}
+                    href={links.email}
                     style={{
                       fontSize: "16px",
                       color: "#64748B",
