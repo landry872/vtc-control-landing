@@ -24,8 +24,8 @@ function HeroBackdrop({ slide, running, onProgress, onAdvance }) {
     const video = videoRef.current;
     if (videoSrc && video) {
       let cancelled = false;
-      video.play().catch(() => {
-        if (!cancelled) setVideoFailed(true);
+      video.play().catch((error) => {
+        if (!cancelled && error.name !== "AbortError") setVideoFailed(true);
       });
       return () => {
         cancelled = true;
@@ -56,7 +56,7 @@ function HeroBackdrop({ slide, running, onProgress, onAdvance }) {
           style={{ objectPosition: slide.pos }}
           muted
           playsInline
-          preload="none"
+          preload="metadata"
           onTimeUpdate={({ currentTarget }) => {
             if (
               Number.isFinite(currentTarget.duration) &&
@@ -117,17 +117,17 @@ export function Hero({
             {/* photo box = the photo at its "cover" size */}
             <div className="rd-photo-box">
               <picture>
-                <source type="image/webp" srcSet="./assets/hero-road-hd.webp" />
+                <source type="image/webp" srcSet="/assets/hero-road-hd.webp" />
                 <img
                   className="rd-photo"
-                  src="./assets/1c558a235c733ba834d87b48cdf71a50.jpg"
+                  src="/assets/1c558a235c733ba834d87b48cdf71a50.jpg"
                   fetchPriority="high"
                   alt=""
                 />
               </picture>
               <img
                 className="rd-photo-detail"
-                src="./assets/hero-windshield-hd.webp"
+                src="/assets/hero-windshield-hd.webp"
                 decoding="async"
                 fetchPriority="low"
                 alt=""
@@ -183,36 +183,19 @@ export function Hero({
                 }}
               >
                 <div className="rd-hero-heading">
-                  <div className="rd-hero-awards">
-                    <p className="rd-hero-award">
-                      <svg className="rd-award-orange" viewBox="0 0 32 32" aria-hidden="true">
-                        <rect width="32" height="32" fill="#F6821F" />
-                        <rect
-                          x="6.1719"
-                          y="23.7466"
-                          width="19.6562"
-                          height="3.26891"
-                          fill="#FFF"
-                        />
-                      </svg>
-                      <span>{t.heroAward}</span>
-                    </p>
-                    <p className="rd-hero-award">
-                      <svg aria-hidden="true" width="0" height="0" style={{ position: "absolute" }}>
-                        <filter id="rd-primat-knockout" colorInterpolationFilters="sRGB">
-                          <feColorMatrix
-                            type="matrix"
-                            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -.3333 -.3333 -.3334 1 0"
-                          />
-                          <feComponentTransfer>
-                            <feFuncA type="linear" slope="1.9" />
-                          </feComponentTransfer>
-                        </filter>
-                      </svg>
-                      <img className="rd-award-primat" src="/assets/primat.png" alt="" />
-                      <span>{t.heroAwardPrimat}</span>
-                    </p>
-                  </div>
+                  <p className="rd-hero-award">
+                    <svg className="rd-award-orange" viewBox="0 0 32 32" aria-hidden="true">
+                      <rect width="32" height="32" fill="#F6821F" />
+                      <rect
+                        x="6.1719"
+                        y="23.7466"
+                        width="19.6562"
+                        height="3.26891"
+                        fill="#FFF"
+                      />
+                    </svg>
+                    <span>{t.heroAward}</span>
+                  </p>
                   <h1
                     className="rd-h1"
                     style={{

@@ -951,7 +951,7 @@ export function Features({ kbCols, revRows, t, todoRows, ui }) {
               }}
             >
               <img
-                src="./assets/6be6bd0aefcde752a34367f3ee2a679b.webp"
+                src="/assets/6be6bd0aefcde752a34367f3ee2a679b.webp"
                 alt={t.bDalt}
                 style={{
                   position: "absolute",

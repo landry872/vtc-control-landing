@@ -64,7 +64,7 @@ export function Devices({
             >
               <a href={links.appStore}>
                 <img
-                  src="./assets/66fc188daed6c684257451fdf3bf6918.svg"
+                  src="/assets/66fc188daed6c684257451fdf3bf6918.svg"
                   alt="App Store"
                   loading="lazy"
                   style={{ width: "auto", height: "46px" }}
@@ -72,7 +72,7 @@ export function Devices({
               </a>
               <a href={links.googlePlay}>
                 <img
-                  src="./assets/7905d3429b0d9d694bb87b14383d2ee5.png"
+                  src="/assets/7905d3429b0d9d694bb87b14383d2ee5.png"
                   alt="Google Play"
                   loading="lazy"
                   style={{ width: "auto", height: "46px" }}

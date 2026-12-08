@@ -103,12 +103,12 @@ export function Footer({ en, enDark, footCols, fr, frDark, setEn, setFr, t }) {
                 </p>
                 <div style={{ display: "flex", gap: "10px" }}>
                   <img
-                    src="./assets/66fc188daed6c684257451fdf3bf6918.svg"
+                    src="/assets/66fc188daed6c684257451fdf3bf6918.svg"
                     alt="Télécharger dans l’App Store"
                     style={{ width: "auto", height: "40px" }}
                   />
                   <img
-                    src="./assets/7905d3429b0d9d694bb87b14383d2ee5.png"
+                    src="/assets/7905d3429b0d9d694bb87b14383d2ee5.png"
                     alt="Disponible sur Google Play"
                     style={{ width: "auto", height: "40px" }}
                   />
