@@ -1,4 +1,3 @@
-import { ButtonArrow } from "../components.jsx";
 import { Fragment } from "react";
 
 export function Product({ c1rows, c2toasts, c3bars, t }) {
@@ -14,15 +13,8 @@ export function Product({ c1rows, c2toasts, c3bars, t }) {
           className="rd-wrap"
           style={{ display: "flex", flexDirection: "column", gap: "56px" }}
         >
-          <div className="rd-product-heading" data-rv="">
+          <div data-rv="">
             <h2 className="rd-h2">{t.produitTitle}</h2>
-            <a
-              className="rd-btn rd-btn-link rd-product-more"
-              href="#fonctionnalites"
-            >
-              {t.seeFeatures}
-              <ButtonArrow />
-            </a>
           </div>
           <div className="rd-four">
             {/* card 1 · unified view */}

@@ -202,7 +202,6 @@ export function Hero({
                     style={{
                       margin: "0",
                       maxWidth: "1100px",
-                      fontWeight: "600",
                       color: "#FFFFFF",
                       textShadow: "0 2px 30px rgba(10, 26, 56, 0.35)",
                     }}
@@ -309,7 +308,9 @@ export function Hero({
                     color: "#FFFFFF",
                   }}
                 >
-                  <span className="rd-chapter-label">{slideLabel}</span>
+                  <span className="rd-lead" style={leadTypography}>
+                    {slideLabel}
+                  </span>
                 </div>
                 <div
                   style={{ display: "flex", alignItems: "center", gap: "10px" }}

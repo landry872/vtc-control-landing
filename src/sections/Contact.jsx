@@ -62,11 +62,9 @@ export function Contact({ t }) {
           <button
             type="submit"
             className="rd-btn rd-btn-y"
-            aria-describedby="contact-hint"
           >
             {t.contactSubmit}
           </button>
-          <p id="contact-hint">{t.contactHint}</p>
         </form>
       </div>
     </section>

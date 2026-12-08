@@ -39,7 +39,7 @@ export function Footer({ en, enDark, footCols, fr, frDark, setEn, setFr, t }) {
             >
               <h2
                 data-rv=""
-                className="rd-giant"
+                className="rd-giant rd-footer-title"
                 style={{
                   margin: "0",
                   maxWidth: "1000px",
@@ -47,7 +47,9 @@ export function Footer({ en, enDark, footCols, fr, frDark, setEn, setFr, t }) {
                   letterSpacing: "-0.045em",
                 }}
               >
-                {t.finalA} <span style={{ color: "#2554AE" }}>{t.finalB}</span>
+                {t.finalA}{" "}
+                <br />
+                <span style={{ color: "#2554AE" }}>{t.finalB}</span>
               </h2>
               <div
                 data-rv=""
@@ -62,7 +64,7 @@ export function Footer({ en, enDark, footCols, fr, frDark, setEn, setFr, t }) {
                 }}
               >
                 <p
-                  className="rd-lead"
+                  className="rd-lead rd-footer-lead"
                   style={{
                     margin: "0",
                     maxWidth: "560px",
@@ -71,7 +73,9 @@ export function Footer({ en, enDark, footCols, fr, frDark, setEn, setFr, t }) {
                     color: "#64748B",
                   }}
                 >
-                  {t.finalSub}
+                  {t.finalSubLead}{" "}
+                  <br />
+                  {t.finalSubEnd}
                 </p>
               </div>
             </div>
