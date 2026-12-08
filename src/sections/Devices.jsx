@@ -32,7 +32,7 @@ export function Devices({
             style={{ display: "flex", flexDirection: "column", gap: "22px" }}
           >
             <h2
-              className="rd-h2"
+              className="rd-h2 rd-devices-title"
               style={{
                 margin: "0",
                 fontSize: "48px",
@@ -41,7 +41,9 @@ export function Devices({
                 letterSpacing: "-0.035em",
               }}
             >
-              {t.appTitle}
+              {t.appTitleLead}
+              <br />
+              {t.appTitleEnd}
             </h2>
             <p
               className="rd-lead"

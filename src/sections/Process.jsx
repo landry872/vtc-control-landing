@@ -46,20 +46,6 @@ export function Process({
                   gap: "18px",
                 }}
               >
-                <span
-                  style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: "10px",
-                    fontSize: "12px",
-                    fontWeight: "600",
-                    letterSpacing: "0.14em",
-                    textTransform: "uppercase",
-                    color: "#2554AE",
-                  }}
-                >
-                  {t.ebProc}
-                </span>
                 <h2
                   className="rd-h2"
                   style={{
