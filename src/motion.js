@@ -1,4 +1,4 @@
-const INTRO_DISTANCE = 1400;
+const INTRO_DISTANCE = 300;
 const PROCESS_DISTANCE = 1200;
 const clamp = (value) => Math.max(0, Math.min(1, value));
 

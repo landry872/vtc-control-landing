@@ -18,6 +18,31 @@ export function getLandingData(st, setState, actions) {
     nav2: "Fonctionnalités",
     nav3: "Comment ça marche",
     nav4: "Tarifs",
+    useCasesLabel: "Cas d’usage",
+    useCasesTitle: "VTC Control selon votre rôle",
+    useCasesByRole: [
+      {
+        role: "Propriétaire de flotte",
+        scenarios: [
+          ["Vérifier ce que rapporte un véhicule", "Comparez ses recettes et ses dépenses pour voir s’il reste rentable."],
+          ["Identifier un versement manquant", "Comparez les montants attendus et encaissés par véhicule pour repérer un écart."],
+        ],
+      },
+      {
+        role: "Gestionnaire de flotte",
+        scenarios: [
+          ["Relancer un chauffeur en retard", "Repérez les versements en retard et identifiez les chauffeurs à relancer en priorité."],
+          ["Préparer un passage à l’atelier", "Consultez l’historique des pannes et les rappels d’entretien pour planifier l’intervention."],
+        ],
+      },
+      {
+        role: "Chauffeur",
+        scenarios: [
+          ["Retrouver son objectif de recette", "Consultez dans VTC Driver le montant que votre gestionnaire vous a fixé."],
+          ["Déclarer un versement", "Saisissez le montant versé dans VTC Driver pour que votre gestionnaire puisse le valider."],
+        ],
+      },
+    ],
     login: "Se connecter",
     ctaContact: "Nous contacter",
     contactTitle: "Parlons de votre flotte",
@@ -174,6 +199,31 @@ export function getLandingData(st, setState, actions) {
     nav2: "Features",
     nav3: "How it works",
     nav4: "Pricing",
+    useCasesLabel: "Use cases",
+    useCasesTitle: "VTC Control for your role",
+    useCasesByRole: [
+      {
+        role: "Fleet owner",
+        scenarios: [
+          ["Check what a vehicle earns", "Compare its revenue and expenses to see whether it is still profitable."],
+          ["Spot a missing payment", "Compare expected and received payments for each vehicle to identify any gaps."],
+        ],
+      },
+      {
+        role: "Fleet manager",
+        scenarios: [
+          ["Follow up on an overdue payment", "Find late payments and see which drivers you need to contact first."],
+          ["Plan a workshop visit", "Review breakdown records and service reminders to schedule the work."],
+        ],
+      },
+      {
+        role: "Driver",
+        scenarios: [
+          ["Find your revenue target", "Open VTC Driver to see the amount your fleet manager has set for you."],
+          ["Record a payment", "Enter the amount you paid in VTC Driver so your fleet manager can approve it."],
+        ],
+      },
+    ],
     login: "Log in",
     ctaContact: "Contact us",
     contactTitle: "Let’s talk about your fleet",
