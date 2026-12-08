@@ -9,6 +9,7 @@ import {
 } from "react";
 
 const stillDuration = 5000;
+const leadTypography = { fontSize: "18px", lineHeight: "28px" };
 
 function HeroBackdrop({ slide, running, onProgress, onAdvance }) {
   const videoRef = useRef(null);
@@ -216,8 +217,7 @@ export function Hero({
                   style={{
                     margin: "0",
                     maxWidth: "680px",
-                    fontSize: "18px",
-                    lineHeight: "28px",
+                    ...leadTypography,
                     color: "#DDE7F7",
                   }}
                 >
@@ -349,8 +349,9 @@ export function Hero({
                     }}
                   >
                     <span
+                      className="rd-lead"
                       style={{
-                        fontSize: "20px",
+                        ...leadTypography,
                         fontWeight: "500",
                         letterSpacing: "-0.01em",
                         color: "rgb(255, 255, 255)",
