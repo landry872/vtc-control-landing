@@ -18,14 +18,13 @@ export function getLandingData(st, setState, actions) {
     nav2: "Fonctionnalités",
     nav3: "Comment ça marche",
     nav4: "Tarifs",
-    useCasesTitle: "VTC Control selon votre rôle",
+    useCasesTitle: "Une flotte, trois rôles",
     useCasesByRole: [
       {
         role: "Propriétaire de flotte",
         featured: {
           product: "Ewa Track · Suivi GPS",
-          title: "Véhicules en temps réel",
-          detail: "Localisez vos véhicules équipés et retrouvez leurs trajets.",
+          detail: "Localisez vos véhicules équipés en direct et retrouvez leurs trajets.",
         },
         scenarios: [
           ["Rentabilité par véhicule", "Comparez recettes et dépenses."],
@@ -39,7 +38,6 @@ export function getLandingData(st, setState, actions) {
         role: "Gestionnaire de flotte",
         featured: {
           product: "Ewa Track · Suivi GPS",
-          title: "Zones d’alerte et trajets",
           detail: "Recevez les alertes d’entrée et de sortie de zone, puis rejouez un trajet.",
         },
         scenarios: [
@@ -54,7 +52,6 @@ export function getLandingData(st, setState, actions) {
         role: "Chauffeur",
         featured: {
           product: "VTC Driver",
-          title: "Objectifs de recette",
           detail: "Consultez l’objectif fixé par votre gestionnaire et suivez votre progression.",
         },
         scenarios: [
@@ -215,14 +212,13 @@ export function getLandingData(st, setState, actions) {
     nav2: "Features",
     nav3: "How it works",
     nav4: "Pricing",
-    useCasesTitle: "VTC Control for your role",
+    useCasesTitle: "One fleet, three roles",
     useCasesByRole: [
       {
         role: "Fleet owner",
         featured: {
           product: "Ewa Track · GPS tracking",
-          title: "Live vehicle locations",
-          detail: "Locate equipped vehicles and review their past trips.",
+          detail: "Locate equipped vehicles in real time and review their past trips.",
         },
         scenarios: [
           ["Profit per vehicle", "Compare revenue and expenses."],
@@ -236,7 +232,6 @@ export function getLandingData(st, setState, actions) {
         role: "Fleet manager",
         featured: {
           product: "Ewa Track · GPS tracking",
-          title: "Zone alerts and trip history",
           detail: "Get zone entry and exit alerts and replay past trips.",
         },
         scenarios: [
@@ -251,7 +246,6 @@ export function getLandingData(st, setState, actions) {
         role: "Driver",
         featured: {
           product: "VTC Driver",
-          title: "Revenue targets",
           detail: "Check the target set by your fleet manager and track your progress.",
         },
         scenarios: [

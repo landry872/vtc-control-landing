@@ -84,6 +84,7 @@ function drawWindshield(stage, cars, photoBox, progress) {
     "--tx": smooth(0.62, 0.95, progress),
     "--sh": 1 - smooth(0.12, 0.6, progress),
     "--cue": 1 - smooth(0, 0.1, progress),
+    "--rd-intro-nudge": 1 - smooth(0, 0.11, progress),
     "--bgs": 1 + 0.3 * (1 - smooth(0, 0.95, progress)),
   };
   for (const [name, value] of Object.entries(properties))
