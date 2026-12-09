@@ -8,6 +8,12 @@ const profilePhotos = [
   "/assets/profile-driver.jpg",
 ];
 
+const profileScreenshots = [
+  "/assets/profile-owner-ui.webp",
+  "/assets/profile-manager-ui.webp",
+  "/assets/profile-driver-ui.webp",
+];
+
 const stackedLayout =
   "(min-width: 900px) and (min-height: 680px) and (prefers-reduced-motion: no-preference)";
 
@@ -116,7 +122,8 @@ export function UseCases({ t }) {
                   <ul className="rd-profile-scenarios" role="list">
                     {scenarios.map(([title, detail]) => (
                       <li key={title}>
-                        <strong>{title}.</strong>{" "}{detail}
+                        <strong>{title}</strong>
+                        <span>{detail}</span>
                       </li>
                     ))}
                   </ul>
@@ -125,7 +132,8 @@ export function UseCases({ t }) {
                   </a>
                 </div>
                 <div className="rd-profile-photo">
-                  <img src={profilePhotos[index]} alt="" loading="lazy" decoding="async" />
+                  <img className="rd-profile-portrait" src={profilePhotos[index]} alt="" loading="lazy" decoding="async" />
+                  <img className="rd-profile-screenshot" src={profileScreenshots[index]} alt="" loading="lazy" decoding="async" />
                 </div>
               </article>
             ))}
