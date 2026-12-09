@@ -276,31 +276,27 @@ body {
 }
 
 .rd-use-cases {
-  padding-block: clamp(48px, 6vw, 88px);
+  padding-block: clamp(28px, 4vw, 56px) clamp(28px, 3.5vw, 52px);
   scroll-margin-top: 72px;
   background: #f4f7fc;
   color: #0a1a38;
 }
 
-.rd-profile-story {
-  --rd-profile-top: 88px;
-  --rd-profile-step: clamp(300px, 49svh, 480px);
-  --rd-profile-rise: clamp(180px, 39svh, 330px);
-}
-
-.rd-profile-stage > h2 {
+.rd-profile-heading {
+  padding-block: 12px clamp(20px, 2.5vw, 34px);
+  background: #f4f7fc;
   text-align: center;
 }
 
 .rd-profile-deck {
   display: grid;
-  gap: clamp(16px, 2.5vw, 32px);
-  margin-top: clamp(24px, 3.5vw, 44px);
+  gap: clamp(16px, 2vw, 28px);
 }
 
 .rd-profile-panel {
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  min-height: clamp(480px, 64svh, 600px);
   overflow: clip;
   border: 1px solid #dfe8f4;
   border-radius: 24px;
@@ -309,7 +305,7 @@ body {
 
 .rd-profile-copy {
   align-self: center;
-  padding: clamp(24px, 3vw, 44px);
+  padding: clamp(28px, 4vw, 56px);
 }
 
 .rd-profile-role {
@@ -317,23 +313,22 @@ body {
 }
 
 .rd-profile-scenarios {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px clamp(14px, 2vw, 26px);
-  margin: 20px 0 24px;
+  margin: 18px 0 28px;
   padding: 0;
   list-style: none;
 }
 
 .rd-profile-scenarios li {
   display: grid;
-  align-content: start;
-  gap: 4px;
-  padding-top: 9px;
-  border-top: 1px solid #dfe8f4;
+  gap: 5px;
+  padding-block: clamp(10px, 1.15vw, 16px);
   color: #475569;
-  font-size: 14px;
-  line-height: 1.45;
+  font-size: var(--rd-copy-size);
+  line-height: 1.5;
+}
+
+.rd-profile-scenarios li + li {
+  border-top: 1px solid #e4ebf5;
 }
 
 .rd-profile-scenarios strong {
@@ -344,7 +339,6 @@ body {
 
 .rd-profile-photo {
   position: relative;
-  min-height: 360px;
   background: #dce5f1;
 }
 
@@ -362,56 +356,22 @@ body {
   object-position: center 29%;
 }
 
-.rd-profile-screenshot {
-  position: absolute;
-  inset-inline-end: clamp(14px, 2vw, 28px);
-  inset-block-end: clamp(14px, 2vw, 28px);
-  display: block;
-  width: clamp(138px, 42%, 220px);
-  height: auto;
-  border: 1px solid rgb(255 255 255 / 80%);
-  border-radius: 12px;
-  box-shadow: 0 8px 24px rgb(9 25 49 / 24%);
-}
+@media (min-width: 900px) and (min-height: 680px) {
+  .rd-profile-heading {
+    position: sticky;
+    z-index: 1;
+    top: 72px;
+  }
 
-.rd-profile-story[data-stacked]::after {
-  display: block;
-  height: calc(var(--rd-profile-step) * var(--rd-profile-transitions));
-  content: "";
-}
-
-.rd-profile-story[data-stacked] .rd-profile-stage {
-  position: sticky;
-  top: var(--rd-profile-top);
-}
-
-.rd-profile-story[data-stacked] .rd-profile-deck {
-  overflow: clip;
-  padding-block: 22px 12px;
-  margin-top: clamp(12px, 2vw, 26px);
-}
-
-.rd-profile-story[data-stacked] .rd-profile-panel {
-  grid-area: 1 / 1;
-  opacity: calc(var(--rd-profile-entry, 0) * (1 - var(--rd-profile-covered, 0) * 0.32));
-  transform: translateY(
-      calc((1 - var(--rd-profile-entry, 0)) * var(--rd-profile-rise) - var(--rd-profile-covered, 0) * 16px)
-    )
-    scale(calc(1 - var(--rd-profile-covered, 0) * 0.035));
-  transform-origin: center top;
-}
-
-.rd-profile-story[data-stacked] .rd-profile-panel:not([data-current]) {
-  pointer-events: none;
-}
-
-.rd-profile-story[data-stacked] .rd-profile-copy {
-  opacity: max(0, calc(1 - var(--rd-profile-covered, 0) * 1.6));
+  .rd-profile-cta {
+    scroll-margin-top: 182px;
+  }
 }
 
 @media (max-width: 760px) {
   .rd-profile-panel {
     grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
     max-width: 540px;
     width: 100%;
     justify-self: center;
@@ -424,14 +384,6 @@ body {
 
   .rd-profile-photo {
     aspect-ratio: 4 / 3;
-    min-height: 0;
-  }
-}
-
-@media (max-width: 400px) {
-  .rd-profile-scenarios {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 9px;
   }
 }
 
