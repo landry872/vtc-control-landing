@@ -236,24 +236,6 @@ body {
   visibility: hidden;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .rd-live .rd-intro-stage:not(.rd-intro-done) .rd-photo-box {
-    transform-origin: center top;
-    animation: rd-intro-nudge 2.8s ease-in-out infinite;
-  }
-
-  @keyframes rd-intro-nudge {
-    0%, 100% {
-      transform: translateY(0) scale(1);
-    }
-
-    46% {
-      transform: translateY(var(--rd-intro-nudge-y, 0px))
-        scale(var(--rd-intro-nudge-scale, 1));
-    }
-  }
-}
-
 .rd-hero-heading {
   display: flex;
   flex-direction: column;

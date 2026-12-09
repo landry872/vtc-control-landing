@@ -39,11 +39,6 @@ function drawWindshield(stage, cars, photoBox, progress) {
       height * (portrait ? 0.58 : 0.62) - 1480 * scale,
     ),
   );
-  const photoHeight = photo.height * scale;
-  const nudgeStrength = 1 - smooth(0, 0.14, progress);
-  const nudgeDistance = Math.min(42, Math.max(24, height * 0.048));
-  const bottomOverscan = top + photoHeight - height;
-  const nudgeScale = Math.max(0, nudgeDistance - bottomOverscan) / photoHeight;
   const focusX = left + 1186 * scale;
   const focusY = top + 1324 * scale;
   const fullZoom = Math.max(
@@ -76,7 +71,7 @@ function drawWindshield(stage, cars, photoBox, progress) {
     left: left + "px",
     top: top + "px",
     width: photo.width * scale + "px",
-    height: photoHeight + "px",
+    height: photo.height * scale + "px",
   });
   cars.style.transform = `translate(${centerX - zoom * focusX}px, ${centerY - zoom * focusY}px) scale(${zoom})`;
 
@@ -89,8 +84,6 @@ function drawWindshield(stage, cars, photoBox, progress) {
     "--tx": smooth(0.62, 0.95, progress),
     "--sh": 1 - smooth(0.12, 0.6, progress),
     "--cue": 1 - smooth(0, 0.1, progress),
-    "--rd-intro-nudge-y": `${-nudgeDistance * nudgeStrength}px`,
-    "--rd-intro-nudge-scale": 1 + nudgeScale * nudgeStrength,
     "--bgs": 1 + 0.3 * (1 - smooth(0, 0.95, progress)),
   };
   for (const [name, value] of Object.entries(properties))
