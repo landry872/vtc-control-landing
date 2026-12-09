@@ -1,4 +1,5 @@
 import { links } from "../links.js";
+import { ButtonArrow } from "../components.jsx";
 
 export function Contact({ t }) {
   function validateRequiredText(event) {
@@ -64,6 +65,7 @@ export function Contact({ t }) {
             className="rd-btn rd-btn-y"
           >
             {t.contactSubmit}
+            <ButtonArrow />
           </button>
         </form>
       </div>

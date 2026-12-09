@@ -111,19 +111,16 @@ export function Process({
                         }}
                       >
                         <span
+                          className="rd-step-title"
                           style={{
-                            fontSize: "20px",
-                            lineHeight: "28px",
-                            fontWeight: "500",
                             color: "#111827",
                           }}
                         >
                           {s.title}
                         </span>
                         <span
+                          className="rd-step-copy"
                           style={{
-                            fontSize: "16px",
-                            lineHeight: "24px",
                             color: "#64748B",
                           }}
                         >
