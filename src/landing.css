@@ -276,14 +276,14 @@ body {
 }
 
 .rd-use-cases {
-  padding-block: clamp(28px, 4vw, 56px) clamp(28px, 3.5vw, 52px);
+  padding-block: clamp(24px, 3.5svh, 40px) clamp(28px, 3.5vw, 52px);
   scroll-margin-top: 72px;
   background: #f4f7fc;
   color: #0a1a38;
 }
 
 .rd-profile-heading {
-  padding-block: 12px clamp(20px, 2.5vw, 34px);
+  padding-block: 12px clamp(18px, 2.7svh, 28px);
   background: #f4f7fc;
   text-align: center;
 }
@@ -305,7 +305,7 @@ body {
 
 .rd-profile-copy {
   align-self: center;
-  padding: clamp(28px, 4vw, 56px);
+  padding: clamp(28px, 4.8svh, 46px) clamp(28px, 4vw, 56px);
 }
 
 .rd-profile-role {
@@ -313,18 +313,18 @@ body {
 }
 
 .rd-profile-scenarios {
-  margin: 18px 0 28px;
+  margin: 14px 0 22px;
   padding: 0;
   list-style: none;
 }
 
 .rd-profile-scenarios li {
   display: grid;
-  gap: 5px;
-  padding-block: clamp(10px, 1.15vw, 16px);
+  gap: 4px;
+  padding-block: clamp(9px, 1.4svh, 14px);
   color: #475569;
-  font-size: var(--rd-copy-size);
-  line-height: 1.5;
+  font-size: 15px;
+  line-height: 1.4;
 }
 
 .rd-profile-scenarios li + li {
