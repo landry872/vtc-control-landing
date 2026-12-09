@@ -276,8 +276,9 @@ body {
 }
 
 .rd-use-cases {
+  --rd-profile-nav-height: 72px;
   padding-block: clamp(24px, 3.5svh, 40px) clamp(28px, 3.5vw, 52px);
-  scroll-margin-top: 72px;
+  scroll-margin-top: var(--rd-profile-nav-height);
   background: #f4f7fc;
   color: #0a1a38;
 }
@@ -289,11 +290,12 @@ body {
 }
 
 .rd-profile-deck {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: clamp(16px, 2vw, 28px);
 }
 
-.rd-profile-panel {
+.rd-profile-surface {
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
   min-height: clamp(480px, 64svh, 600px);
@@ -360,21 +362,35 @@ body {
   .rd-profile-heading {
     position: sticky;
     z-index: 1;
-    top: 72px;
+    top: var(--rd-profile-nav-height);
+  }
+
+  .rd-profile-panel {
+    position: sticky;
+    top: calc(var(--rd-profile-nav-height) + var(--rd-profile-heading-height, 92px));
   }
 
   .rd-profile-cta {
-    scroll-margin-top: 182px;
+    scroll-margin-top: calc(var(--rd-profile-nav-height) + var(--rd-profile-heading-height, 92px) + 20px);
+  }
+}
+
+@media (min-width: 900px) and (min-height: 680px) and (prefers-reduced-motion: no-preference) {
+  .rd-profile-surface {
+    transform: scale(var(--rd-profile-scale, 1));
   }
 }
 
 @media (max-width: 760px) {
   .rd-profile-panel {
-    grid-template-columns: minmax(0, 1fr);
-    min-height: 0;
     max-width: 540px;
     width: 100%;
-    justify-self: center;
+    align-self: center;
+  }
+
+  .rd-profile-surface {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
     border-radius: 20px;
   }
 
