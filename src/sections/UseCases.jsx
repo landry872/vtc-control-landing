@@ -8,76 +8,83 @@ const profilePhotos = [
   "/assets/profile-driver.jpg",
 ];
 
-const animatedLayout =
-  "(min-width: 821px) and (min-height: 660px) and (prefers-reduced-motion: no-preference)";
+const stackedLayout =
+  "(min-width: 900px) and (min-height: 680px) and (prefers-reduced-motion: no-preference)";
 
-function fadeBetween(value, start, end) {
-  const fraction = Math.min(1, Math.max(0, (value - start) / (end - start)));
-  return fraction * fraction * (3 - 2 * fraction);
+function easeCard(progress) {
+  const position = Math.max(0, Math.min(1, (progress - 0.06) / 0.8));
+  return position * position * (3 - 2 * position);
 }
 
 export function UseCases({ t }) {
   const storyRef = useRef(null);
-  const profiles = t.useCasesByRole;
+  const stageRef = useRef(null);
+  const deckRef = useRef(null);
 
   useLayoutEffect(() => {
     const story = storyRef.current;
-    const photos = story.querySelector(".rd-profile-photos");
-    const portrait = photos.firstElementChild;
-    const copy = story.querySelector(".rd-profile-copy");
-    const panels = [...story.querySelectorAll(".rd-profile-panel")];
-    const media = window.matchMedia(animatedLayout);
+    const stage = stageRef.current;
+    const deck = deckRef.current;
+    const cards = Array.from(deck.children);
+    const media = window.matchMedia(stackedLayout);
+    const lastIndex = cards.length - 1;
     let frame = 0;
     let step = 0;
-    let stickyTop = 0;
+    let top = 0;
+    let progress = 0;
 
     function paint() {
       frame = 0;
-      if (!media.matches || !step) return;
+      if (!step) return;
 
-      const progress = Math.max(
-        0,
-        Math.min(panels.length - 1, (stickyTop - story.getBoundingClientRect().top) / step),
-      );
+      progress = Math.max(0, Math.min(lastIndex, (top - story.getBoundingClientRect().top) / step));
+      const activeIndex = Math.round(progress);
 
-      panels.forEach((panel, index) => {
-        const offset = progress - index;
-        const opacity = offset < 0
-          ? fadeBetween(offset, -0.5, -0.13)
-          : 1 - fadeBetween(offset, 0.17, 0.5);
-        panel.style.setProperty("--rd-profile-opacity", opacity);
-        panel.inert = index !== Math.round(progress);
+      cards.forEach((card, index) => {
+        const entry = index === 0 ? 1 : easeCard(progress - index + 1);
+        const covered = easeCard(progress - index);
+        card.style.setProperty("--rd-profile-entry", entry);
+        card.style.setProperty("--rd-profile-covered", covered);
+        card.toggleAttribute("data-current", index === activeIndex);
       });
     }
 
     function measure() {
-      story.toggleAttribute("data-animated", media.matches);
-      if (!media.matches) {
-        panels.forEach((panel) => { panel.inert = false; });
-        return;
-      }
-      const copyOverhang = Math.max(0, copy.offsetHeight - portrait.offsetHeight);
-      story.style.setProperty("--rd-profile-copy-overhang", `${copyOverhang}px`);
-      step = portrait.offsetHeight + parseFloat(getComputedStyle(photos).rowGap);
-      stickyTop = parseFloat(getComputedStyle(portrait).top);
+      story.toggleAttribute("data-stacked", media.matches);
+      step = media.matches ? (story.offsetHeight - stage.offsetHeight) / lastIndex : 0;
+      top = step ? parseFloat(getComputedStyle(stage).top) : 0;
       if (frame) cancelAnimationFrame(frame);
       paint();
     }
 
     function schedule() {
-      if (media.matches && !frame) frame = requestAnimationFrame(paint);
+      if (step && !frame) frame = requestAnimationFrame(paint);
+    }
+
+    function revealFocusedCard(event) {
+      const card = event.target.closest(".rd-profile-panel");
+      const index = cards.indexOf(card);
+      if (!step || index < 0 || Math.abs(progress - index) < 0.12) return;
+
+      // A keyboard-focused link must be visible even when its card is still waiting to enter.
+      const storyTop = window.scrollY + story.getBoundingClientRect().top;
+      window.scrollTo({ top: storyTop - top + step * index, behavior: "instant" });
+      if (frame) cancelAnimationFrame(frame);
+      paint();
     }
 
     const observer = new ResizeObserver(measure);
-    observer.observe(portrait);
-    observer.observe(copy);
-    measure();
+    observer.observe(stage);
     media.addEventListener("change", measure);
     window.addEventListener("resize", measure);
     window.addEventListener("scroll", schedule, { passive: true });
+    deck.addEventListener("focusin", revealFocusedCard);
+    measure();
+
     return () => {
       observer.disconnect();
       if (frame) cancelAnimationFrame(frame);
+      deck.removeEventListener("focusin", revealFocusedCard);
       media.removeEventListener("change", measure);
       window.removeEventListener("resize", measure);
       window.removeEventListener("scroll", schedule);
@@ -90,50 +97,38 @@ export function UseCases({ t }) {
       className="rd-section rd-use-cases"
       aria-labelledby="use-cases-title"
     >
-      <div className="rd-wrap">
-        <h2 id="use-cases-title">{t.useCasesTitle}</h2>
-        <div className="rd-profile-story" ref={storyRef}>
-          <div className="rd-profile-photos" aria-hidden="true">
-            {profilePhotos.map((src, index) => (
-              <div
-                className="rd-profile-photo"
-                key={src}
-                style={{ "--rd-profile-row": index * 2 + 1 }}
+      <div
+        className="rd-wrap rd-profile-story"
+        ref={storyRef}
+        style={{ "--rd-profile-transitions": t.useCasesByRole.length - 1 }}
+      >
+        <div className="rd-profile-stage" ref={stageRef}>
+          <h2 id="use-cases-title">{t.useCasesTitle}</h2>
+          <div className="rd-profile-deck" ref={deckRef}>
+            {t.useCasesByRole.map(({ role, scenarios }, index) => (
+              <article
+                className="rd-profile-panel"
+                key={profilePhotos[index]}
+                aria-labelledby={`rd-profile-role-${index}`}
               >
-                <img src={src} alt="" loading="lazy" decoding="async" />
-              </div>
-            ))}
-          </div>
-          <div className="rd-profile-copy-track">
-            <div className="rd-profile-copy">
-              {profiles.map(({ role, featured, scenarios, cta, ctaTarget }, index) => (
-                <article
-                  className="rd-profile-panel"
-                  key={profilePhotos[index]}
-                  style={{ "--rd-profile-row": index * 2 + 2 }}
-                  aria-labelledby={`rd-profile-role-${index}`}
-                >
-                  <h3 className="rd-profile-role" id={`rd-profile-role-${index}`}>
-                    {role}
-                  </h3>
-                  <p className="rd-profile-intro">
-                    <strong>{featured.product}</strong>
-                    {featured.detail}
-                  </p>
+                <div className="rd-profile-copy">
+                  <h3 className="rd-profile-role" id={`rd-profile-role-${index}`}>{role}</h3>
                   <ul className="rd-profile-scenarios" role="list">
                     {scenarios.map(([title, detail]) => (
                       <li key={title}>
-                        <h4>{title}</h4>
-                        <p>{detail}</p>
+                        <strong>{title}.</strong>{" "}{detail}
                       </li>
                     ))}
                   </ul>
-                  <a className="rd-btn rd-btn-link rd-profile-cta" href={links[ctaTarget]}>
-                    {cta}<ButtonArrow />
+                  <a className="rd-btn rd-btn-y rd-profile-cta" href={links.contact}>
+                    {t.ctaContact}<ButtonArrow />
                   </a>
-                </article>
-              ))}
-            </div>
+                </div>
+                <div className="rd-profile-photo">
+                  <img src={profilePhotos[index]} alt="" loading="lazy" decoding="async" />
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </div>
