@@ -18,12 +18,12 @@ export function getLandingData(st, setState, actions) {
     nav2: "Fonctionnalités",
     nav3: "Comment ça marche",
     nav4: "Tarifs",
-    useCasesTitle: "Du bureau au volant",
+    useCasesTitle: "À chaque rôle, ses outils",
     useCasesByRole: [
       {
         role: "Propriétaire de flotte",
         scenarios: [
-          ["Géolocalisation en temps réel", "Repérez vos véhicules équipés sur la carte et consultez leurs trajets."],
+          ["Géolocalisation en temps réel", "Avec Ewa Track, localisez vos véhicules équipés et retrouvez leurs trajets."],
           ["Alertes de zone (géofencing)", "Délimitez une zone et soyez alerté lorsqu’un véhicule y entre ou en sort."],
           ["Rentabilité par véhicule", "Comparez recettes et charges pour savoir ce que vous rapporte chaque véhicule."],
           ["Contrôle des versements", "Repérez les versements manquants et les écarts avec les montants attendus."],
@@ -197,12 +197,12 @@ export function getLandingData(st, setState, actions) {
     nav2: "Features",
     nav3: "How it works",
     nav4: "Pricing",
-    useCasesTitle: "From the office to the road",
+    useCasesTitle: "The right tools for each role",
     useCasesByRole: [
       {
         role: "Fleet owner",
         scenarios: [
-          ["Live vehicle tracking", "Locate equipped vehicles on the map and review their past journeys."],
+          ["Live vehicle tracking", "Use Ewa Track to locate equipped vehicles and review past journeys."],
           ["Geofencing alerts", "Set a zone and get an alert when a vehicle enters or leaves it."],
           ["Profit per vehicle", "Compare income and costs to see what each vehicle earns."],
           ["Payment checks", "Spot missed payments and gaps against the amounts due."],
