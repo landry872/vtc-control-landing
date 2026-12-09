@@ -263,7 +263,7 @@ body {
 }
 
 .rd-profile-photo:first-child img {
-  object-position: center 45%;
+  object-position: center 31%;
 }
 
 .rd-profile-role {
@@ -353,7 +353,17 @@ body {
 }
 
 .rd-profile-story .rd-profile-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
   margin-top: 2px;
+  padding: 0 18px;
+  border-radius: 12px;
+  background: #facc15;
+  color: #111827;
+  font-size: 15px;
+  font-weight: 600;
   text-decoration: none;
 }
 
