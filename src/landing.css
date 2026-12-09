@@ -395,6 +395,10 @@ body {
   pointer-events: none;
 }
 
+.rd-profile-story[data-stacked] .rd-profile-copy {
+  opacity: max(0, calc(1 - var(--rd-profile-covered, 0) * 1.6));
+}
+
 @media (max-width: 760px) {
   .rd-profile-panel {
     grid-template-columns: minmax(0, 1fr);
