@@ -19,11 +19,11 @@ body {
   width: 100%;
   background: #fbfaf9;
   color: #111827;
-  font-family: "DM Sans", system-ui, sans-serif;
+  font-family: "Inter Tight", system-ui, sans-serif;
 }
 
 .rd :is(h1, h2, h3, h4, h5, h6) {
-  font-family: inherit;
+  font-family: "DM Sans", "Inter Tight", system-ui, sans-serif;
   /* Section JSX still sets legacy tracking on some headings. */
   font-weight: 500 !important;
   letter-spacing: -0.025em !important;
@@ -238,17 +238,18 @@ body {
 
 @media (prefers-reduced-motion: no-preference) {
   .rd-live .rd-intro-stage:not(.rd-intro-done) .rd-photo-box {
-    animation: rd-intro-nudge 3.8s ease-in-out infinite;
+    transform-origin: center top;
+    animation: rd-intro-nudge 2.8s ease-in-out infinite;
   }
 
   @keyframes rd-intro-nudge {
-    0%, 18%, 88%, 100% {
-      transform: none;
+    0%, 100% {
+      transform: translateY(0) scale(1);
     }
 
-    53% {
-      transform: translateY(calc(-1.2% * var(--rd-intro-nudge, 0)))
-        scale(calc(1 + 0.03 * var(--rd-intro-nudge, 0)));
+    46% {
+      transform: translateY(var(--rd-intro-nudge-y, 0px))
+        scale(var(--rd-intro-nudge-scale, 1));
     }
   }
 }
