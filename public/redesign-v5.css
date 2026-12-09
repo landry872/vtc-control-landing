@@ -295,8 +295,10 @@
 .rd-foot-grid > :first-child { flex: 0 1 340px; }
 .rd-foot-cols { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 40px 64px; }
 .rd-foot-cols > * { min-width: 140px; }
-.rd-flink { border: 0; background: transparent; padding: 0; text-align: left; cursor: pointer; transition: color 150ms ease, transform 150ms ease; }
-.rd-flink:hover { color: #2554AE !important; transform: translateX(3px); }
+.rd-flink { border: 0; background: transparent; padding: 0; text-align: left; cursor: pointer; transition: color 150ms ease; }
+.rd-flink:hover { color: #2554AE !important; }
+.rd-mobile-menu .rd-flink { transition-property: color, transform; }
+.rd-mobile-menu .rd-flink:hover { transform: translateX(3px); }
 /* footer: dotted world map (from the current site) behind the final call to action */
 /* the dotted map is used as a mask, so its dots take a neutral grey */
 .rd-foot-map { position: absolute; left: 0; right: 0; top: 0; height: 560px; pointer-events: none; background: rgba(115, 115, 115, 0.26); -webkit-mask: url("./assets/1dd5f0b172933d8e6b0420b17715875f.png") 50% 0 / auto 100% no-repeat, linear-gradient(180deg, #000 0%, #000 55%, transparent 100%); -webkit-mask-composite: source-in; mask: url("./assets/1dd5f0b172933d8e6b0420b17715875f.png") 50% 0 / auto 100% no-repeat, linear-gradient(180deg, #000 0%, #000 55%, transparent 100%); mask-composite: intersect; }
