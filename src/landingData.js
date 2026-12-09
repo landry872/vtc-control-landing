@@ -23,22 +23,66 @@ export function getLandingData(st, setState, actions) {
       {
         role: "Propriétaire de flotte",
         scenarios: [
-          ["Vérifier ce que rapporte un véhicule", "Comparez ses recettes et ses dépenses pour voir s’il reste rentable."],
-          ["Identifier un versement manquant", "Comparez les montants attendus et encaissés par véhicule pour repérer un écart."],
+          [
+            "Localiser ses véhicules à distance",
+            "Voyez en direct où se trouvent vos véhicules équipés et consultez leurs trajets passés.",
+            "Ewa Track · Suivi GPS",
+          ],
+          [
+            "Mesurer la rentabilité par véhicule",
+            "Comparez recettes, dépenses et soldes pour savoir ce que chaque véhicule vous rapporte.",
+          ],
+          [
+            "Repérer les versements manquants",
+            "Comparez ce qui était prévu et ce qui a été encaissé, véhicule par véhicule.",
+          ],
+          [
+            "Suivre ses contrats avec VTCC Owner",
+            "Si un partenaire gère vos véhicules, retrouvez les conditions et les échéances de vos contrats dans l’application dédiée.",
+          ],
         ],
       },
       {
         role: "Gestionnaire de flotte",
         scenarios: [
-          ["Relancer un chauffeur en retard", "Repérez les versements en retard et identifiez les chauffeurs à relancer en priorité."],
-          ["Préparer un passage à l’atelier", "Consultez l’historique des pannes et les rappels d’entretien pour planifier l’intervention."],
+          [
+            "Surveiller les zones et les trajets",
+            "Définissez vos zones, recevez une alerte à l’entrée ou à la sortie et rejouez un trajet pour vérifier un écart.",
+            "Ewa Track · Suivi GPS",
+          ],
+          [
+            "Relancer les versements en retard",
+            "Identifiez les chauffeurs à relancer à partir des écarts entre les recettes attendues et les versements reçus.",
+          ],
+          [
+            "Préparer une intervention à l’atelier",
+            "Consultez les pannes signalées, l’historique du véhicule et les rappels d’entretien.",
+          ],
+          [
+            "Rapprocher les recettes Yango",
+            "Synchronisez les courses, suivez les commissions et rapprochez les versements de la plateforme.",
+          ],
         ],
       },
       {
         role: "Chauffeur",
         scenarios: [
-          ["Retrouver son objectif de recette", "Consultez dans VTC Driver le montant que votre gestionnaire vous a fixé."],
-          ["Déclarer un versement", "Saisissez le montant versé dans VTC Driver pour que votre gestionnaire puisse le valider."],
+          [
+            "Suivre son objectif de recette",
+            "Consultez dans VTC Driver le montant fixé par votre gestionnaire et suivez votre avancement.",
+          ],
+          [
+            "Déclarer un versement",
+            "Saisissez votre versement dans VTC Driver pour le transmettre à votre gestionnaire pour validation.",
+          ],
+          [
+            "Signaler une panne ou un incident",
+            "Remontez le problème depuis l’application et consultez l’état du signalement.",
+          ],
+          [
+            "Recevoir ses tâches et consignes",
+            "Retrouvez les missions attribuées et suivez leur validation dans VTC Driver.",
+          ],
         ],
       },
     ],
@@ -196,22 +240,66 @@ export function getLandingData(st, setState, actions) {
       {
         role: "Fleet owner",
         scenarios: [
-          ["Check what a vehicle earns", "Compare its revenue and expenses to see whether it is still profitable."],
-          ["Spot a missing payment", "Compare expected and received payments for each vehicle to identify any gaps."],
+          [
+            "Locate your vehicles remotely",
+            "See where your equipped vehicles are in real time and review their past trips.",
+            "Ewa Track · GPS tracking",
+          ],
+          [
+            "Measure profit per vehicle",
+            "Compare revenue, expenses and balances to see what each vehicle earns.",
+          ],
+          [
+            "Spot missing payments",
+            "Compare expected and received payments for each vehicle.",
+          ],
+          [
+            "Track contracts in VTCC Owner",
+            "If a partner manages your vehicles, review your contract terms and deadlines in the dedicated app.",
+          ],
         ],
       },
       {
         role: "Fleet manager",
         scenarios: [
-          ["Follow up on an overdue payment", "Find late payments and see which drivers you need to contact first."],
-          ["Plan a workshop visit", "Review breakdown records and service reminders to schedule the work."],
+          [
+            "Monitor zones and journeys",
+            "Set up zones, get entry and exit alerts and replay a trip to investigate an exception.",
+            "Ewa Track · GPS tracking",
+          ],
+          [
+            "Follow up on late payments",
+            "Compare expected revenue with payments received to see which drivers to contact first.",
+          ],
+          [
+            "Plan a workshop visit",
+            "Review reported breakdowns, vehicle records and maintenance reminders.",
+          ],
+          [
+            "Reconcile Yango revenue",
+            "Sync trips, track platform commissions and reconcile Yango payments.",
+          ],
         ],
       },
       {
         role: "Driver",
         scenarios: [
-          ["Find your revenue target", "Open VTC Driver to see the amount your fleet manager has set for you."],
-          ["Record a payment", "Enter the amount you paid in VTC Driver so your fleet manager can approve it."],
+          [
+            "Track your revenue target",
+            "See the amount your fleet manager has set and track your progress in VTC Driver.",
+          ],
+          [
+            "Report a payment",
+            "Enter your payment in VTC Driver and send it to your fleet manager for approval.",
+          ],
+          [
+            "Report a breakdown or incident",
+            "Report the issue in the app and check the status of your report.",
+          ],
+          [
+            "Receive tasks and instructions",
+            "See what has been assigned to you and track approval in VTC Driver.",
+          ],
         ],
       },
     ],
