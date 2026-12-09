@@ -22,68 +22,48 @@ export function getLandingData(st, setState, actions) {
     useCasesByRole: [
       {
         role: "Propriétaire de flotte",
+        featured: {
+          product: "Ewa Track · Suivi GPS",
+          title: "Véhicules en temps réel",
+          detail: "Localisez vos véhicules équipés et retrouvez leurs trajets.",
+        },
         scenarios: [
-          [
-            "Localiser ses véhicules à distance",
-            "Voyez en direct où se trouvent vos véhicules équipés et consultez leurs trajets passés.",
-            "Ewa Track · Suivi GPS",
-          ],
-          [
-            "Mesurer la rentabilité par véhicule",
-            "Comparez recettes, dépenses et soldes pour savoir ce que chaque véhicule vous rapporte.",
-          ],
-          [
-            "Repérer les versements manquants",
-            "Comparez ce qui était prévu et ce qui a été encaissé, véhicule par véhicule.",
-          ],
-          [
-            "Suivre ses contrats avec VTCC Owner",
-            "Si un partenaire gère vos véhicules, retrouvez les conditions et les échéances de vos contrats dans l’application dédiée.",
-          ],
+          ["Rentabilité par véhicule", "Comparez recettes et dépenses."],
+          ["Versements manquants", "Repérez les écarts d’encaissement."],
+          ["Contrats et échéances", "Suivez vos véhicules confiés avec VTCC Owner."],
         ],
+        cta: "Parler de ma flotte",
+        ctaTarget: "contact",
       },
       {
         role: "Gestionnaire de flotte",
+        featured: {
+          product: "Ewa Track · Suivi GPS",
+          title: "Zones d’alerte et trajets",
+          detail: "Recevez les alertes d’entrée et de sortie de zone, puis rejouez un trajet.",
+        },
         scenarios: [
-          [
-            "Surveiller les zones et les trajets",
-            "Définissez vos zones, recevez une alerte à l’entrée ou à la sortie et rejouez un trajet pour vérifier un écart.",
-            "Ewa Track · Suivi GPS",
-          ],
-          [
-            "Relancer les versements en retard",
-            "Identifiez les chauffeurs à relancer à partir des écarts entre les recettes attendues et les versements reçus.",
-          ],
-          [
-            "Préparer une intervention à l’atelier",
-            "Consultez les pannes signalées, l’historique du véhicule et les rappels d’entretien.",
-          ],
-          [
-            "Rapprocher les recettes Yango",
-            "Synchronisez les courses, suivez les commissions et rapprochez les versements de la plateforme.",
-          ],
+          ["Retards de versement", "Identifiez les chauffeurs à relancer."],
+          ["Entretien et pannes", "Retrouvez les signalements et les rappels."],
+          ["Recettes Yango", "Rapprochez courses, commissions et versements."],
         ],
+        cta: "Demander une démo",
+        ctaTarget: "contact",
       },
       {
         role: "Chauffeur",
+        featured: {
+          product: "VTC Driver",
+          title: "Objectifs de recette",
+          detail: "Consultez l’objectif fixé par votre gestionnaire et suivez votre progression.",
+        },
         scenarios: [
-          [
-            "Suivre son objectif de recette",
-            "Consultez dans VTC Driver le montant fixé par votre gestionnaire et suivez votre avancement.",
-          ],
-          [
-            "Déclarer un versement",
-            "Saisissez votre versement dans VTC Driver pour le transmettre à votre gestionnaire pour validation.",
-          ],
-          [
-            "Signaler une panne ou un incident",
-            "Remontez le problème depuis l’application et consultez l’état du signalement.",
-          ],
-          [
-            "Recevoir ses tâches et consignes",
-            "Retrouvez les missions attribuées et suivez leur validation dans VTC Driver.",
-          ],
+          ["Déclaration de versement", "Transmettez votre versement pour validation."],
+          ["Pannes et incidents", "Signalez un problème et suivez son traitement."],
+          ["Tâches et consignes", "Retrouvez vos missions et leur statut."],
         ],
+        cta: "Découvrir VTC Driver",
+        ctaTarget: "driver",
       },
     ],
     login: "Se connecter",
@@ -239,68 +219,48 @@ export function getLandingData(st, setState, actions) {
     useCasesByRole: [
       {
         role: "Fleet owner",
+        featured: {
+          product: "Ewa Track · GPS tracking",
+          title: "Live vehicle locations",
+          detail: "Locate equipped vehicles and review their past trips.",
+        },
         scenarios: [
-          [
-            "Locate your vehicles remotely",
-            "See where your equipped vehicles are in real time and review their past trips.",
-            "Ewa Track · GPS tracking",
-          ],
-          [
-            "Measure profit per vehicle",
-            "Compare revenue, expenses and balances to see what each vehicle earns.",
-          ],
-          [
-            "Spot missing payments",
-            "Compare expected and received payments for each vehicle.",
-          ],
-          [
-            "Track contracts in VTCC Owner",
-            "If a partner manages your vehicles, review your contract terms and deadlines in the dedicated app.",
-          ],
+          ["Profit per vehicle", "Compare revenue and expenses."],
+          ["Missing payments", "Spot gaps between expected and received payments."],
+          ["Contracts and deadlines", "Track vehicles managed by partners in VTCC Owner."],
         ],
+        cta: "Talk about my fleet",
+        ctaTarget: "contact",
       },
       {
         role: "Fleet manager",
+        featured: {
+          product: "Ewa Track · GPS tracking",
+          title: "Zone alerts and trip history",
+          detail: "Get zone entry and exit alerts and replay past trips.",
+        },
         scenarios: [
-          [
-            "Monitor zones and journeys",
-            "Set up zones, get entry and exit alerts and replay a trip to investigate an exception.",
-            "Ewa Track · GPS tracking",
-          ],
-          [
-            "Follow up on late payments",
-            "Compare expected revenue with payments received to see which drivers to contact first.",
-          ],
-          [
-            "Plan a workshop visit",
-            "Review reported breakdowns, vehicle records and maintenance reminders.",
-          ],
-          [
-            "Reconcile Yango revenue",
-            "Sync trips, track platform commissions and reconcile Yango payments.",
-          ],
+          ["Late payments", "See which drivers need a follow-up."],
+          ["Maintenance and breakdowns", "Review reported issues and reminders."],
+          ["Yango revenue", "Reconcile trips, commissions and payments."],
         ],
+        cta: "Request a demo",
+        ctaTarget: "contact",
       },
       {
         role: "Driver",
+        featured: {
+          product: "VTC Driver",
+          title: "Revenue targets",
+          detail: "Check the target set by your fleet manager and track your progress.",
+        },
         scenarios: [
-          [
-            "Track your revenue target",
-            "See the amount your fleet manager has set and track your progress in VTC Driver.",
-          ],
-          [
-            "Report a payment",
-            "Enter your payment in VTC Driver and send it to your fleet manager for approval.",
-          ],
-          [
-            "Report a breakdown or incident",
-            "Report the issue in the app and check the status of your report.",
-          ],
-          [
-            "Receive tasks and instructions",
-            "See what has been assigned to you and track approval in VTC Driver.",
-          ],
+          ["Payment reporting", "Send your payment for approval."],
+          ["Breakdowns and incidents", "Report an issue and check its status."],
+          ["Tasks and instructions", "See what’s assigned to you and track progress."],
         ],
+        cta: "Explore VTC Driver",
+        ctaTarget: "driver",
       },
     ],
     login: "Log in",

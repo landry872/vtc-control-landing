@@ -10,6 +10,7 @@ export const links = {
   terms: officialSite + "/terms-of-use",
   appStore: "https://apps.apple.com/app/vtc-control/id6479395717",
   googlePlay: "https://play.google.com/store/apps/details?id=com.psa.admin.vtc",
+  driver: officialSite + "/application-vtc",
   contact: "#contact",
   email,
   whatsapp:
