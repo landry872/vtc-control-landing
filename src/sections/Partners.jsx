@@ -11,10 +11,10 @@ export function Partners({ title }) {
       <p id="partners-title">{title}</p>
       <div className="rd-partners-window">
         <div className="rd-partners-track">
-          {[false, true].map((duplicate) => (
-            <ul key={String(duplicate)} className="rd-partners-logos" aria-hidden={duplicate || undefined}>
+          {[0, 1, 2, 3].map((copy) => (
+            <ul key={copy} className="rd-partners-logos" aria-hidden={copy > 0 || undefined}>
               {logos.map(([name, src]) => (
-                <li key={name}><img src={src} alt={duplicate ? "" : name} decoding="async" /></li>
+                <li key={name}><img src={src} alt={copy > 0 ? "" : name} decoding="async" /></li>
               ))}
             </ul>
           ))}
