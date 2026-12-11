@@ -33,7 +33,6 @@ export function Process({
           <div className="rd-wrap rd-proc">
             <div className="rd-proc-copy">
               <div className="rd-proc-heading" data-rv="">
-                <p className="rd-section-eyebrow">{t.ebProc}</p>
                 <h2 id="process-title" className="rd-h2 rd-proc-title">{t.procTitle}</h2>
                 <p>{t.procIntro}</p>
               </div>
@@ -57,7 +56,6 @@ export function Process({
                           background: s.dotBg,
                           color: s.dotFg,
                           borderColor: s.dotBd,
-                          boxShadow: s.dotSh,
                         }}
                       >
                         {s.done && (

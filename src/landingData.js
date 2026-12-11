@@ -62,7 +62,6 @@ export function getLandingData(st, setState, actions) {
     ],
     login: "Se connecter",
     ctaContact: "Demander une démo",
-    heroEyebrow: "Gestion de flotte VTC, taxi et livraison",
     heroAward: "Lauréat Orange Fab 2026",
     h1a: "Reprenez le contrôle de la rentabilité de ",
     h1c: "chaque véhicule.",
@@ -70,14 +69,14 @@ export function getLandingData(st, setState, actions) {
     heroSub:
       "Recettes, dépenses, positions, pannes : voyez ce que chaque véhicule vous rapporte vraiment, et agissez avant de perdre de l'argent.",
     heroProcess: "Voir comment ça marche",
-    partnersTitle: "Clients et partenaires",
-    constatEyebrow: "Le constat",
+    partnersTitle: "Nos clients et partenaires",
     constatTitle: "Une flotte gérée sur WhatsApp perd de l'argent sans le voir.",
     constatIntro: "Appels, messages, fichiers Excel : l'information est partout, et les pertes passent inaperçues.",
     constatMessage: "Patron, je verse demain.",
     constatLate: "Versement en retard",
     constatVehicleStatus: (days) => `Immobilisé depuis ${days} ${days === 1 ? "jour" : "jours"}`,
-    constatMapStatus: "Position inconnue · Dernier signal il y a 3 jours",
+    constatMapStatus: "Position inconnue",
+    constatLastSignal: "Dernier signal il y a 3 jours",
     constatCards: [
       ["Des versements qui manquent.", "Un chauffeur verse moins que prévu, un autre saute un jour. À la fin du mois, l'écart est là."],
       ["Des véhicules à l'arrêt.", "Une panne mal suivie, un entretien oublié : chaque jour d'arrêt est un jour sans recette."],
@@ -268,7 +267,6 @@ export function getLandingData(st, setState, actions) {
     ],
     login: "Log in",
     ctaContact: "Request a demo",
-    heroEyebrow: "Fleet management for ride-hailing, taxi and delivery",
     heroAward: "Orange Fab 2026 laureate",
     h1a: "Take back control of the profitability of ",
     h1c: "every vehicle.",
@@ -276,14 +274,14 @@ export function getLandingData(st, setState, actions) {
     heroSub:
       "Revenue, expenses, locations and breakdowns: see what each vehicle really earns and act before you lose money.",
     heroProcess: "See how it works",
-    partnersTitle: "Clients and partners",
-    constatEyebrow: "The problem",
+    partnersTitle: "Our clients and partners",
     constatTitle: "A fleet run on WhatsApp can lose money without noticing.",
     constatIntro: "Calls, messages and Excel files scatter the information, and losses go unnoticed.",
     constatMessage: "Boss, I'll pay tomorrow.",
     constatLate: "Late payment",
     constatVehicleStatus: (days) => `Off the road for ${days} ${days === 1 ? "day" : "days"}`,
-    constatMapStatus: "Location unknown · Last signal 3 days ago",
+    constatMapStatus: "Location unknown",
+    constatLastSignal: "Last signal 3 days ago",
     constatCards: [
       ["Missing payments.", "One driver pays less than expected, another skips a day. By the end of the month, the shortfall is there."],
       ["Vehicles off the road.", "A breakdown left unresolved or a missed service means another day without revenue."],
@@ -426,9 +424,8 @@ export function getLandingData(st, setState, actions) {
   const segOn = {
     bg: "#FFFFFF",
     fg: "#111827",
-    sh: "0 2px 6px rgba(15, 23, 42, 0.1)",
   };
-  const segOff = { bg: "transparent", fg: "#64748B", sh: "none" };
+  const segOff = { bg: "transparent", fg: "#64748B" };
   const dOn = { bg: "#FFFFFF", fg: "#111827" },
     dOff = { bg: "transparent", fg: "#64748B" };
   const setLang = (lang) => () => setState({ lang });
@@ -443,6 +440,7 @@ export function getLandingData(st, setState, actions) {
   const T = [
     {
       name: "Ricardo Boti",
+      company: "URBAN DRIVERS",
       role: en
         ? "Fleet manager, URBAN DRIVERS"
         : "Responsable flotte chez URBAN DRIVERS",
@@ -453,6 +451,7 @@ export function getLandingData(st, setState, actions) {
     },
     {
       name: "Dominique Gnamba",
+      company: "Veep",
       role: en ? "Founder, Veep" : "Fondateur, Veep",
       photo: "/assets/d66e5b180d4028a09390cd1db61c2c12.webp",
       quote: en
@@ -461,6 +460,7 @@ export function getLandingData(st, setState, actions) {
     },
     {
       name: "Felly Bapapa",
+      company: "Yfleet Kinshasa",
       role: en
         ? "Fleet manager, Yfleet Kinshasa"
         : "Responsable flotte chez Yfleet Kinshasa",
@@ -519,7 +519,6 @@ export function getLandingData(st, setState, actions) {
       dotBg: on || done ? "#2554AE" : "#FFFFFF",
       dotFg: on || done ? "#FFFFFF" : "#94A3B8",
       dotBd: on || done ? "#2554AE" : "#CBD5E1",
-      dotSh: on ? "0 0 0 6px rgba(37, 84, 174, 0.14)" : "none",
     };
   });
   // ---- mock-ups of the new VTC Control web app (staging, 12/2026): same labels, layout and states ----
@@ -701,7 +700,6 @@ export function getLandingData(st, setState, actions) {
     ifg,
     d: 0.15 + k * 0.12 + "s",
     bd: sel ? "#2554AE" : "#E5E7EB",
-    sh: sel ? "0 0 0 1px #2554AE" : "none",
   });
   const kbCols = [
     {
@@ -1273,7 +1271,6 @@ export function getLandingData(st, setState, actions) {
     setEn: setLang("en"),
     navCls: st.navSolid ? "rd-nav-solid" : "",
     navHidden: st.navHidden,
-    navShadow: "0 10px 30px rgba(10, 26, 56, 0.10)",
     slideNum: "0" + (st.slide + 1),
     slideLabel: slides[st.slide].label,
     menuOpen: st.menu,

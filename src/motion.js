@@ -1,5 +1,5 @@
 const PROCESS_DISTANCE = 1200;
-const QUOTE_FADE = 0.18;
+const PORTRAIT_ENTRY = 0.42;
 const clamp = (value) => Math.max(0, Math.min(1, value));
 
 export function createLandingMotion(page, { update }) {
@@ -9,9 +9,10 @@ export function createLandingMotion(page, { update }) {
   const processVisual = process.querySelector("#process-visual");
   const testimonials = page.querySelector(".rd-testimonials");
   const testimonialStage = testimonials.querySelector(".rd-testimonials-stage");
-  const quotes = [...testimonials.querySelectorAll(".rd-testimonial")].map((card) => ({
-    card,
-    quote: card.querySelector(".rd-testimonial-quote"),
+  const portraits = [...testimonials.querySelectorAll(".rd-testimonial-stacked")];
+  const testimonies = [...testimonials.querySelectorAll(".rd-testimonial")].map((item) => ({
+    item,
+    detail: item.querySelector(".rd-testimonial-detail"),
   }));
   const footer = page.querySelector(".rd-footer");
   const media = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -23,6 +24,7 @@ export function createLandingMotion(page, { update }) {
   let heroActive = false;
   let handleAnimation = 0;
   let activeProcessStep = -1;
+  let activeTestimonial = -1;
   let navSolid;
   let navHidden = false;
   let previousScrollY = Math.max(0, window.scrollY);
@@ -43,7 +45,8 @@ export function createLandingMotion(page, { update }) {
     const mode = media.matches ? "still" : testimonialDesktop.matches ? "pinned" : "flow";
     if (testimonials.dataset.mode !== mode) {
       testimonials.dataset.mode = mode;
-      for (const { card } of quotes) card.removeAttribute("aria-hidden");
+      activeTestimonial = -1;
+      for (const { detail } of testimonies) detail.removeAttribute("aria-hidden");
     }
     const processHeight = process.offsetHeight;
     const pinProcess = desktopMenu.matches && !media.matches;
@@ -66,30 +69,23 @@ export function createLandingMotion(page, { update }) {
   }
 
   function paintTestimonials() {
+    if (testimonials.dataset.mode !== "pinned") return;
+
     const bounds = testimonials.getBoundingClientRect();
-    const viewport = window.innerHeight;
-    if (testimonials.dataset.mode === "pinned") {
-      const distance = Math.max(1, bounds.height - testimonialStage.offsetHeight);
-      const position = clamp(-bounds.top / distance) * quotes.length;
-      const active = Math.min(quotes.length - 1, Math.floor(position + QUOTE_FADE / 2));
-      quotes.forEach(({ card, quote }, index) => {
-        const beforeLast = index < quotes.length - 1;
-        const elapsed = position - index;
-        const reveal = clamp(elapsed / (beforeLast ? 1 - QUOTE_FADE : 1));
-        const fadeIn = index === 0 ? 1 : clamp((elapsed + QUOTE_FADE) / QUOTE_FADE);
-        const fadeOut = beforeLast ? clamp((1 - elapsed) / QUOTE_FADE) : 1;
-        card.style.setProperty("--quote-opacity", Math.min(fadeIn, fadeOut));
-        card.style.setProperty("--quote-read", Math.ceil(reveal * quote.childElementCount));
-        card.style.setProperty("--quote-progress", reveal);
-        if (index === active) card.removeAttribute("aria-hidden");
-        else card.setAttribute("aria-hidden", "true");
-      });
-      return;
-    }
-    quotes.forEach(({ card, quote }) => {
-      const box = quote.getBoundingClientRect();
-      const progress = clamp((viewport * 0.9 - box.top) / (box.height + viewport * 0.18));
-      card.style.setProperty("--quote-read", Math.ceil(progress * quote.childElementCount));
+    const distance = Math.max(1, bounds.height - testimonialStage.offsetHeight);
+    const position = clamp(-bounds.top / distance) * portraits.length;
+    portraits.slice(1).forEach((portrait, index) => {
+      const progress = clamp((position - index - 1 + PORTRAIT_ENTRY) / PORTRAIT_ENTRY);
+      portrait.style.setProperty("--portrait-offset", (1 - progress) * 100 + "%");
+    });
+
+    const selected = Math.min(portraits.length - 1, Math.floor(position + 0.12));
+    if (selected === activeTestimonial) return;
+    activeTestimonial = selected;
+    testimonies.forEach(({ item, detail }, index) => {
+      item.toggleAttribute("data-active", index === selected);
+      if (index === selected) detail.removeAttribute("aria-hidden");
+      else detail.setAttribute("aria-hidden", "true");
     });
   }
 
