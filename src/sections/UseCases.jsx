@@ -1,20 +1,11 @@
 import { useRef, useState } from "react";
-import { ButtonArrow } from "../components.jsx";
+import { ButtonArrow, CheckItem } from "../components.jsx";
 import { links } from "../links.js";
 
-const profiles = [
-  {
-    photo: "/assets/profile-owner-office.jpg",
-    icon: "M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm5 16h.01",
-  },
-  {
-    photo: "/assets/profile-manager.jpg",
-    icon: "M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm8 14v4m-4 0h8",
-  },
-  {
-    photo: "/assets/profile-driver.jpg",
-    icon: "m5 11 2-5h10l2 5M5 17v2m14-2v2M4 11h16l1 2v4H3v-4zM6 14h2m8 0h2",
-  },
+const profilePhotos = [
+  "/assets/profile-owner-office.jpg",
+  "/assets/profile-manager.jpg",
+  "/assets/profile-driver.jpg",
 ];
 
 function StoreBadges({ t }) {
@@ -35,7 +26,7 @@ export function UseCases({ t, goContact, goTarifs }) {
   const deck = useRef(null);
   const gesture = useRef(null);
   const swiped = useRef(false);
-  const count = profiles.length;
+  const count = profilePhotos.length;
   const previous = (active + count - 1) % count;
   const next = (active + 1) % count;
 
@@ -97,8 +88,8 @@ export function UseCases({ t, goContact, goTarifs }) {
             <p className="rd-audience-status" aria-live="polite" aria-atomic="true">
               {active + 1} / {count} · {t.audienceCards[active].title}
             </p>
-            {t.audienceCards.map(({ label, title, copy, metrics }, index) => {
-              const { photo, icon } = profiles[index];
+            {t.audienceCards.map(({ title, copy, points, metrics }, index) => {
+              const photo = profilePhotos[index];
               return (
                 <article
                   className="rd-audience-card"
@@ -112,17 +103,13 @@ export function UseCases({ t, goContact, goTarifs }) {
                     <img src={photo} alt="" loading="lazy" decoding="async" draggable="false" />
                   </div>
                   <div className="rd-audience-copy">
-                    <p className="rd-audience-label">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                        <path d={icon} />
-                      </svg>
-                      {label}
-                    </p>
                     <h3 id={`audience-card-${index}`}>{title}</h3>
                     <p className="rd-audience-description">{copy}</p>
-                    <a className="rd-audience-link" href={links.contact} onClick={goContact}>
-                      {t.ctaContact}<ButtonArrow />
-                    </a>
+                    <ul className="rd-feature-checks rd-audience-checks">
+                      {points.map((point) => (
+                        <li key={point}><CheckItem label={point} /></li>
+                      ))}
+                    </ul>
                     <dl className="rd-audience-metrics">
                       {metrics.map(([word, detail]) => (
                         <div key={word}>
