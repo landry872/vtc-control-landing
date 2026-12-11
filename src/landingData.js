@@ -20,33 +20,45 @@ export function getLandingData(st, setState, actions) {
     nav2: "Fonctionnalités",
     nav3: "Comment ça marche",
     nav4: "Tarifs",
-    useCasesTitle: "À chaque rôle, ses outils.",
-    useCasesByRole: [
+    navAudience: "Pour qui",
+    audienceTitle: "Ce que VTC Control change pour vous.",
+    audienceCarousel: "carrousel",
+    audienceInstructions: "Utilisez les flèches gauche et droite pour changer de carte",
+    audiencePagination: "Choisir un profil",
+    audiencePrevious: "Profil précédent",
+    audienceNext: "Profil suivant",
+    audiencePricing: "Voir les tarifs",
+    audienceAppStore: "Télécharger dans l'App Store",
+    audienceGooglePlay: "Disponible sur Google Play",
+    audienceCards: [
       {
-        role: "Propriétaire de flotte",
-        scenarios: [
-          ["Géolocalisation en temps réel", "Avec Ewa Track, localisez vos véhicules équipés et retrouvez leurs trajets."],
-          ["Alertes de zone (géofencing)", "Délimitez une zone et soyez alerté lorsqu’un véhicule y entre ou en sort."],
-          ["Rentabilité par véhicule", "Comparez recettes et charges pour savoir ce que vous rapporte chaque véhicule."],
-          ["Contrôle des versements", "Repérez les versements manquants et les écarts avec les montants attendus."],
+        label: "Jusqu'à 10 véhicules · Application mobile",
+        title: "Entrepreneur, investisseur",
+        copy: "Vos véhicules travaillent pendant que vous êtes ailleurs. Suivez vos versements, leur position et leurs pannes depuis votre téléphone.",
+        metrics: [
+          ["Recettes", "Du jour, en direct"],
+          ["Alertes", "Versement manquant"],
+          ["GPS", "Blocage à distance"],
         ],
       },
       {
-        role: "Gestionnaire de flotte",
-        scenarios: [
-          ["Retards de versement", "Identifiez les chauffeurs à relancer et les montants encore dus."],
-          ["Rappels d’entretien", "Suivez les échéances par véhicule pour planifier les interventions."],
-          ["Suivi des incidents", "Retrouvez les pannes, les sinistres et les immobilisations par véhicule."],
-          ["Rapprochement Yango", "Comparez les courses synchronisées, les commissions et les versements reçus."],
+        label: "Plus de 10 véhicules · Plateforme web",
+        title: "Entreprise de flotte",
+        copy: "Gérez des dizaines ou des centaines de véhicules avec votre équipe, sans fichiers Excel ni relances à la main.",
+        metrics: [
+          ["1 tableau", "Pour toute la flotte"],
+          ["Yango", "Rapprochement intégré"],
+          ["Compta", "Intégrée"],
         ],
       },
       {
-        role: "Chauffeur",
-        scenarios: [
-          ["Objectifs de recettes", "Consultez le montant fixé par votre gestionnaire et suivez votre progression."],
-          ["Déclaration de versement", "Saisissez le montant versé et transmettez-le pour validation."],
-          ["Signalement d’incidents", "Informez votre gestionnaire d’une panne ou d’un sinistre et suivez le traitement."],
-          ["Missions et consignes", "Consultez les tâches qui vous sont confiées et leur statut."],
+        label: "Application VTC Driver",
+        title: "Et vos chauffeurs ?",
+        copy: "Ils voient leurs objectifs, déclarent leurs versements et signalent une panne en quelques secondes. Moins d'appels, plus de transparence.",
+        metrics: [
+          ["Objectifs", "Suivis chaque jour"],
+          ["Versements", "Déclarés dans l'app"],
+          ["Incidents", "Signalés en direct"],
         ],
       },
     ],
@@ -148,11 +160,6 @@ export function getLandingData(st, setState, actions) {
     testiLabel: "Témoignages clients",
     see: "Voir le témoignage de ",
     portrait: "Portrait de ",
-    ebApp: "Disponible sur",
-    appTitleLead: "Gardez le contrôle",
-    appTitleEnd: "où que vous soyez.",
-    appSub: "Accédez à vos données en temps réel, sur tous vos appareils.",
-    appAlt: "VTC Control sur ordinateur et sur téléphone",
     ebProc: "Comment ça marche",
     procTitle: "Un GPS dans vos véhicules. Toute votre gestion dans un seul outil.",
     procIntro: "Nous équipons vos véhicules, nous configurons votre espace, vous pilotez.",
@@ -218,33 +225,45 @@ export function getLandingData(st, setState, actions) {
     nav2: "Features",
     nav3: "How it works",
     nav4: "Pricing",
-    useCasesTitle: "The right tools for each role.",
-    useCasesByRole: [
+    navAudience: "Who it's for",
+    audienceTitle: "What VTC Control changes for you.",
+    audienceCarousel: "carousel",
+    audienceInstructions: "Use the left and right arrow keys to switch cards",
+    audiencePagination: "Choose a profile",
+    audiencePrevious: "Previous profile",
+    audienceNext: "Next profile",
+    audiencePricing: "See pricing",
+    audienceAppStore: "Download on the App Store",
+    audienceGooglePlay: "Get it on Google Play",
+    audienceCards: [
       {
-        role: "Fleet owner",
-        scenarios: [
-          ["Live vehicle tracking", "Use Ewa Track to locate equipped vehicles and review past journeys."],
-          ["Geofencing alerts", "Set a zone and get an alert when a vehicle enters or leaves it."],
-          ["Profit per vehicle", "Compare income and costs to see what each vehicle earns."],
-          ["Payment checks", "Spot missed payments and gaps against the amounts due."],
+        label: "Up to 10 vehicles · Mobile app",
+        title: "Entrepreneur, investor",
+        copy: "Your vehicles are working while you're elsewhere. Track payments, locations and breakdowns on your phone.",
+        metrics: [
+          ["Revenue", "Today's earnings, live"],
+          ["Alerts", "Missed payments"],
+          ["GPS", "Remote immobilisation"],
         ],
       },
       {
-        role: "Fleet manager",
-        scenarios: [
-          ["Late payments", "See which drivers to follow up with and how much they still owe."],
-          ["Maintenance reminders", "Check what’s due for each vehicle and schedule the work."],
-          ["Incident tracking", "Review breakdowns, accidents and time off the road by vehicle."],
-          ["Yango reconciliation", "Compare synced trips, commissions and payments received."],
+        label: "More than 10 vehicles · Web platform",
+        title: "Fleet company",
+        copy: "Manage dozens or hundreds of vehicles with your team, without spreadsheets or manual follow-ups.",
+        metrics: [
+          ["1 dashboard", "For the whole fleet"],
+          ["Yango", "Built-in reconciliation"],
+          ["Accounts", "Built in"],
         ],
       },
       {
-        role: "Driver",
-        scenarios: [
-          ["Revenue targets", "Check the target set by your fleet manager and track your progress."],
-          ["Payment reporting", "Enter the amount you paid and send it for approval."],
-          ["Incident reporting", "Tell your fleet manager about a breakdown or accident and follow up."],
-          ["Tasks and instructions", "See what’s been assigned to you and check its status."],
+        label: "VTC Driver app",
+        title: "What about your drivers?",
+        copy: "Drivers can see their targets, declare payments and report a breakdown in seconds. Fewer calls, clearer records.",
+        metrics: [
+          ["Targets", "Tracked daily"],
+          ["Payments", "Reported in the app"],
+          ["Incidents", "Reported live"],
         ],
       },
     ],
@@ -346,11 +365,6 @@ export function getLandingData(st, setState, actions) {
     testiLabel: "Customer stories",
     see: "See testimonial from ",
     portrait: "Portrait of ",
-    ebApp: "Available on",
-    appTitleLead: "Stay in control",
-    appTitleEnd: "wherever you are.",
-    appSub: "Access your data in real time, on all your devices.",
-    appAlt: "VTC Control on desktop and phone",
     ebProc: "How it works",
     procTitle: "GPS in your vehicles. All your fleet management in one tool.",
     procIntro: "We equip your vehicles and set up your workspace. You run your fleet.",
@@ -427,6 +441,7 @@ export function getLandingData(st, setState, actions) {
   const T = [
     {
       name: "Ricardo Boti",
+      logo: { src: "/assets/partner-urban-drivers.svg", alt: "Urban Drivers" },
       role: en
         ? "Fleet manager, URBAN DRIVERS"
         : "Responsable flotte chez URBAN DRIVERS",
@@ -445,6 +460,7 @@ export function getLandingData(st, setState, actions) {
     },
     {
       name: "Felly Bapapa",
+      logo: { src: "/assets/partner-yfleet.svg", alt: "Yfleet Partner" },
       role: en
         ? "Fleet manager, Yfleet Kinshasa"
         : "Responsable flotte chez Yfleet Kinshasa",
@@ -544,12 +560,7 @@ export function getLandingData(st, setState, actions) {
         paid: "Paid",
         unpaid: "Unpaid",
         expected: "Expected revenue",
-        owner: "Owner",
-        leftCol: "Left to collect",
-        inService: "Vehicles in service",
         paidCount: "Revenue paid",
-        todo: "To handle",
-        todoN: "15",
         chipVeh: "Vehicles",
         chipDrv: "Drivers",
         dayRev: "Today’s revenue",
@@ -574,12 +585,7 @@ export function getLandingData(st, setState, actions) {
         paid: "Versé",
         unpaid: "Non versé",
         expected: "Recettes attendues",
-        owner: "Propriétaire",
-        leftCol: "Reste à encaisser",
-        inService: "Véhicules en service",
         paidCount: "Recettes versées",
-        todo: "À traiter",
-        todoN: "15",
         chipVeh: "Véhicules",
         chipDrv: "Chauffeurs",
         dayRev: "Recettes du jour",
@@ -675,31 +681,6 @@ export function getLandingData(st, setState, actions) {
       d: 0.1 + k * 0.1 + "s",
     };
   });
-  // Tableau de bord › À traiter
-  const todoRows = (
-    en
-      ? [
-          ["Overdue installments", "4", "r", IC.calLate],
-          ["Installments due within 7 days", "2", "y", IC.calCheck],
-          ["Immobilized, no intervention", "1", "y", IC.fileAlert],
-          ["Overdue maintenance", "3", "r", IC.wrench],
-          ["Non-compliant files", "5", "r", IC.shield],
-        ]
-      : [
-          ["Échéances en retard", "4", "r", IC.calLate],
-          ["Échéances à régler sous 7 jours", "2", "y", IC.calCheck],
-          ["Immobilisés sans intervention", "1", "y", IC.fileAlert],
-          ["Entretiens dépassés", "3", "r", IC.wrench],
-          ["Dossiers non conformes", "5", "r", IC.shield],
-        ]
-  ).map(([l, n, tone, ic], k) => ({
-    l,
-    n,
-    ic,
-    bg: tone === "r" ? "#FEE2E2" : "#FEF3C7",
-    fg: tone === "r" ? "#DC2626" : "#B45309",
-    d: 0.1 + k * 0.08 + "s",
-  }));
   // État du parc › Pannes et maintenance
   const tagU = { tag: "Urgent", tFg: "#B91C1C", tBd: "#FCA5A5" },
     tagN = {
@@ -1277,6 +1258,7 @@ export function getLandingData(st, setState, actions) {
     goProduit: goto("fonctionnalites"),
     goFonc: goto("fonctionnalites"),
     goProcess: goto("process"),
+    goPourQui: goto("pour-qui"),
     goTarifs: goto("tarifs"),
     goFaq: goto("faq"),
     goContact: (event) => {
@@ -1306,7 +1288,6 @@ export function getLandingData(st, setState, actions) {
     procBell: ["0", "2", "15"][st.proc],
     ui,
     revRows,
-    todoRows,
     kbCols,
     vehCols,
     helloMets,
@@ -1314,17 +1295,6 @@ export function getLandingData(st, setState, actions) {
     icSync: IC.sync,
     icCar: IC.car,
     icUsers: IC.users,
-    devSide: SIDE.map((d, i) => ({
-      d,
-      bg: i === 0 ? "#E3EAF6" : "transparent",
-      fg: i === 0 ? "#1F4FA9" : "#4B5563",
-    })),
-    devTabs: [
-      [IC.grid, en ? "Home" : "Accueil"],
-      [IC.car, en ? "Fleet" : "Parc"],
-      [IC.wallet, "Finances"],
-      [IC.users, en ? "Drivers" : "Chauffeurs"],
-    ].map(([d, l], i) => ({ d, l, c: i === 0 ? "#1F4FA9" : "#9CA3AF" })),
     periods,
     plans,
     faq,
