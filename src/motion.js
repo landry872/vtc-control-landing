@@ -78,15 +78,17 @@ function drawWindshield(stage, cars, photoBox, copyBottom, progress) {
   });
   cars.style.transform = `translate(${centerX - zoom * focusX}px, ${centerY - zoom * focusY}px) scale(${zoom})`;
 
-  // At the color handoff this gray supports both black and white at AA.
-  const contrastHandoff = 0.53;
-  const skyShade = smooth(0.32, contrastHandoff, progress);
-  const sceneShade = smooth(contrastHandoff, 0.9, progress);
-  const gray = Math.round(255 - 138 * skyShade);
-  const scrimColor = [10, 26, 56].map((channel) => Math.round(gray + (channel - gray) * sceneShade));
-  const scrimOpacity = 0.54 + 0.46 * smooth(0.06, 0.32, progress) - 0.35 * smooth(0.9, 1, progress);
+  // The midpoint supports both black and white text at AA contrast.
+  const contrastHandoff = 0.55;
+  const skyShade = smooth(0.38, contrastHandoff, progress);
+  const sceneShade = smooth(contrastHandoff, 0.82, progress);
+  const navy = [10, 26, 56];
+  const scrimColor = [99, 118, 151].map((channel, i) =>
+    Math.round(255 + (channel - 255) * skyShade + (navy[i] - channel) * sceneShade),
+  );
+  const scrimOpacity = 0.54 + 0.46 * smooth(0.11, 0.49, progress) - 0.35 * smooth(0.57, 0.92, progress);
   const ink = progress < contrastHandoff
-    ? `rgb(${[10, 26, 56].map((channel) => Math.round(channel * (1 - skyShade))).join(" ")})`
+    ? `rgb(${navy.map((channel) => Math.round(channel * (1 - skyShade))).join(" ")})`
     : "#fff";
 
   const properties = {
@@ -104,7 +106,7 @@ function drawWindshield(stage, cars, photoBox, copyBottom, progress) {
     "--hero-copy-bottom": copyBottom + "px",
     "--hero-tags-o": 1 - smooth(0.015, 0.17, progress),
     "--hero-tags-v": progress < 0.17 ? "visible" : "hidden",
-    "--hero-tag-car-x": left + (portrait ? 1186 : 1050) * scale + "px",
+    "--hero-tag-car-x": left + (portrait ? 1186 : 752) * scale + "px",
     "--hero-tag-car-y": top + (portrait ? 1740 : 1660) * scale + "px",
     "--hero-tag-moto-x": left + 532 * scale + "px",
     "--hero-tag-moto-y": top + 1204 * scale + "px",
