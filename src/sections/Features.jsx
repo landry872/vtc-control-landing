@@ -7,7 +7,6 @@ function RevenueMockup({ revRows, t, ui }) {
       className="rd-shot rd-ui rd-app rd-feature-revenue"
       role="img"
       aria-label={t.bAalt}
-      style={{ boxShadow: "0 30px 60px rgba(0, 0, 0, 0.4)" }}
     >
       <div
         style={{
@@ -392,7 +391,6 @@ function MaintenanceMockup({ kbCols, t }) {
       aria-label={t.bCalt}
       style={{
         padding: "14px",
-        boxShadow: "0 20px 40px rgba(10, 26, 56, 0.12)",
       }}
     >
       <div className="rd-ui-kb">
@@ -455,7 +453,6 @@ function MaintenanceMockup({ kbCols, t }) {
                       flexDirection: "column",
                       gap: "5px",
                       borderColor: k.bd,
-                      boxShadow: k.sh,
                     }}
                   >
                     <div
@@ -593,7 +590,7 @@ function MarginMockup({ c3bars, t }) {
           padding: "16px",
           borderRadius: "16px",
           background: "#FFFFFF",
-          boxShadow: "0 12px 30px rgba(10, 26, 56, 0.1)",
+          border: "1px solid #E2E8F0",
           display: "flex",
           flexDirection: "column",
           gap: "10px",
@@ -748,7 +745,6 @@ export function Features({ c3bars, icAssistant, icSync, kbCols, revRows, t, ui }
     <section id="fonctionnalites" tabIndex={-1} className="rd-section rd-features" aria-labelledby="features-title">
       <div className="rd-wrap">
         <div className="rd-features-heading" data-rv="">
-          <p className="rd-section-eyebrow">{t.nav2}</p>
           <h2 id="features-title" className="rd-features-title">{t.featuresTitle}</h2>
         </div>
         <div className="rd-feature-grid">

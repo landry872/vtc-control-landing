@@ -13,7 +13,6 @@ export function Navigation({
   menuOpen,
   navCls,
   navHidden,
-  navShadow,
   t,
   toggleMenu,
 }) {
@@ -34,7 +33,6 @@ export function Navigation({
             borderRadius: "20px",
             background: "rgba(255, 255, 255, 0.9)",
             backdropFilter: "blur(18px)",
-            boxShadow: navShadow,
             border: "1px solid rgba(15, 23, 42, 0.06)",
           }}
         >

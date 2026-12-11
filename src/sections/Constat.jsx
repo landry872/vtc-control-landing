@@ -75,7 +75,10 @@ function UnknownPosition({ t }) {
         <path d="M106 61c-2-2-13-11-13-20a13 13 0 1 1 26 0c0 9-11 18-13 20Z" fill="#475569" />
         <path className="rd-constat-question" d="M103 37a3 3 0 1 1 5 3c-2 1-2 2-2 3m0 3v1" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" />
       </svg>
-      <span>{t.constatMapStatus}</span>
+      <span className="rd-constat-map-copy">
+        <strong>{t.constatMapStatus}</strong>
+        <span>{t.constatLastSignal}</span>
+      </span>
     </div>
   );
 }
@@ -87,7 +90,6 @@ export function Constat({ t }) {
     <section className="rd-section rd-constat" aria-labelledby="constat-title">
       <div className="rd-wrap">
         <div className="rd-constat-heading" data-rv="">
-          <p className="rd-section-eyebrow">{t.constatEyebrow}</p>
           <h2 id="constat-title" className="rd-constat-title">{t.constatTitle}</h2>
           <p>{t.constatIntro}</p>
         </div>
