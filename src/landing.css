@@ -699,6 +699,7 @@ body {
 
 #process-visual {
   min-width: 0;
+  align-self: end;
   scroll-margin-block: 82px 16px;
 }
 
