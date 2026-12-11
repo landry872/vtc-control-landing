@@ -6,7 +6,6 @@ import { Navigation } from "./sections/Navigation.jsx";
 import { Hero } from "./sections/Hero.jsx";
 import { Partners } from "./sections/Partners.jsx";
 import { Constat } from "./sections/Constat.jsx";
-import { Product } from "./sections/Product.jsx";
 import { Features } from "./sections/Features.jsx";
 import { UseCases } from "./sections/UseCases.jsx";
 import { Testimonials } from "./sections/Testimonials.jsx";
@@ -70,7 +69,7 @@ function Landing() {
   }, []);
 
   useLayoutEffect(() => {
-    const headings = page.current.querySelectorAll("h2:not(.rd-devices-title, .rd-footer-title, .rd-constat-title, .rd-proc-title)");
+    const headings = page.current.querySelectorAll("h2:not(.rd-devices-title, .rd-footer-title, .rd-constat-title, .rd-proc-title, .rd-features-title)");
     const fit = () => fitSectionHeadings(headings);
     let active = true;
 
@@ -162,7 +161,6 @@ function Landing() {
         <Partners title={data.t.partnersTitle} />
         <Constat t={data.t} />
         <Process {...data} />
-        <Product {...data} />
         <Features {...data} />
         <UseCases t={data.t} />
         <Testimonials {...data} />
