@@ -7,6 +7,7 @@ export function Navigation({
   goFonc,
   goProcess,
   goProduit,
+  goPourQui,
   goTarifs,
   menuExpanded,
   menuOpen,
@@ -48,7 +49,7 @@ export function Navigation({
           />
           <div
             className="rd-nav-links"
-            style={{ alignItems: "center", gap: "32px" }}
+            style={{ alignItems: "center", gap: "clamp(16px, 2vw, 32px)" }}
           >
             <button
               type="button"
@@ -70,6 +71,13 @@ export function Navigation({
               onClick={goProcess}
             >
               {t.nav3}
+            </button>
+            <button
+              type="button"
+              className="rd-navlink"
+              onClick={goPourQui}
+            >
+              {t.navAudience}
             </button>
             <button
               type="button"
@@ -230,6 +238,19 @@ export function Navigation({
               }}
             >
               {t.nav3}
+            </button>
+            <button
+              type="button"
+              className="rd-flink"
+              onClick={goPourQui}
+              style={{
+                fontSize: "32px",
+                lineHeight: "40px",
+                color: "#FFFFFF",
+                borderBottom: "1px solid rgba(255, 255, 255, 0.1)",
+              }}
+            >
+              {t.navAudience}
             </button>
             <button
               type="button"

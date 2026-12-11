@@ -9,7 +9,6 @@ import { Constat } from "./sections/Constat.jsx";
 import { Features } from "./sections/Features.jsx";
 import { UseCases } from "./sections/UseCases.jsx";
 import { Testimonials } from "./sections/Testimonials.jsx";
-import { Devices } from "./sections/Devices.jsx";
 import { Process } from "./sections/Process.jsx";
 import { Pricing } from "./sections/Pricing.jsx";
 import { Faq } from "./sections/Faq.jsx";
@@ -69,7 +68,7 @@ function Landing() {
   }, []);
 
   useLayoutEffect(() => {
-    const headings = page.current.querySelectorAll("h2:not(.rd-devices-title, .rd-footer-title, .rd-constat-title, .rd-proc-title, .rd-features-title)");
+    const headings = page.current.querySelectorAll("h2:not(.rd-footer-title, .rd-constat-title, .rd-proc-title, .rd-features-title, .rd-audience-title)");
     const fit = () => fitSectionHeadings(headings);
     let active = true;
 
@@ -162,9 +161,8 @@ function Landing() {
         <Constat t={data.t} />
         <Process {...data} />
         <Features {...data} />
-        <UseCases t={data.t} />
+        <UseCases t={data.t} goContact={data.goContact} goTarifs={data.goTarifs} />
         <Testimonials {...data} />
-        <Devices {...data} />
         <Pricing {...data} />
         <Faq {...data} />
         <Contact t={data.t} />
