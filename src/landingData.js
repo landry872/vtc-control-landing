@@ -153,10 +153,6 @@ export function getLandingData(st, setState, actions) {
     bCalt: "État de parc",
     bDalt: "Carte des véhicules",
     resTitle: "Ils pilotent leur flotte avec VTC Control.",
-    prev: "Témoignage précédent",
-    next: "Témoignage suivant",
-    testiLabel: "Témoignages clients",
-    see: "Voir le témoignage de ",
     portrait: "Portrait de ",
     ebProc: "Comment ça marche",
     procTitle: "Un GPS dans vos véhicules. Toute votre gestion dans un seul outil.",
@@ -177,16 +173,15 @@ export function getLandingData(st, setState, actions) {
     s2head: "Tableau de bord",
     s2alert: "Retard de versement · CE 221 KD · 2 jours",
     perBase: "de base /mois",
-    priceTitle: "Choisissez le plan qui vous convient.",
-    priceSub: "Une offre adaptée à votre flotte, à votre rythme.",
+    priceTitle: "Choisissez la formule adaptée à votre flotte.",
+    priceSub: "Un abonnement selon le nombre de véhicules. Prélèvement automatique, résiliable.",
+    priceGps: "Le boîtier GPS Ewatrack et son installation sont proposés en plus de l'abonnement.",
     periodLabel: "Période de facturation",
     recommended: "Recommandé",
     vehicles: "véhicules",
     less: "Moins de véhicules",
     more2: "Plus de véhicules",
     subscribe: "S'abonner",
-    priceNote:
-      "Tous les plans incluent 14 jours d’essai gratuit · Paiement par carte Visa ou Mobile Money.",
     faqTitle: "Questions fréquentes.",
     faqMore: "Vous avez d’autres questions ?",
     faqMoreSub: "Notre équipe répond sous 24 h.",
@@ -194,23 +189,31 @@ export function getLandingData(st, setState, actions) {
     helpMsg:
       "Bonjour ! Une question sur VTC Control, vos tarifs ou la mise en place ? Écrivez-nous, on vous répond.",
     helpOr: "ou par e-mail :",
-    contactTitle: "Parlons de votre flotte.",
-    contactIntro: "Une question sur VTC Control ou sa mise en place pour votre flotte ? Écrivez à notre équipe.",
+    contactTitle: "Prêt à voir ce que rapporte vraiment chaque véhicule ?",
+    contactIntro: "Demandez une démo : un conseiller vous montre VTC Control avec des exemples adaptés à votre flotte.",
+    contactAssurances: ["Installation du GPS par nos techniciens.","Accompagnement à la prise en main.","Une équipe basée en Côte d'Ivoire."],
     contactName: "Nom complet",
-    contactEmail: "Adresse e-mail (facultatif)",
-    contactMessage: "Votre message",
-    contactSubmit: "Envoyer le message",
-    contactSubject: "Contact VTC Control",
+    contactPhone: "Téléphone / WhatsApp",
+    contactDialCode: "Indicatif téléphonique",
+    contactCompany: "Entreprise",
+    contactFleet: "Taille de la flotte",
+    contactFleetPrompt: "Sélectionnez une taille",
+    contactFleetOptions: ["1 à 10 véhicules","11 à 50 véhicules","51 à 100 véhicules","Plus de 100 véhicules"],
+    contactCity: "Ville",
+    contactMessage: "Message",
+    contactOptional: "(facultatif)",
+    contactSubmit: "Demander ma démo",
+    contactSubject: "Demande de démo VTC Control",
     contactEmpty: "Veuillez renseigner ce champ.",
+    contactPhoneInvalid: "Saisissez un numéro de téléphone valide.",
+    contactHandoff: "Envoyez le message depuis votre messagerie pour transmettre votre demande.",
+    contactOpenEmail: "Ouvrir le message",
+    contactConfirm: "J’ai envoyé le message",
+    contactThanks: "Merci ! Un conseiller vous rappelle sous 24 h.",
+    contactPlan: "Je suis intéressé par la formule ",
     faqBtn: "Nous contacter",
-    ebFinal: "Prêt à démarrer",
-    finalA: "Reprenez le contrôle de",
-    finalB: "votre flotte.",
-    finalSubLead: "Avec VTC Control, vous savez où vous gagnez,",
-    finalSubEnd: "où vous perdez et où agir en priorité.",
     footContact: "CONTACT",
-    footBlurb:
-      "La solution de gestion de flotte VTC, taxi et livraison qui rend chaque véhicule rentable et lisible.",
+    footBlurb: "La gestion de flotte qui vous montre ce que rapporte chaque véhicule.",
   };
   const EN = {
     siteTitle: "VTC Control | Fleet management for ride-hailing, taxi and delivery",
@@ -356,10 +359,6 @@ export function getLandingData(st, setState, actions) {
     bCalt: "Fleet status",
     bDalt: "Vehicle map",
     resTitle: "They run their fleet with VTC Control.",
-    prev: "Previous testimonial",
-    next: "Next testimonial",
-    testiLabel: "Customer stories",
-    see: "See testimonial from ",
     portrait: "Portrait of ",
     ebProc: "How it works",
     procTitle: "GPS in your vehicles. All your fleet management in one tool.",
@@ -380,16 +379,15 @@ export function getLandingData(st, setState, actions) {
     s2head: "Dashboard",
     s2alert: "Late payment · CE 221 KD · 2 days",
     perBase: "base /month",
-    priceTitle: "Choose the plan that suits you.",
-    priceSub: "An offer that fits your fleet and your pace.",
+    priceTitle: "Choose the right plan for your fleet.",
+    priceSub: "Your subscription is based on the number of vehicles. Automatic payments, cancel any time.",
+    priceGps: "The Ewatrack GPS device and installation are available at an additional cost.",
     periodLabel: "Billing period",
     recommended: "Recommended",
     vehicles: "vehicles",
     less: "Fewer vehicles",
     more2: "More vehicles",
     subscribe: "Subscribe",
-    priceNote:
-      "Every plan includes a 14-day free trial · Pay by Visa card or Mobile Money.",
     faqTitle: "Frequently asked questions.",
     faqMore: "Any other questions?",
     faqMoreSub: "Our team replies within 24 hours.",
@@ -397,23 +395,31 @@ export function getLandingData(st, setState, actions) {
     helpMsg:
       "Hello! A question about VTC Control, pricing or setup? Write to us and we will get back to you.",
     helpOr: "or by email:",
-    contactTitle: "Let’s talk about your fleet.",
-    contactIntro: "Have a question about VTC Control or getting started with your fleet? Write to our team.",
+    contactTitle: "Ready to see what each vehicle really earns?",
+    contactIntro: "Request a demo. An adviser will show you VTC Control with examples tailored to your fleet.",
+    contactAssurances: ["GPS installation by our technicians.","Support to help you get started.","A team based in Côte d'Ivoire."],
     contactName: "Full name",
-    contactEmail: "Email address (optional)",
-    contactMessage: "Your message",
-    contactSubmit: "Send message",
-    contactSubject: "VTC Control enquiry",
+    contactPhone: "Phone / WhatsApp",
+    contactDialCode: "Country calling code",
+    contactCompany: "Company",
+    contactFleet: "Fleet size",
+    contactFleetPrompt: "Select a fleet size",
+    contactFleetOptions: ["1 to 10 vehicles","11 to 50 vehicles","51 to 100 vehicles","More than 100 vehicles"],
+    contactCity: "City",
+    contactMessage: "Message",
+    contactOptional: "(optional)",
+    contactSubmit: "Request my demo",
+    contactSubject: "VTC Control demo request",
     contactEmpty: "Please fill in this field.",
+    contactPhoneInvalid: "Enter a valid phone number.",
+    contactHandoff: "Send the message from your email app to complete your request.",
+    contactOpenEmail: "Open the message",
+    contactConfirm: "I sent the message",
+    contactThanks: "Thank you! An adviser will call you back within 24 hours.",
+    contactPlan: "I am interested in the ",
     faqBtn: "Contact us",
-    ebFinal: "Ready to start",
-    finalA: "Take back control of",
-    finalB: "your fleet.",
-    finalSubLead: "With VTC Control, you know where you win,",
-    finalSubEnd: "where you lose and where to act first.",
     footContact: "CONTACT",
-    footBlurb:
-      "The fleet management solution for ride-hailing, taxi and delivery that makes every vehicle profitable and readable.",
+    footBlurb: "Fleet management that shows you what each vehicle earns.",
   };
   const t = en ? EN : FR;
 
@@ -437,7 +443,6 @@ export function getLandingData(st, setState, actions) {
   const T = [
     {
       name: "Ricardo Boti",
-      logo: { src: "/assets/partner-urban-drivers.svg", alt: "Urban Drivers" },
       role: en
         ? "Fleet manager, URBAN DRIVERS"
         : "Responsable flotte chez URBAN DRIVERS",
@@ -456,7 +461,6 @@ export function getLandingData(st, setState, actions) {
     },
     {
       name: "Felly Bapapa",
-      logo: { src: "/assets/partner-yfleet.svg", alt: "Yfleet Partner" },
       role: en
         ? "Fleet manager, Yfleet Kinshasa"
         : "Responsable flotte chez Yfleet Kinshasa",
@@ -1091,23 +1095,35 @@ export function getLandingData(st, setState, actions) {
       ? [
           [
             "Who is VTC Control for?",
-            "Ride-hailing entrepreneurs, investors, fleet managers and transport companies who want more control over their business and better profitability.",
+            "Owners, investors, managers and fleet companies operating ride-hailing vehicles, taxis, motorcycles and delivery vehicles, from 2 to more than 300 vehicles.",
           ],
           [
             "What can I track with VTC Control?",
-            "Your vehicles, drivers, payments, expenses and the key indicators you need to run your fleet.",
-          ],
-          [
-            "How long does it take to get started?",
-            "Getting started is quick. Once your vehicles and drivers are added, you can start using your data right away.",
+            "Revenue and payments, expenses, vehicle locations, breakdowns, maintenance, incidents, documents and the profitability of each vehicle.",
           ],
           [
             "Is GPS required?",
-            "No. Tracking can use a vehicle GPS or, in some cases, the driver’s phone with their consent.",
+            "It is recommended. The Ewatrack GPS device lets you locate your vehicles, receive alerts and immobilise them remotely.",
           ],
           [
-            "Can I try it before paying?",
-            "Yes. A trial period lets you discover the solution before subscribing.",
+            "My vehicles already have GPS. Is it compatible?",
+            "We can activate tracking on a compatible device that is already installed. Contact us to check.",
+          ],
+          [
+            "How long does installation take?",
+            "Between 30 minutes and 1 hour per vehicle. Our technicians come to you, or you can visit a partner centre.",
+          ],
+          [
+            "Which vehicles can be fitted?",
+            "Cars, motorcycles, vans and trucks.",
+          ],
+          [
+            "Can I see the tool before buying?",
+            "Yes. Request a demo and an adviser will show you VTC Control with examples tailored to your fleet.",
+          ],
+          [
+            "Which countries do you operate in?",
+            "We operate in Côte d'Ivoire.",
           ],
           [
             "Is my data secure?",
@@ -1120,24 +1136,36 @@ export function getLandingData(st, setState, actions) {
         ]
       : [
           [
-            "À qui s’adresse VTC Control ?",
-            "Aux entrepreneurs VTC, investisseurs, gestionnaires de flotte et entreprises de transport qui veulent mieux contrôler leur activité et améliorer leur rentabilité.",
+            "À qui s'adresse VTC Control ?",
+            "Aux propriétaires, investisseurs, gestionnaires et entreprises de flotte VTC, taxi, moto et livraison, de 2 à plus de 300 véhicules.",
           ],
           [
             "Que puis-je suivre avec VTC Control ?",
-            "Vos véhicules, vos chauffeurs, vos versements, vos dépenses et les principaux indicateurs utiles à la gestion de votre flotte.",
-          ],
-          [
-            "Combien de temps faut-il pour démarrer ?",
-            "La prise en main est rapide. Après ajout des véhicules et chauffeurs, vous pouvez commencer à exploiter vos données rapidement.",
+            "Vos recettes et versements, vos dépenses, la position de vos véhicules, les pannes, entretiens et sinistres, vos documents, et la rentabilité de chaque véhicule.",
           ],
           [
             "Le GPS est-il obligatoire ?",
-            "Non. Le suivi peut se faire via un GPS véhicule ou, selon les cas, via le téléphone du chauffeur avec son accord.",
+            "Il est recommandé. Le boîtier GPS Ewatrack permet de localiser vos véhicules, de recevoir des alertes et de les bloquer à distance.",
           ],
           [
-            "Puis-je tester la solution avant de payer ?",
-            "Oui. Une période d’essai vous permet de découvrir la solution avant abonnement.",
+            "Mes véhicules ont déjà un GPS. Est-ce compatible ?",
+            "Nous pouvons activer le suivi sur un boîtier compatible déjà installé. Contactez-nous pour vérifier.",
+          ],
+          [
+            "Combien de temps prend l'installation ?",
+            "Entre 30 minutes et 1 heure par véhicule. Nos techniciens se déplacent, ou vous reçoivent dans un centre partenaire.",
+          ],
+          [
+            "Quels véhicules peut-on équiper ?",
+            "Voitures, motos, utilitaires et camions.",
+          ],
+          [
+            "Puis-je voir l'outil avant d'acheter ?",
+            "Oui. Demandez une démo : un conseiller vous présente VTC Control avec des exemples adaptés à votre flotte.",
+          ],
+          [
+            "Dans quels pays êtes-vous présents ?",
+            "Nous sommes présents en Côte d'Ivoire.",
           ],
           [
             "Mes données sont-elles sécurisées ?",
@@ -1257,6 +1285,11 @@ export function getLandingData(st, setState, actions) {
     goPourQui: goto("pour-qui"),
     goTarifs: goto("tarifs"),
     goFaq: goto("faq"),
+    goPlanContact: (event, name) => {
+      event.preventDefault();
+      actions.prefillContact(t.contactPlan + name + (en ? " plan." : "."));
+      actions.navigate("contact");
+    },
     goContact: (event) => {
       event.preventDefault();
       actions.navigate("contact");
@@ -1268,8 +1301,6 @@ export function getLandingData(st, setState, actions) {
     togglePlay: actions.togglePlay,
     c3bars,
     testiList,
-    tcarPrev: () => actions.moveTestimonials(-1),
-    tcarNext: () => actions.moveTestimonials(1),
 
     procSteps,
     proc: { s0: st.proc === 0, s1: st.proc === 1, s2: st.proc === 2 },

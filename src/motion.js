@@ -1,4 +1,5 @@
 const PROCESS_DISTANCE = 1200;
+const QUOTE_FADE = 0.18;
 const clamp = (value) => Math.max(0, Math.min(1, value));
 
 export function createLandingMotion(page, { update }) {
@@ -6,19 +7,21 @@ export function createLandingMotion(page, { update }) {
   const process = page.querySelector(".rd-proc-sec");
   const processTrack = process.parentElement;
   const processVisual = process.querySelector("#process-visual");
-  const carousel = page.querySelector(".rd-tcar");
-  const testimonials = carousel.closest("section");
+  const testimonials = page.querySelector(".rd-testimonials");
+  const testimonialStage = testimonials.querySelector(".rd-testimonials-stage");
+  const quotes = [...testimonials.querySelectorAll(".rd-testimonial")].map((card) => ({
+    card,
+    quote: card.querySelector(".rd-testimonial-quote"),
+  }));
   const footer = page.querySelector(".rd-footer");
   const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const testimonialDesktop = window.matchMedia("(min-width: 768px)");
   const desktopMenu = window.matchMedia("(min-width: 1101px)");
   const fits = [...page.querySelectorAll(".rd-fit")];
   const root = document.documentElement;
   let processTop = 0;
   let heroActive = false;
   let handleAnimation = 0;
-  let driftProgress = 0;
-  let driftOffset = 0;
-  let previousAutomaticScroll = null;
   let activeProcessStep = -1;
   let navSolid;
   let navHidden = false;
@@ -37,6 +40,11 @@ export function createLandingMotion(page, { update }) {
 
   function resize() {
     root.classList.toggle("rd-live", !media.matches);
+    const mode = media.matches ? "still" : testimonialDesktop.matches ? "pinned" : "flow";
+    if (testimonials.dataset.mode !== mode) {
+      testimonials.dataset.mode = mode;
+      for (const { card } of quotes) card.removeAttribute("aria-hidden");
+    }
     const processHeight = process.offsetHeight;
     const pinProcess = desktopMenu.matches && !media.matches;
     processTop = Math.min(0, window.innerHeight - processHeight);
@@ -57,16 +65,32 @@ export function createLandingMotion(page, { update }) {
     }
   }
 
-  function rememberCarouselScroll() {
-    const max = carousel.scrollWidth - carousel.clientWidth;
-    if (
-      previousAutomaticScroll !== null &&
-      Math.abs(previousAutomaticScroll - carousel.scrollLeft) < 1
-    ) {
-      previousAutomaticScroll = null;
-    } else if (!media.matches) {
-      driftOffset = carousel.scrollLeft - driftProgress * max;
+  function paintTestimonials() {
+    const bounds = testimonials.getBoundingClientRect();
+    const viewport = window.innerHeight;
+    if (testimonials.dataset.mode === "pinned") {
+      const distance = Math.max(1, bounds.height - testimonialStage.offsetHeight);
+      const position = clamp(-bounds.top / distance) * quotes.length;
+      const active = Math.min(quotes.length - 1, Math.floor(position + QUOTE_FADE / 2));
+      quotes.forEach(({ card, quote }, index) => {
+        const beforeLast = index < quotes.length - 1;
+        const elapsed = position - index;
+        const reveal = clamp(elapsed / (beforeLast ? 1 - QUOTE_FADE : 1));
+        const fadeIn = index === 0 ? 1 : clamp((elapsed + QUOTE_FADE) / QUOTE_FADE);
+        const fadeOut = beforeLast ? clamp((1 - elapsed) / QUOTE_FADE) : 1;
+        card.style.setProperty("--quote-opacity", Math.min(fadeIn, fadeOut));
+        card.style.setProperty("--quote-read", reveal * quote.childElementCount);
+        card.style.setProperty("--quote-progress", reveal);
+        if (index === active) card.removeAttribute("aria-hidden");
+        else card.setAttribute("aria-hidden", "true");
+      });
+      return;
     }
+    quotes.forEach(({ card, quote }) => {
+      const box = quote.getBoundingClientRect();
+      const progress = clamp((viewport * 0.9 - box.top) / (box.height + viewport * 0.18));
+      card.style.setProperty("--quote-read", progress * quote.childElementCount);
+    });
   }
 
   function paint() {
@@ -104,20 +128,7 @@ export function createLandingMotion(page, { update }) {
       paintProcess(Math.min(2, Math.floor(processProgress)), processProgress);
     }
 
-    const bounds = testimonials.getBoundingClientRect();
-    const viewport = window.innerHeight;
-    driftProgress = clamp(
-      ((viewport - bounds.top) / (viewport + bounds.height) - 0.2) / 0.55,
-    );
-    const max = carousel.scrollWidth - carousel.clientWidth;
-    const desired = Math.max(
-      0,
-      Math.min(max, driftProgress * max + driftOffset),
-    );
-    if (Math.abs(desired - carousel.scrollLeft) > 0.5) {
-      carousel.scrollLeft = desired;
-      previousAutomaticScroll = carousel.scrollLeft;
-    }
+    paintTestimonials();
   }
 
   function schedulePaint() {
@@ -155,13 +166,10 @@ export function createLandingMotion(page, { update }) {
     .querySelectorAll("[data-rv]")
     .forEach((element) => reveal.observe(element));
   layout.observe(process);
-  layout.observe(carousel);
+  layout.observe(testimonialStage);
   window.addEventListener("scroll", schedulePaint, { passive: true });
   window.addEventListener("resize", resizeAndPaint);
   document.addEventListener("visibilitychange", schedulePaint);
-  carousel.addEventListener("scroll", rememberCarouselScroll, {
-    passive: true,
-  });
   footer.addEventListener("pointermove", followPointer);
   media.addEventListener("change", onMotionPreference);
   desktopMenu.addEventListener("change", closeDesktopMenu);
@@ -195,14 +203,6 @@ export function createLandingMotion(page, { update }) {
         behavior: "smooth",
       });
     },
-    moveTestimonials(direction) {
-      const step =
-        carousel.querySelector(".rd-tcard").getBoundingClientRect().width + 20;
-      carousel.scrollBy({
-        left: direction * step,
-        behavior: media.matches ? "instant" : "smooth",
-      });
-    },
     destroy() {
       cancelAnimationFrame(handleAnimation);
       reveal.disconnect();
@@ -211,7 +211,6 @@ export function createLandingMotion(page, { update }) {
       window.removeEventListener("scroll", schedulePaint);
       window.removeEventListener("resize", resizeAndPaint);
       document.removeEventListener("visibilitychange", schedulePaint);
-      carousel.removeEventListener("scroll", rememberCarouselScroll);
       footer.removeEventListener("pointermove", followPointer);
       media.removeEventListener("change", onMotionPreference);
       desktopMenu.removeEventListener("change", closeDesktopMenu);

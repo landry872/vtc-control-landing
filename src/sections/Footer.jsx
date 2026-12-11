@@ -19,7 +19,7 @@ export function Footer({ en, enDark, footCols, fr, frDark, setEn, setFr, t }) {
           className="rd-section"
           style={{
             position: "relative",
-            paddingTop: "120px",
+            paddingTop: "64px",
             paddingBottom: "40px",
           }}
         >
@@ -27,62 +27,7 @@ export function Footer({ en, enDark, footCols, fr, frDark, setEn, setFr, t }) {
             className="rd-wrap"
             style={{ display: "flex", flexDirection: "column", gap: "72px" }}
           >
-            <div
-              className="rd-foot-cta"
-              style={{
-                position: "relative",
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "flex-start",
-                gap: "32px",
-              }}
-            >
-              <h2
-                data-rv=""
-                className="rd-giant rd-footer-title"
-                style={{
-                  margin: "0",
-                  maxWidth: "1000px",
-                  fontWeight: "400",
-                  letterSpacing: "-0.045em",
-                }}
-              >
-                {t.finalA}{" "}
-                <br />
-                <span style={{ color: "#2554AE" }}>{t.finalB}</span>
-              </h2>
-              <div
-                data-rv=""
-                style={{
-                  "--d": ".1s",
-                  display: "flex",
-                  flexWrap: "wrap",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  gap: "24px",
-                  width: "100%",
-                }}
-              >
-                <p
-                  className="rd-lead rd-footer-lead"
-                  style={{
-                    margin: "0",
-                    maxWidth: "560px",
-                    fontSize: "18px",
-                    lineHeight: "28px",
-                    color: "#64748B",
-                  }}
-                >
-                  {t.finalSubLead}{" "}
-                  <br />
-                  {t.finalSubEnd}
-                </p>
-              </div>
-            </div>
-            <div
-              className="rd-foot-grid"
-              style={{ paddingTop: "48px", borderTop: "1px solid #E2E8F0" }}
-            >
+            <div className="rd-foot-grid">
               <div
                 style={{
                   display: "flex",

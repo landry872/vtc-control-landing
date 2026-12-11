@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { ButtonArrow, CheckItem } from "../components.jsx";
+import { ButtonArrow, CarouselChevron, CheckItem } from "../components.jsx";
 import { links } from "../links.js";
 
 const profilePhotos = [
@@ -104,9 +104,7 @@ export function UseCases({ t, goContact, goTarifs }) {
           </div>
 
           <div className="rd-audience-controls">
-            <button className="rd-audience-arrow rd-audience-prev" type="button" onClick={() => select(previous)} aria-label={t.audiencePrevious}>
-              <ButtonArrow />
-            </button>
+            <CarouselChevron className="rd-audience-arrow rd-audience-prev" previous onClick={() => select(previous)} label={t.audiencePrevious} />
             <div className="rd-audience-dots" role="group" aria-label={t.audiencePagination}>
               {t.audienceCards.map(({ title }, index) => (
                 <button
@@ -118,9 +116,7 @@ export function UseCases({ t, goContact, goTarifs }) {
                 />
               ))}
             </div>
-            <button className="rd-audience-arrow rd-audience-next" type="button" onClick={() => select(next)} aria-label={t.audienceNext}>
-              <ButtonArrow />
-            </button>
+            <CarouselChevron className="rd-audience-arrow rd-audience-next" onClick={() => select(next)} label={t.audienceNext} />
           </div>
         </div>
 
