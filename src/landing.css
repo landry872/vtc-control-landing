@@ -1062,23 +1062,6 @@ body {
   opacity: 1;
 }
 
-.rd-audience-label {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0 0 10px;
-  color: #2554ae;
-  font-size: 11px;
-  font-weight: 700;
-  line-height: 1.45;
-  letter-spacing: .07em;
-  text-transform: uppercase;
-}
-
-.rd-audience-label svg {
-  flex: none;
-}
-
 .rd-audience-copy h3 {
   margin: 0 0 8px;
   font-size: var(--rd-panel-title-size);
@@ -1086,26 +1069,14 @@ body {
 }
 
 .rd-audience-description {
-  margin: 0 0 10px;
+  margin: 0 0 12px;
   color: #475569;
   font-size: var(--rd-copy-size);
   line-height: 1.5;
 }
 
-.rd-audience-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 36px;
-  margin-bottom: 12px;
-  color: #1f4fa9;
-  font-size: 15px;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.rd-audience-link:hover {
-  color: #0a1a38;
+.rd-audience-checks {
+  margin-bottom: 16px;
 }
 
 .rd-audience-metrics {
@@ -1275,7 +1246,6 @@ body {
   .rd-audience-card:is([data-position="previous"], [data-position="next"]) {
     --audience-scale: 1;
     --audience-opacity: 1;
-    contain: size;
   }
 
   .rd-audience-photo {
@@ -1284,10 +1254,6 @@ body {
 
   .rd-audience-copy {
     padding: 17px 10px 9px;
-  }
-
-  .rd-audience-metrics {
-    margin-top: 4px;
   }
 
   .rd-audience-metrics dt {

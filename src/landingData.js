@@ -32,9 +32,14 @@ export function getLandingData(st, setState, actions) {
     audienceGooglePlay: "Disponible sur Google Play",
     audienceCards: [
       {
-        label: "Jusqu'à 10 véhicules · Application mobile",
         title: "Entrepreneur, investisseur",
-        copy: "Vos véhicules travaillent pendant que vous êtes ailleurs. Suivez vos versements, leur position et leurs pannes depuis votre téléphone.",
+        copy: "Vous avez quelques véhicules et vous ne pouvez pas être sur place tous les jours ? L'application mobile vous dit ce qui se passe, où que vous soyez.",
+        points: [
+          "Vos recettes du jour et ce qui reste à encaisser.",
+          "Une alerte dès qu'un versement manque ou est incomplet.",
+          "La position de vos véhicules, et le blocage à distance.",
+          "Le suivi des pannes et des entretiens.",
+        ],
         metrics: [
           ["Recettes", "Du jour, en direct"],
           ["Alertes", "Versement manquant"],
@@ -42,9 +47,14 @@ export function getLandingData(st, setState, actions) {
         ],
       },
       {
-        label: "Plus de 10 véhicules · Plateforme web",
         title: "Entreprise de flotte",
-        copy: "Gérez des dizaines ou des centaines de véhicules avec votre équipe, sans fichiers Excel ni relances à la main.",
+        copy: "Vous gérez des dizaines ou des centaines de véhicules ? La plateforme web donne à votre équipe une vue complète de la flotte, sans Excel ni relances à la main.",
+        points: [
+          "Un tableau de bord pour toute la flotte.",
+          "Les chauffeurs à relancer et les montants encore dus.",
+          "Le rapprochement des courses et versements Yango.",
+          "La comptabilité et la marge de chaque véhicule.",
+        ],
         metrics: [
           ["1 tableau", "Pour toute la flotte"],
           ["Yango", "Rapprochement intégré"],
@@ -52,9 +62,14 @@ export function getLandingData(st, setState, actions) {
         ],
       },
       {
-        label: "Application VTC Driver",
         title: "Et vos chauffeurs ?",
-        copy: "Ils voient leurs objectifs, déclarent leurs versements et signalent une panne en quelques secondes. Moins d'appels, plus de transparence.",
+        copy: "Avec l'application VTC Driver, vos chauffeurs savent ce qu'on attend d'eux et vous tiennent informé, sans appels.",
+        points: [
+          "Leurs objectifs de recette et leur progression.",
+          "La déclaration de leurs versements, validée par vous.",
+          "Le signalement d'une panne ou d'un sinistre en quelques secondes.",
+          "Les missions et consignes que vous leur confiez.",
+        ],
         metrics: [
           ["Objectifs", "Suivis chaque jour"],
           ["Versements", "Déclarés dans l'app"],
@@ -237,9 +252,14 @@ export function getLandingData(st, setState, actions) {
     audienceGooglePlay: "Get it on Google Play",
     audienceCards: [
       {
-        label: "Up to 10 vehicles · Mobile app",
         title: "Entrepreneur, investor",
-        copy: "Your vehicles are working while you're elsewhere. Track payments, locations and breakdowns on your phone.",
+        copy: "Do you run a few vehicles but can't be there every day? See what's happening in the mobile app, wherever you are.",
+        points: [
+          "Today's revenue and what you still need to collect.",
+          "An alert when a payment is missing or incomplete.",
+          "Vehicle locations and remote immobilisation.",
+          "Breakdown and maintenance tracking.",
+        ],
         metrics: [
           ["Revenue", "Today's earnings, live"],
           ["Alerts", "Missed payments"],
@@ -247,9 +267,14 @@ export function getLandingData(st, setState, actions) {
         ],
       },
       {
-        label: "More than 10 vehicles · Web platform",
         title: "Fleet company",
-        copy: "Manage dozens or hundreds of vehicles with your team, without spreadsheets or manual follow-ups.",
+        copy: "Do you manage dozens or hundreds of vehicles? The web platform gives your team a complete view of the fleet, without Excel or manual follow-ups.",
+        points: [
+          "One dashboard for the entire fleet.",
+          "Which drivers to follow up with and how much they still owe.",
+          "Reconciliation of Yango trips and payments.",
+          "Accounts and profit margins for each vehicle.",
+        ],
         metrics: [
           ["1 dashboard", "For the whole fleet"],
           ["Yango", "Built-in reconciliation"],
@@ -257,9 +282,14 @@ export function getLandingData(st, setState, actions) {
         ],
       },
       {
-        label: "VTC Driver app",
         title: "What about your drivers?",
-        copy: "Drivers can see their targets, declare payments and report a breakdown in seconds. Fewer calls, clearer records.",
+        copy: "With the VTC Driver app, your drivers know what's expected of them and can keep you informed without calling.",
+        points: [
+          "Their revenue targets and progress.",
+          "Payment reports for you to approve.",
+          "Breakdown and incident reporting in seconds.",
+          "The jobs and instructions you assign to them.",
+        ],
         metrics: [
           ["Targets", "Tracked daily"],
           ["Payments", "Reported in the app"],
