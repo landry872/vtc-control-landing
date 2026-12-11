@@ -839,6 +839,16 @@ body {
 }
 
 @container (max-width: 380px) {
+  .rd-feature-revenue .rd-ui-row {
+    gap: 6px;
+    padding-inline: 8px;
+  }
+
+  .rd-feature-revenue .rd-ui-pill {
+    padding-inline: 5px;
+    font-size: 10px;
+  }
+
   .rd-feature-mockup .rd-ui-kb {
     gap: 6px;
   }
