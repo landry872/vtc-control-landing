@@ -28,8 +28,6 @@ export function getLandingData(st, setState, actions) {
     audiencePrevious: "Profil précédent",
     audienceNext: "Profil suivant",
     audiencePricing: "Voir les tarifs",
-    audienceAppStore: "Télécharger dans l'App Store",
-    audienceGooglePlay: "Disponible sur Google Play",
     audienceCards: [
       {
         title: "Entrepreneur, investisseur",
@@ -39,11 +37,6 @@ export function getLandingData(st, setState, actions) {
           "Une alerte dès qu'un versement manque ou est incomplet.",
           "La position de vos véhicules, et le blocage à distance.",
           "Le suivi des pannes et des entretiens.",
-        ],
-        metrics: [
-          ["Recettes", "Du jour, en direct"],
-          ["Alertes", "Versement manquant"],
-          ["GPS", "Blocage à distance"],
         ],
       },
       {
@@ -55,11 +48,6 @@ export function getLandingData(st, setState, actions) {
           "Le rapprochement des courses et versements Yango.",
           "La comptabilité et la marge de chaque véhicule.",
         ],
-        metrics: [
-          ["1 tableau", "Pour toute la flotte"],
-          ["Yango", "Rapprochement intégré"],
-          ["Compta", "Intégrée"],
-        ],
       },
       {
         title: "Et vos chauffeurs ?",
@@ -69,11 +57,6 @@ export function getLandingData(st, setState, actions) {
           "La déclaration de leurs versements, validée par vous.",
           "Le signalement d'une panne ou d'un sinistre en quelques secondes.",
           "Les missions et consignes que vous leur confiez.",
-        ],
-        metrics: [
-          ["Objectifs", "Suivis chaque jour"],
-          ["Versements", "Déclarés dans l'app"],
-          ["Incidents", "Signalés en direct"],
         ],
       },
     ],
@@ -248,8 +231,6 @@ export function getLandingData(st, setState, actions) {
     audiencePrevious: "Previous profile",
     audienceNext: "Next profile",
     audiencePricing: "See pricing",
-    audienceAppStore: "Download on the App Store",
-    audienceGooglePlay: "Get it on Google Play",
     audienceCards: [
       {
         title: "Entrepreneur, investor",
@@ -259,11 +240,6 @@ export function getLandingData(st, setState, actions) {
           "An alert when a payment is missing or incomplete.",
           "Vehicle locations and remote immobilisation.",
           "Breakdown and maintenance tracking.",
-        ],
-        metrics: [
-          ["Revenue", "Today's earnings, live"],
-          ["Alerts", "Missed payments"],
-          ["GPS", "Remote immobilisation"],
         ],
       },
       {
@@ -275,11 +251,6 @@ export function getLandingData(st, setState, actions) {
           "Reconciliation of Yango trips and payments.",
           "Accounts and profit margins for each vehicle.",
         ],
-        metrics: [
-          ["1 dashboard", "For the whole fleet"],
-          ["Yango", "Built-in reconciliation"],
-          ["Accounts", "Built in"],
-        ],
       },
       {
         title: "What about your drivers?",
@@ -289,11 +260,6 @@ export function getLandingData(st, setState, actions) {
           "Payment reports for you to approve.",
           "Breakdown and incident reporting in seconds.",
           "The jobs and instructions you assign to them.",
-        ],
-        metrics: [
-          ["Targets", "Tracked daily"],
-          ["Payments", "Reported in the app"],
-          ["Incidents", "Reported live"],
         ],
       },
     ],
