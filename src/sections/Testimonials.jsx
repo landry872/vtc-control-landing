@@ -1,11 +1,11 @@
-function PortraitCard({ quote, number, decorative = false }) {
+function PortraitCard({ quote, number }) {
   return (
     <>
       <div className="rd-testimonial-card-bar">
         <span>{quote.company}</span>
         <span>{number}</span>
       </div>
-      <img src={quote.photo} alt={decorative ? "" : quote.alt} loading="lazy" decoding="async" />
+      <img src={quote.photo} alt={quote.alt} loading="lazy" decoding="async" />
     </>
   );
 }
@@ -18,16 +18,15 @@ export function Testimonials({ t, testiList }) {
       id="temoignages"
       className="rd-testimonials"
       aria-labelledby="testimonials-title"
-      style={{ "--testimonial-count": testiList.length }}
     >
       <div className="rd-section rd-testimonials-stage">
         <div className="rd-wrap">
           <h2 id="testimonials-title" className="rd-testimonials-title">{t.resTitle}</h2>
           <div className="rd-testimonials-layout">
-            <div className="rd-testimonial-stack" aria-hidden="true">
-              {testiList.map((quote, index) => (
-                <div className="rd-testimonial-photo rd-testimonial-stacked" key={quote.name}>
-                  <PortraitCard quote={quote} number={number(index)} decorative />
+            <div className="rd-testimonial-portraits" aria-hidden="true">
+              {testiList.map((quote) => (
+                <div className="rd-testimonial-photo" key={quote.name}>
+                  <img src={quote.photo} alt="" loading="lazy" decoding="async" />
                 </div>
               ))}
             </div>
