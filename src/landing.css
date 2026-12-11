@@ -113,6 +113,18 @@ body {
   color: #111827;
 }
 
+.rd .rd-nav {
+  transition: top 380ms var(--vtc-ease-out), padding 380ms var(--vtc-ease-out), transform 220ms ease;
+}
+
+.rd-nav[data-scroll-hidden]:not(:has(:focus-visible)) {
+  transform: translateY(calc(-100% - 24px));
+}
+
+.rd-nav[data-menu-open] .rd-nav-burger {
+  visibility: hidden;
+}
+
 .rd-nav-actions {
   display: flex;
   align-items: center;
@@ -223,8 +235,30 @@ body {
 }
 
 .rd-mobile-menu {
+  --rd-menu-header-edge: 96px;
+  background: linear-gradient(transparent var(--rd-menu-header-edge), #0a1a38 var(--rd-menu-header-edge));
   overflow: auto;
   overscroll-behavior: contain;
+}
+
+.rd-nav-solid + .rd-mobile-menu {
+  --rd-menu-header-edge: 72px;
+}
+
+@media (max-width: 640px) {
+  .rd-mobile-menu {
+    --rd-menu-header-edge: 90px;
+  }
+
+  .rd-nav-solid + .rd-mobile-menu {
+    --rd-menu-header-edge: 64px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rd .rd-nav {
+    transition-duration: 120ms, 120ms, 0ms !important;
+  }
 }
 
 .rd-mobile-menu :is(a, button):focus-visible,

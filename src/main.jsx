@@ -20,6 +20,7 @@ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const initialState = {
   menu: false,
   navSolid: false,
+  navHidden: false,
   period: 0,
   steps: [0, 0, 0, 0],
   proc: 0,
@@ -94,14 +95,6 @@ function Landing() {
   }, []);
 
   useEffect(() => {
-    document.documentElement.lang = state.lang;
-    document.title =
-      state.lang === "en"
-        ? "VTC Control | Fleet management for ride-hailing, taxi and delivery"
-        : "VTC Control | Gestion de flotte VTC, taxi et livraison";
-  }, [state.lang]);
-
-  useEffect(() => {
     if (!state.menu) return;
     const menu = page.current.querySelector(".rd-mobile-menu");
     const opener = page.current.querySelector(".rd-nav-burger");
@@ -150,6 +143,15 @@ function Landing() {
     nextSlide,
     togglePlay: () => set({ playing: !state.playing }),
   });
+
+  const { siteTitle, siteDescription } = data.t;
+  useEffect(() => {
+    document.documentElement.lang = state.lang;
+    document.title = siteTitle;
+    document.querySelector('meta[name="description"]').content = siteDescription;
+    document.querySelector('meta[property="og:title"]').content = siteTitle;
+    document.querySelector('meta[property="og:description"]').content = siteDescription;
+  }, [state.lang, siteTitle, siteDescription]);
 
   return (
     <div className="rd" ref={page}>

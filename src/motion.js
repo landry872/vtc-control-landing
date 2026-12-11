@@ -1,5 +1,6 @@
 const INTRO_DISTANCE = 300;
 const PROCESS_DISTANCE = 1200;
+const NAV_HIDE_THRESHOLD = 80;
 const clamp = (value) => Math.max(0, Math.min(1, value));
 
 function smooth(start, end, progress) {
@@ -116,6 +117,8 @@ export function createLandingMotion(page, { update }) {
   let previousAutomaticScroll = null;
   let activeProcessStep = -1;
   let navSolid;
+  let navHidden = false;
+  let previousScrollY = Math.max(0, window.scrollY);
 
   const reveal = new IntersectionObserver(
     (entries) => {
@@ -203,6 +206,16 @@ export function createLandingMotion(page, { update }) {
     if (solid !== navSolid) {
       navSolid = solid;
       update("navSolid", solid);
+    }
+
+    const scrollY = Math.max(0, Math.min(window.scrollY, root.scrollHeight - window.innerHeight));
+    if (scrollY !== previousScrollY) {
+      const hidden = scrollY > NAV_HIDE_THRESHOLD && scrollY > previousScrollY;
+      if (hidden !== navHidden) {
+        navHidden = hidden;
+        update("navHidden", hidden);
+      }
+      previousScrollY = scrollY;
     }
 
     if (media.matches) return;

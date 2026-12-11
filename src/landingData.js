@@ -7,9 +7,11 @@ export function getLandingData(st, setState, actions) {
   const fmt = (n) =>
     Math.round(n)
       .toString()
-      .replace(/\B(?=(\d{3})+(?!\d))/g, en ? "," : " ");
+      .replace(/\B(?=(\d{3})+(?!\d))/g, " ");
 
   const FR = {
+    siteTitle: "VTC Control | Gestion de flotte VTC, taxi et livraison.",
+    siteDescription: "Pilotez vos véhicules, vos chauffeurs et vos recettes depuis un seul tableau de bord avec VTC Control.",
     navLabel: "Navigation principale",
     langLabel: "Langue",
     menuOpen: "Ouvrir le menu",
@@ -18,10 +20,10 @@ export function getLandingData(st, setState, actions) {
     nav2: "Fonctionnalités",
     nav3: "Comment ça marche",
     nav4: "Tarifs",
-    useCasesTitle: "À chaque rôle, ses outils",
+    useCasesTitle: "À chaque rôle, ses outils.",
     useCasesByRole: [
       {
-        role: "Propriétaire de flotte",
+        role: "Propriétaire de flotte.",
         scenarios: [
           ["Géolocalisation en temps réel", "Avec Ewa Track, localisez vos véhicules équipés et retrouvez leurs trajets."],
           ["Alertes de zone (géofencing)", "Délimitez une zone et soyez alerté lorsqu’un véhicule y entre ou en sort."],
@@ -30,7 +32,7 @@ export function getLandingData(st, setState, actions) {
         ],
       },
       {
-        role: "Gestionnaire de flotte",
+        role: "Gestionnaire de flotte.",
         scenarios: [
           ["Retards de versement", "Identifiez les chauffeurs à relancer et les montants encore dus."],
           ["Rappels d’entretien", "Suivez les échéances par véhicule pour planifier les interventions."],
@@ -39,7 +41,7 @@ export function getLandingData(st, setState, actions) {
         ],
       },
       {
-        role: "Chauffeur",
+        role: "Chauffeur.",
         scenarios: [
           ["Objectifs de recettes", "Consultez le montant fixé par votre gestionnaire et suivez votre progression."],
           ["Déclaration de versement", "Saisissez le montant versé et transmettez-le pour validation."],
@@ -53,7 +55,7 @@ export function getLandingData(st, setState, actions) {
     heroEyebrow: "Gestion de flotte VTC, taxi et livraison",
     heroAward: "Lauréat Orange Fab 2026",
     h1a: "Reprenez le contrôle de la rentabilité de ",
-    h1c: "chaque véhicule",
+    h1c: "chaque véhicule.",
     reelLabel: "Types de véhicules",
     heroSub:
       "Une vision claire de vos revenus, coûts, incidents et écarts pour prendre de meilleures décisions et protéger vos marges.",
@@ -66,7 +68,7 @@ export function getLandingData(st, setState, actions) {
     tagLate: "Retard de versement",
     pause: "Mettre la vidéo en pause",
     play: "Lire la vidéo",
-    produitTitle: "Passez du simple suivi à un contrôle total",
+    produitTitle: "Passez du simple suivi à un contrôle total.",
     produitSub:
       "Quatre leviers pour voir clair, réagir vite et faire rentrer chaque franc.",
     c1head: "Tableau de bord · aujourd’hui",
@@ -75,39 +77,39 @@ export function getLandingData(st, setState, actions) {
     c4r1: "Retard > 24 h → pénalité",
     c4r2: "Objectif : 140 000 / semaine",
     c4r3: "18 chauffeurs dans les clous",
-    p1t: "Vision unifiée",
+    p1t: "Vision unifiée.",
     p1d: "Versements, dépenses, positions et immobilisations au même endroit.",
-    p2t: "Contrôle opérationnel",
+    p2t: "Contrôle opérationnel.",
     p2d: "Alertes sur écarts, retards et anomalies avant qu’ils ne coûtent cher.",
-    p3t: "Rentabilité par véhicule",
+    p3t: "Rentabilité par véhicule.",
     p3d: "Comparez chauffeurs et véhicules. Gardez vos meilleurs actifs, coupez les pertes.",
-    p4t: "Discipline d’exploitation",
+    p4t: "Discipline d’exploitation.",
     p4d: "Objectifs, suivi et pénalités : un cadre clair pour stabiliser les résultats.",
     foncTitle: "Tout le contrôle, sur un seul tableau de bord.",
     foncSub:
       "Recettes, gestion, entretien, géolocalisation : du bureau au terrain.",
-    bAt: "Sécurisez vos recettes et détectez les pertes",
-    bA1: "Écarts et retards de versement détectés vite",
-    bA2: "Recouvrement : jour, rattrapage, exceptionnel",
-    bA3: "Soldes chauffeurs mis à jour automatiquement",
+    bAt: "Sécurisez vos recettes et détectez les pertes.",
+    bA1: "Écarts et retards de versement détectés vite.",
+    bA2: "Recouvrement : jour, rattrapage, exceptionnel.",
+    bA3: "Soldes chauffeurs mis à jour automatiquement.",
     bAalt: "Calendrier des recettes",
-    bBt: "Standardisez la gestion, stabilisez les résultats",
+    bBt: "Standardisez la gestion, stabilisez les résultats.",
     bBd: "Règles et pénalités, tableaux de bord actionnables, alertes sur baisse de performance.",
     bBalt: "Tableau de bord",
-    bCt: "Réduisez les arrêts non planifiés",
+    bCt: "Réduisez les arrêts non planifiés.",
     bCd: "Pannes, sinistres et entretiens tracés par véhicule, rappels d’entretien automatiques.",
     bCalt: "État de parc",
-    bDt: "Localisez, sécurisez, agissez au bon moment",
-    bD1: "GPS véhicule + position chauffeur",
-    bD2: "Alertes : sortie de zone, arrêt prolongé",
-    bD3: "Alarme et immobilisation à distance",
+    bDt: "Localisez, sécurisez, agissez au bon moment.",
+    bD1: "GPS véhicule + position chauffeur.",
+    bD2: "Alertes : sortie de zone, arrêt prolongé.",
+    bD3: "Alarme et immobilisation à distance.",
     bDalt: "Carte des véhicules",
-    bEt: "Module Yango",
+    bEt: "Module Yango.",
     bEd: "Synchronisation des courses, suivi des commissions et réconciliation des versements, sans ressaisie.",
-    bFt: "Application VTC Driver",
+    bFt: "Application VTC Driver.",
     bFd: "Objectifs visibles, saisie et validation des versements, position et disponibilité remontées du terrain.",
     more: "En savoir plus",
-    resTitle: "Ils pilotent leur flotte avec VTCControl",
+    resTitle: "Ils pilotent leur flotte avec VTC Control.",
     prev: "Témoignage précédent",
     next: "Témoignage suivant",
     testiLabel: "Témoignages clients",
@@ -115,11 +117,11 @@ export function getLandingData(st, setState, actions) {
     portrait: "Portrait de ",
     ebApp: "Disponible sur",
     appTitleLead: "Gardez le contrôle",
-    appTitleEnd: "où que vous soyez",
+    appTitleEnd: "où que vous soyez.",
     appSub: "Accédez à vos données en temps réel, sur tous vos appareils.",
-    appAlt: "VTCControl sur ordinateur et sur téléphone",
+    appAlt: "VTC Control sur ordinateur et sur téléphone",
     ebProc: "Comment ça marche",
-    procTitle: "Opérationnel en moins de 10 min",
+    procTitle: "Opérationnel en moins de 10 min.",
     pGoal: "Objectif",
     pFleet: "Flotte Douala",
     pPlate: "Plaque",
@@ -152,7 +154,7 @@ export function getLandingData(st, setState, actions) {
     s2head: "Tableau de bord",
     s2alert: "Retard de versement · CE 221 KD · 2 jours",
     perBase: "de base /mois",
-    priceTitle: "Choisissez le plan qui vous convient",
+    priceTitle: "Choisissez le plan qui vous convient.",
     priceSub: "Une offre adaptée à votre flotte, à votre rythme.",
     periodLabel: "Période de facturation",
     recommended: "Recommandé",
@@ -161,15 +163,15 @@ export function getLandingData(st, setState, actions) {
     more2: "Plus de véhicules",
     subscribe: "S’abonner",
     priceNote:
-      "Tous les plans incluent 14 jours d’essai gratuit · Paiement par carte Visa ou Mobile Money",
-    faqTitle: "Questions fréquentes",
+      "Tous les plans incluent 14 jours d’essai gratuit · Paiement par carte Visa ou Mobile Money.",
+    faqTitle: "Questions fréquentes.",
     faqMore: "Vous avez d’autres questions ?",
     faqMoreSub: "Notre équipe répond sous 24 h.",
-    helpName: "Support VTCControl",
+    helpName: "Support VTC Control",
     helpMsg:
-      "Bonjour ! Une question sur VTCControl, vos tarifs ou la mise en place ? Écrivez-nous, on vous répond.",
+      "Bonjour ! Une question sur VTC Control, vos tarifs ou la mise en place ? Écrivez-nous, on vous répond.",
     helpOr: "ou par e-mail :",
-    contactTitle: "Parlons de votre flotte",
+    contactTitle: "Parlons de votre flotte.",
     contactIntro: "Une question sur VTC Control ou sa mise en place pour votre flotte ? Écrivez à notre équipe.",
     contactName: "Nom complet",
     contactEmail: "Adresse e-mail (facultatif)",
@@ -181,14 +183,15 @@ export function getLandingData(st, setState, actions) {
     ebFinal: "Prêt à démarrer",
     finalA: "Reprenez le contrôle de",
     finalB: "votre flotte.",
-    finalSubLead: "Avec VTCControl, vous savez où vous gagnez,",
+    finalSubLead: "Avec VTC Control, vous savez où vous gagnez,",
     finalSubEnd: "où vous perdez et où agir en priorité.",
     footContact: "CONTACT",
     footBlurb:
       "La solution de gestion de flotte VTC, taxi et livraison qui rend chaque véhicule rentable et lisible.",
-    rights: "Tous droits réservés.",
   };
   const EN = {
+    siteTitle: "VTC Control | Fleet management for ride-hailing, taxi and delivery.",
+    siteDescription: "Manage your vehicles, drivers and revenue from a single dashboard with VTC Control.",
     navLabel: "Main navigation",
     langLabel: "Language",
     menuOpen: "Open menu",
@@ -197,10 +200,10 @@ export function getLandingData(st, setState, actions) {
     nav2: "Features",
     nav3: "How it works",
     nav4: "Pricing",
-    useCasesTitle: "The right tools for each role",
+    useCasesTitle: "The right tools for each role.",
     useCasesByRole: [
       {
-        role: "Fleet owner",
+        role: "Fleet owner.",
         scenarios: [
           ["Live vehicle tracking", "Use Ewa Track to locate equipped vehicles and review past journeys."],
           ["Geofencing alerts", "Set a zone and get an alert when a vehicle enters or leaves it."],
@@ -209,7 +212,7 @@ export function getLandingData(st, setState, actions) {
         ],
       },
       {
-        role: "Fleet manager",
+        role: "Fleet manager.",
         scenarios: [
           ["Late payments", "See which drivers to follow up with and how much they still owe."],
           ["Maintenance reminders", "Check what’s due for each vehicle and schedule the work."],
@@ -218,7 +221,7 @@ export function getLandingData(st, setState, actions) {
         ],
       },
       {
-        role: "Driver",
+        role: "Driver.",
         scenarios: [
           ["Revenue targets", "Check the target set by your fleet manager and track your progress."],
           ["Payment reporting", "Enter the amount you paid and send it for approval."],
@@ -232,7 +235,7 @@ export function getLandingData(st, setState, actions) {
     heroEyebrow: "Fleet management for ride-hailing, taxi and delivery",
     heroAward: "Orange Fab 2026 laureate",
     h1a: "Take back control of the profitability of ",
-    h1c: "every vehicle",
+    h1c: "every vehicle.",
     reelLabel: "Vehicle types",
     heroSub:
       "A clear view of your revenue, costs, incidents and gaps, so you make better decisions and protect your margins.",
@@ -245,7 +248,7 @@ export function getLandingData(st, setState, actions) {
     tagLate: "Late payment",
     pause: "Pause the video",
     play: "Play the video",
-    produitTitle: "Go from simple tracking to total control",
+    produitTitle: "Go from simple tracking to total control.",
     produitSub:
       "Four levers to see clearly, react fast and collect every franc.",
     c1head: "Dashboard · today",
@@ -254,39 +257,39 @@ export function getLandingData(st, setState, actions) {
     c4r1: "Late > 24 h → penalty",
     c4r2: "Target: 140,000 / week",
     c4r3: "18 drivers on track",
-    p1t: "Unified view",
+    p1t: "Unified view.",
     p1d: "Payments, expenses, locations and downtime in one place.",
-    p2t: "Operational control",
+    p2t: "Operational control.",
     p2d: "Alerts on gaps, delays and anomalies before they get expensive.",
-    p3t: "Profitability per vehicle",
+    p3t: "Profitability per vehicle.",
     p3d: "Compare drivers and vehicles. Keep your best assets, cut the losses.",
-    p4t: "Operating discipline",
+    p4t: "Operating discipline.",
     p4d: "Targets, tracking and penalties: a clear frame to stabilize results.",
     foncTitle: "All the control, on a single dashboard.",
     foncSub:
       "Revenue, management, maintenance, tracking: from the office to the field.",
-    bAt: "Secure your revenue and spot losses",
-    bA1: "Payment gaps and delays caught fast",
-    bA2: "Collection: daily, catch-up, one-off",
-    bA3: "Driver balances updated automatically",
+    bAt: "Secure your revenue and spot losses.",
+    bA1: "Payment gaps and delays caught fast.",
+    bA2: "Collection: daily, catch-up, one-off.",
+    bA3: "Driver balances updated automatically.",
     bAalt: "Revenue calendar",
-    bBt: "Standardize management, stabilize results",
+    bBt: "Standardize management, stabilize results.",
     bBd: "Rules and penalties, actionable dashboards, alerts when performance drops.",
     bBalt: "Dashboard",
-    bCt: "Reduce unplanned downtime",
+    bCt: "Reduce unplanned downtime.",
     bCd: "Breakdowns, claims and servicing tracked per vehicle, with automatic reminders.",
     bCalt: "Fleet status",
-    bDt: "Locate, secure, act at the right time",
-    bD1: "Vehicle GPS + driver location",
-    bD2: "Alerts: zone exit, long stop",
-    bD3: "Remote alarm and immobilization",
+    bDt: "Locate, secure, act at the right time.",
+    bD1: "Vehicle GPS + driver location.",
+    bD2: "Alerts: zone exit, long stop.",
+    bD3: "Remote alarm and immobilization.",
     bDalt: "Vehicle map",
-    bEt: "Yango module",
+    bEt: "Yango module.",
     bEd: "Ride sync, commission tracking and payment reconciliation, with no re-typing.",
-    bFt: "VTC Driver app",
+    bFt: "VTC Driver app.",
     bFd: "Visible targets, payment entry and approval, location and availability straight from the field.",
     more: "Learn more",
-    resTitle: "They run their fleet with VTCControl",
+    resTitle: "They run their fleet with VTC Control.",
     prev: "Previous testimonial",
     next: "Next testimonial",
     testiLabel: "Customer stories",
@@ -294,11 +297,11 @@ export function getLandingData(st, setState, actions) {
     portrait: "Portrait of ",
     ebApp: "Available on",
     appTitleLead: "Stay in control",
-    appTitleEnd: "wherever you are",
+    appTitleEnd: "wherever you are.",
     appSub: "Access your data in real time, on all your devices.",
-    appAlt: "VTCControl on desktop and phone",
+    appAlt: "VTC Control on desktop and phone",
     ebProc: "How it works",
-    procTitle: "Up and running in under 10 min",
+    procTitle: "Up and running in under 10 min.",
     pGoal: "Target",
     pFleet: "Douala fleet",
     pPlate: "Plate",
@@ -331,7 +334,7 @@ export function getLandingData(st, setState, actions) {
     s2head: "Dashboard",
     s2alert: "Late payment · CE 221 KD · 2 days",
     perBase: "base /month",
-    priceTitle: "Choose the plan that suits you",
+    priceTitle: "Choose the plan that suits you.",
     priceSub: "An offer that fits your fleet and your pace.",
     periodLabel: "Billing period",
     recommended: "Recommended",
@@ -340,15 +343,15 @@ export function getLandingData(st, setState, actions) {
     more2: "More vehicles",
     subscribe: "Subscribe",
     priceNote:
-      "Every plan includes a 14-day free trial · Pay by Visa card or Mobile Money",
-    faqTitle: "Frequently asked questions",
+      "Every plan includes a 14-day free trial · Pay by Visa card or Mobile Money.",
+    faqTitle: "Frequently asked questions.",
     faqMore: "Any other questions?",
     faqMoreSub: "Our team replies within 24 hours.",
-    helpName: "VTCControl support",
+    helpName: "VTC Control support",
     helpMsg:
-      "Hello! A question about VTCControl, pricing or setup? Write to us and we will get back to you.",
+      "Hello! A question about VTC Control, pricing or setup? Write to us and we will get back to you.",
     helpOr: "or by email:",
-    contactTitle: "Let’s talk about your fleet",
+    contactTitle: "Let’s talk about your fleet.",
     contactIntro: "Have a question about VTC Control or getting started with your fleet? Write to our team.",
     contactName: "Full name",
     contactEmail: "Email address (optional)",
@@ -360,12 +363,11 @@ export function getLandingData(st, setState, actions) {
     ebFinal: "Ready to start",
     finalA: "Take back control of",
     finalB: "your fleet.",
-    finalSubLead: "With VTCControl, you know where you win,",
+    finalSubLead: "With VTC Control, you know where you win,",
     finalSubEnd: "where you lose and where to act first.",
     footContact: "CONTACT",
     footBlurb:
       "The fleet management solution for ride-hailing, taxi and delivery that makes every vehicle profitable and readable.",
-    rights: "All rights reserved.",
   };
   const t = en ? EN : FR;
 
@@ -427,16 +429,16 @@ export function getLandingData(st, setState, actions) {
         : "Responsable flotte chez URBAN DRIVERS",
       photo: "/assets/eca6e8f2ee0e5a4f24f5d60815d825e8.webp",
       quote: en
-        ? "VTCControl helps us manage vehicles and collect revenue for owners more effectively. It has allowed us to reduce unpaid amounts, track repairs better and limit certain losses. We have also seen our revenue improve."
-        : "VTCControl nous aide à mieux gérer les véhicules et la collecte des recettes pour les propriétaires. La solution nous a permis de réduire les impayés, de mieux suivre les réparations et de limiter certaines pertes. Nous avons aussi constaté une amélioration de notre chiffre d’affaires.",
+        ? "VTC Control helps us manage vehicles and collect revenue for owners more effectively. It has allowed us to reduce unpaid amounts, track repairs better and limit certain losses. We have also seen our revenue improve."
+        : "VTC Control nous aide à mieux gérer les véhicules et la collecte des recettes pour les propriétaires. La solution nous a permis de réduire les impayés, de mieux suivre les réparations et de limiter certaines pertes. Nous avons aussi constaté une amélioration de notre chiffre d’affaires.",
     },
     {
       name: "Dominique Gnamba",
       role: en ? "Founder, Veep" : "Fondateur, Veep",
       photo: "/assets/d66e5b180d4028a09390cd1db61c2c12.webp",
       quote: en
-        ? "In electric mobility, we needed a clear view of the revenue generated by our vehicles. VTCControl gives us an overview of our business and helps us see what to improve. The tool is simple to use, and we are following the upcoming features closely."
-        : "Dans le secteur de la mobilité électrique, nous recherchions une solution capable de nous donner une vision claire des recettes générées par nos véhicules. VTCControl nous aide à avoir une vue d’ensemble de notre activité et à mieux identifier les points à améliorer. L’outil est simple à utiliser, et nous suivons avec intérêt les prochaines fonctionnalités.",
+        ? "In electric mobility, we needed a clear view of the revenue generated by our vehicles. VTC Control gives us an overview of our business and helps us see what to improve. The tool is simple to use, and we are following the upcoming features closely."
+        : "Dans le secteur de la mobilité électrique, nous recherchions une solution capable de nous donner une vision claire des recettes générées par nos véhicules. VTC Control nous aide à avoir une vue d’ensemble de notre activité et à mieux identifier les points à améliorer. L’outil est simple à utiliser, et nous suivons avec intérêt les prochaines fonctionnalités.",
     },
     {
       name: "Felly Bapapa",
@@ -445,8 +447,8 @@ export function getLandingData(st, setState, actions) {
         : "Responsable flotte chez Yfleet Kinshasa",
       photo: "/assets/26a8b46074083c6e2ae00d981aaa086d.webp",
       quote: en
-        ? "Bringing VTCControl into our daily operations makes us more responsive. Real-time tracking and alerts, especially for vehicle maintenance and unpaid revenue, help us follow our activity day to day."
-        : "L’intégration de VTCControl dans nos opérations quotidiennes nous aide à être plus réactifs. Le suivi en temps réel et les alertes, notamment pour l’entretien des véhicules et les recettes impayées, nous permettent de mieux suivre notre activité au quotidien.",
+        ? "Bringing VTC Control into our daily operations makes us more responsive. Real-time tracking and alerts, especially for vehicle maintenance and unpaid revenue, help us follow our activity day to day."
+        : "L’intégration de VTC Control dans nos opérations quotidiennes nous aide à être plus réactifs. Le suivi en temps réel et les alertes, notamment pour l’entretien des véhicules et les recettes impayées, nous permettent de mieux suivre notre activité au quotidien.",
     },
   ];
   const testiList = T.map((q) => ({ ...q, alt: t.portrait + q.name }));
@@ -495,7 +497,7 @@ export function getLandingData(st, setState, actions) {
       dotSh: on ? "0 0 0 6px rgba(37, 84, 174, 0.14)" : "none",
     };
   });
-  // ---- mock-ups of the new VTCControl web app (staging, 12/2026): same labels, layout and states ----
+  // ---- mock-ups of the new VTC Control web app (staging, 12/2026): same labels, layout and states ----
   const IC = {
     grid: "M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z",
     car: "M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2M7 17a2 2 0 1 0 4 0a2 2 0 1 0-4 0M15 17a2 2 0 1 0 4 0a2 2 0 1 0-4 0M11 17h4",
@@ -1062,8 +1064,8 @@ export function getLandingData(st, setState, actions) {
       cur: pl.quote ? "" : "XOF",
       unit: pl.quote
         ? en
-          ? "tailored to your fleet"
-          : "adapté à votre parc"
+          ? "tailored to your fleet."
+          : "adapté à votre parc."
         : per[3],
       tier: pl.tiers[i],
       dec: setI(Math.max(0, i - 1)),
@@ -1104,11 +1106,11 @@ export function getLandingData(st, setState, actions) {
     en
       ? [
           [
-            "Who is VTCControl for?",
+            "Who is VTC Control for?",
             "Ride-hailing entrepreneurs, investors, fleet managers and transport companies who want more control over their business and better profitability.",
           ],
           [
-            "What can I track with VTCControl?",
+            "What can I track with VTC Control?",
             "Your vehicles, drivers, payments, expenses and the key indicators you need to run your fleet.",
           ],
           [
@@ -1134,11 +1136,11 @@ export function getLandingData(st, setState, actions) {
         ]
       : [
           [
-            "À qui s’adresse VTCControl ?",
+            "À qui s’adresse VTC Control ?",
             "Aux entrepreneurs VTC, investisseurs, gestionnaires de flotte et entreprises de transport qui veulent mieux contrôler leur activité et améliorer leur rentabilité.",
           ],
           [
-            "Que puis-je suivre avec VTCControl ?",
+            "Que puis-je suivre avec VTC Control ?",
             "Vos véhicules, vos chauffeurs, vos versements, vos dépenses et les principaux indicateurs utiles à la gestion de votre flotte.",
           ],
           [
@@ -1258,6 +1260,7 @@ export function getLandingData(st, setState, actions) {
     setFr: setLang("fr"),
     setEn: setLang("en"),
     navCls: st.navSolid ? "rd-nav-solid" : "",
+    navHidden: st.navHidden,
     navShadow: "0 10px 30px rgba(10, 26, 56, 0.10)",
     enterHero: () => actions.enterHero(),
     slideNum: "0" + (st.slide + 1),
