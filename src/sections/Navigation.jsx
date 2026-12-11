@@ -11,13 +11,19 @@ export function Navigation({
   menuExpanded,
   menuOpen,
   navCls,
+  navHidden,
   navShadow,
   t,
   toggleMenu,
 }) {
   return (
     <>
-      <div className={`rd-nav ${navCls}`} inert={menuOpen || undefined}>
+      <div
+        className={`rd-nav ${navCls}`}
+        data-scroll-hidden={navHidden && !menuOpen ? "" : undefined}
+        data-menu-open={menuOpen || undefined}
+        inert={menuOpen || undefined}
+      >
         <nav
           className="rd-nav-pill"
           aria-label={t.navLabel}
@@ -143,7 +149,6 @@ export function Navigation({
               position: "fixed",
               inset: "0",
               zIndex: "60",
-              background: "#0A1A38",
               color: "#FFFFFF",
               padding: "100px 24px 32px",
               display: "flex",
@@ -164,8 +169,8 @@ export function Navigation({
                 height: "44px",
                 border: "0",
                 borderRadius: "12px",
-                background: "rgba(255, 255, 255, 0.1)",
-                color: "#FFFFFF",
+                  background: "#F1F5F9",
+                  color: "#111827",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",

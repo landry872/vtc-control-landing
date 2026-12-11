@@ -111,7 +111,7 @@ export function Pricing({ periods, plans, t }) {
                           color: "#0A1A38",
                         }}
                       >
-                        {pl.name}
+                        {pl.name}.
                       </h3>
                       <div
                         style={{
@@ -132,7 +132,7 @@ export function Pricing({ periods, plans, t }) {
                         </span>
                         <span className="rd-amount">
                           <b>{pl.amt}</b>
-                          <small>{pl.cur}</small>
+                          {pl.cur && <small>{`\u00a0${pl.cur}`}</small>}
                         </span>
                         <span
                           style={{
@@ -262,7 +262,7 @@ export function Pricing({ periods, plans, t }) {
                                   color: "#64748B",
                                 }}
                               >
-                                {"XOF"}
+                                {"\u00a0XOF"}
                               </small>{" "}
                               {t.perBase}
                             </span>

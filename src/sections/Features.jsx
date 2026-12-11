@@ -287,7 +287,7 @@ export function Features({ kbCols, revRows, t, todoRows, ui }) {
                                     whiteSpace: "nowrap",
                                   }}
                                 >
-                                  {r.amt}{" "}
+                                  {r.amt}
                                   <small
                                     style={{
                                       fontSize: "9px",
@@ -295,7 +295,7 @@ export function Features({ kbCols, revRows, t, todoRows, ui }) {
                                       color: "#6B7280",
                                     }}
                                   >
-                                    {"FCFA"}
+                                    {"\u00a0XOF"}
                                   </small>
                                 </b>
                                 <span
@@ -455,7 +455,7 @@ export function Features({ kbCols, revRows, t, todoRows, ui }) {
                               color: "#6B7280",
                             }}
                           >
-                            {"FCFA"}
+                            {"\u00a0XOF"}
                           </small>
                         </b>
                       </span>

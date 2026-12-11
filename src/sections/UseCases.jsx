@@ -101,7 +101,7 @@ export function UseCases({ t }) {
                   <ul className="rd-profile-scenarios" role="list">
                     {scenarios.map(([title, detail]) => (
                       <li key={title}>
-                        <strong>{title}</strong>
+                      <strong>{title}.</strong>
                         <span>{detail}</span>
                       </li>
                     ))}

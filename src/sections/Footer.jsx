@@ -281,10 +281,7 @@ export function Footer({ en, enDark, footCols, fr, frDark, setEn, setFr, t }) {
                 color: "#64748B",
               }}
             >
-              <span>
-                {"© 2026 Yepado SARL. "}
-                {t.rights}
-              </span>
+              <span>© 2026 Yepado SARL.</span>
               <div
                 className="rd-lang"
                 role="group"

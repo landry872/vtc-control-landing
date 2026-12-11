@@ -93,7 +93,7 @@ export function Devices({
                   "radial-gradient(closest-side, rgba(250, 204, 21, 0.22), rgba(250, 204, 21, 0))",
               }}
             ></div>
-            {/* laptop + phone, drawn from the current VTCControl app (web dashboard, mobile home) */}
+            {/* laptop + phone, drawn from the current VTC Control app (web dashboard, mobile home) */}
             <div
               className="rd-dev rd-float-y rd-app"
               role="img"
@@ -207,7 +207,7 @@ export function Devices({
                                   color: "#1F4FA9",
                                 }}
                               >
-                                {"87 500 "}
+                                {"87 500"}
                                 <small
                                   style={{
                                     fontSize: "11px",
@@ -215,7 +215,7 @@ export function Devices({
                                     color: "#6B7280",
                                   }}
                                 >
-                                  {"FCFA / 120 000"}
+                                  {"\u00a0XOF / 120 000"}
                                 </small>
                               </b>
                             </span>
@@ -343,7 +343,7 @@ export function Devices({
                                           whiteSpace: "nowrap",
                                         }}
                                       >
-                                        {m.v}{" "}
+                                        {m.v}
                                         <small
                                           style={{
                                             fontSize: "12px",
@@ -351,7 +351,7 @@ export function Devices({
                                             color: "#64748B",
                                           }}
                                         >
-                                          {"FCFA"}
+                                          {"\u00a0XOF"}
                                         </small>
                                       </b>
                                     </span>
@@ -423,7 +423,7 @@ export function Devices({
                                         whiteSpace: "nowrap",
                                       }}
                                     >
-                                      {k.v}{" "}
+                                      {k.v}
                                       <small
                                         style={{
                                           fontSize: "12px",
@@ -431,7 +431,7 @@ export function Devices({
                                           color: "#6B7280",
                                         }}
                                       >
-                                        {"FCFA"}
+                                        {"\u00a0XOF"}
                                       </small>
                                     </span>
                                     <span
@@ -809,7 +809,7 @@ export function Devices({
                               whiteSpace: "nowrap",
                             }}
                           >
-                            {"87 500 "}
+                            {"87 500"}
                             <small
                               style={{
                                 fontSize: "13px",
@@ -817,7 +817,7 @@ export function Devices({
                                 color: "rgba(255, 255, 255, 0.75)",
                               }}
                             >
-                              {"FCFA"}
+                              {"\u00a0XOF"}
                             </small>
                           </b>
                           <span className="rd-dm-prog">

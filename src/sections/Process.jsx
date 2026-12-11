@@ -132,7 +132,7 @@ export function Process({
                 ))}
               </div>
             </div>
-            {/* the VTCControl web app */}
+            {/* the VTC Control web app */}
             {/* top bar, as in the new app: vehicle and driver chips, today's revenue ring, notifications */}
             <div
               data-rv=""
@@ -258,7 +258,7 @@ export function Process({
                         whiteSpace: "nowrap",
                       }}
                     >
-                      {procPaid}{" "}
+                      {procPaid}
                       <small
                         style={{
                           fontSize: "9px",
@@ -266,7 +266,7 @@ export function Process({
                           color: "#6B7280",
                         }}
                       >
-                        {"FCFA / 120 000"}
+                        {"\u00a0XOF / 120 000"}
                       </small>
                     </b>
                   </span>
@@ -791,7 +791,7 @@ export function Process({
                                       whiteSpace: "nowrap",
                                     }}
                                   >
-                                    {m.v}{" "}
+                                    {m.v}
                                     <small
                                       style={{
                                         fontSize: "9px",
@@ -799,7 +799,7 @@ export function Process({
                                         color: "#64748B",
                                       }}
                                     >
-                                      {"FCFA"}
+                                      {"\u00a0XOF"}
                                     </small>
                                   </b>
                                 </span>
@@ -877,7 +877,7 @@ export function Process({
                                     whiteSpace: "nowrap",
                                   }}
                                 >
-                                  {k.v}{" "}
+                                  {k.v}
                                   <small
                                     style={{
                                       fontSize: "9px",
@@ -885,7 +885,7 @@ export function Process({
                                       color: "#6B7280",
                                     }}
                                   >
-                                    {"FCFA"}
+                                    {"\u00a0XOF"}
                                   </small>
                                 </span>
                                 <span
