@@ -1,4 +1,4 @@
-/* VTCControl — Refonte landing V5 · layout, responsive & motion
+/* VTC Control — Refonte landing V5 · layout, responsive & motion
 
    TYPE SCALE (strict — every text on the page uses one of these)
      display  72/76   (tablet 56/60, phone 40/44)   hero title
@@ -213,7 +213,7 @@
 .rd-stepper:last-child .rd-stepper-line { display: none; }
 .rd-stepper:focus-visible { outline: none; }
 .rd-stepper:focus-visible .rd-stepper-dot { box-shadow: var(--vtc-focus) !important; }
-/* the VTCControl web app (light, as in the real product) */
+/* the VTC Control web app (light, as in the real product) */
 .rd-pwin { display: flex; flex-direction: column; height: 560px; border-radius: 22px; overflow: hidden; background: #F6F8FB; border: 1px solid #E2E8F0; box-shadow: 0 30px 70px rgba(10, 26, 56, 0.10); }
 .rd-pwin-top { display: flex; align-items: center; gap: 16px; padding: 12px 16px; background: #FFFFFF; border-bottom: 1px solid #E8EDF4; }
 .rd-pwin-logo { flex: none; display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 10px; background: #2554AE; color: #FFFFFF; font-size: 16px; font-weight: 700; }
@@ -396,7 +396,7 @@
 
 @media (max-width: 640px) { .rd-help { max-width: none; padding: 24px; gap: 24px; } }
 
-/* ---------- app mock-ups: the new VTCControl web app (DM Sans, FCFA, light grey shell) ---------- */
+/* ---------- app mock-ups: the new VTC Control web app (DM Sans, XOF, light grey shell) ---------- */
 .rd-app { font-family: 'DM Sans', 'Inter Tight', system-ui, sans-serif; letter-spacing: 0; color: #111827; }
 .rd-ui { position: absolute; left: 40px; top: 0; width: calc(100% - 20px); height: 440px; box-sizing: border-box; border-radius: 18px 18px 0 0; background: #F9FAFB; overflow: hidden; }
 .rd-tile:hover .rd-ui { transform: translateY(-6px); }
