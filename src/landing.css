@@ -1153,8 +1153,8 @@ body {
 .rd-audience-arrow {
   position: absolute;
   z-index: 3;
-  top: 50%;
-  grid-row: 1;
+  top: calc(50% - 6px);
+  grid-row: 1 / 2;
   display: grid;
   place-items: center;
   width: 44px;
@@ -1275,6 +1275,7 @@ body {
   .rd-audience-card:is([data-position="previous"], [data-position="next"]) {
     --audience-scale: 1;
     --audience-opacity: 1;
+    contain: size;
   }
 
   .rd-audience-photo {
@@ -1283,6 +1284,10 @@ body {
 
   .rd-audience-copy {
     padding: 17px 10px 9px;
+  }
+
+  .rd-audience-metrics {
+    margin-top: 4px;
   }
 
   .rd-audience-metrics dt {
