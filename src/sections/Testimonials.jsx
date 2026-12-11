@@ -18,6 +18,7 @@ export function Testimonials({ t, testiList }) {
       id="temoignages"
       className="rd-testimonials"
       aria-labelledby="testimonials-title"
+      style={{ "--testimonial-count": testiList.length }}
     >
       <div className="rd-section rd-testimonials-stage">
         <div className="rd-wrap">
