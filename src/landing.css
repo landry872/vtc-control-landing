@@ -1510,15 +1510,22 @@ body {
 }
 
 .rd-testimonials[data-mode="pinned"] {
-  min-height: calc(100vh + var(--testimonial-count) * 60vh);
+  --testimonial-sticky-top: calc(72px + 24px);
+  padding-bottom: 80px;
+  scroll-margin-top: var(--testimonial-sticky-top);
+  overflow-anchor: none;
+}
+
+.rd-testimonials[data-mode="pinned"]::after {
+  content: "";
+  display: block;
+  height: calc((var(--testimonial-count) - 1) * 50vh);
 }
 
 .rd-testimonials[data-mode="pinned"] .rd-testimonials-stage {
   position: sticky;
-  top: 0;
-  box-sizing: border-box;
-  height: 100vh;
-  padding-block: clamp(84px, 12vh, 112px) 28px;
+  top: var(--testimonial-sticky-top);
+  padding-block: 0;
 }
 
 .rd-testimonials[data-mode="pinned"] .rd-testimonials-layout {
@@ -1530,26 +1537,33 @@ body {
 
 .rd-testimonials[data-mode="pinned"] .rd-testimonial-portraits {
   display: grid;
-  height: min(49vh, 440px);
-  overflow: hidden;
-  border-radius: 20px;
+  height: clamp(190px, 33vh, 400px);
   isolation: isolate;
 }
 
 .rd-testimonial-portraits .rd-testimonial-photo {
   grid-area: 1 / 1;
   min-height: 0;
+  overflow: visible;
   border: 0;
   outline: none;
+  z-index: 1;
 }
 
-.rd-testimonial-portraits .rd-testimonial-photo + .rd-testimonial-photo {
-  transform: translateY(var(--portrait-offset, 100%));
+.rd-testimonial-portraits .rd-testimonial-photo:nth-child(2) {
+  z-index: 2;
+  transform: translateY(calc(var(--portrait-offset, 1) * (100% + 24px)));
+}
+
+.rd-testimonial-portraits .rd-testimonial-photo:nth-child(3) {
+  z-index: 3;
+  transform: translateY(calc(var(--portrait-offset, 2) * (100% + 24px)));
 }
 
 .rd-testimonial-portraits img {
   aspect-ratio: auto;
   height: 100%;
+  border-radius: inherit;
 }
 
 .rd-testimonials[data-mode="pinned"] .rd-testimonial-inline {

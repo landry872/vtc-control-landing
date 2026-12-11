@@ -24,6 +24,8 @@ export function createLandingMotion(page, { update }) {
   let handleAnimation = 0;
   let activeProcessStep = -1;
   let activeTestimonial = -1;
+  let testimonialTop = 0;
+  let testimonialPhase = 0;
   let navSolid;
   let navHidden = false;
   let previousScrollY = Math.max(0, window.scrollY);
@@ -47,6 +49,11 @@ export function createLandingMotion(page, { update }) {
       activeTestimonial = -1;
       for (const { detail } of testimonies) detail.removeAttribute("aria-hidden");
     }
+    if (mode === "pinned") {
+      testimonialTop = parseFloat(getComputedStyle(testimonialStage).top);
+      const travel = parseFloat(getComputedStyle(testimonials, "::after").height);
+      testimonialPhase = travel / Math.max(1, portraits.length - 1);
+    }
     const processHeight = process.offsetHeight;
     const pinProcess = desktopMenu.matches && !media.matches;
     processTop = Math.min(0, window.innerHeight - processHeight);
@@ -68,17 +75,14 @@ export function createLandingMotion(page, { update }) {
   }
 
   function paintTestimonials() {
-    if (testimonials.dataset.mode !== "pinned") return;
+    if (testimonials.dataset.mode !== "pinned" || !testimonialPhase) return;
 
-    const { top, height } = testimonials.getBoundingClientRect();
-    const travel = Math.max(1, height - testimonialStage.offsetHeight);
-    const position = clamp(-top / travel) * portraits.length;
+    const { top } = testimonials.getBoundingClientRect();
+    const position = Math.max(0, (testimonialTop - top) / testimonialPhase);
     for (let index = 1; index < portraits.length; index++) {
-      // Each portrait is halfway into the frame at its testimonial boundary.
-      const progress = clamp((position - index + 0.35) / 0.7);
-      portraits[index].style.setProperty("--portrait-offset", `${(1 - progress) * 100}%`);
+      portraits[index].style.setProperty("--portrait-offset", Math.max(0, index - position));
     }
-    const selected = Math.min(portraits.length - 1, Math.floor(position));
+    const selected = Math.min(portraits.length - 1, Math.round(position));
     if (selected === activeTestimonial) return;
     activeTestimonial = selected;
     testimonies.forEach(({ item, detail }, index) => {
