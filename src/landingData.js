@@ -81,47 +81,67 @@ export function getLandingData(st, setState, actions) {
     tagLate: "Retard de versement",
     pause: "Mettre la vidéo en pause",
     play: "Lire la vidéo",
-    produitTitle: "Passez du simple suivi à un contrôle total.",
-    produitSub:
-      "Quatre leviers pour voir clair, réagir vite et faire rentrer chaque franc.",
-    c1head: "Tableau de bord · aujourd’hui",
+    featuresTitle: "Tout ce qu'il faut pour gagner plus avec chaque véhicule.",
+    featureTiles: [
+      {
+        title: "Vos recettes, sans angle mort.",
+        points: [
+          "Versements en espèces, Orange Money ou MTN MoMo.",
+          "Retards et écarts repérés tout de suite.",
+          "Dettes et avances suivies par chauffeur.",
+          "Soldes mis à jour automatiquement.",
+        ],
+      },
+      {
+        title: "Vos véhicules, en direct.",
+        points: [
+          "Position et trajets en temps réel.",
+          "Alerte si un véhicule sort de sa zone ou reste trop longtemps à l'arrêt.",
+          "Alarme et blocage à distance.",
+        ],
+      },
+      {
+        title: "Moins de jours à l'arrêt.",
+        points: [
+          "Pannes et sinistres suivis jusqu'à la réparation.",
+          "Rappels d'entretien avant l'échéance.",
+          "Assurances et documents à jour.",
+          "Historique complet de chaque véhicule.",
+        ],
+      },
+      {
+        title: "Des règles claires pour vos chauffeurs.",
+        points: [
+          "Objectifs de recette.",
+          "Pénalités de retard.",
+          "Classement des chauffeurs et des véhicules.",
+        ],
+      },
+      {
+        title: "Votre marge, véhicule par véhicule.",
+        points: [
+          "Recettes moins dépenses : la rentabilité réelle de chaque véhicule.",
+          "Comptabilité intégrée.",
+        ],
+      },
+      {
+        title: "Yango, sans double saisie.",
+        points: [
+          "Courses synchronisées.",
+          "Commissions suivies.",
+          "Versements rapprochés.",
+        ],
+      },
+      {
+        title: "Un assistant IA.",
+        description: "Posez une question sur votre flotte, il vous répond en quelques secondes.",
+      },
+    ],
     c3head: "Marge par véhicule",
     c4ring: "objectif",
-    c4r1: "Retard > 24 h → pénalité",
-    c4r2: "Objectif : 140 000 / semaine",
-    c4r3: "18 chauffeurs dans les clous",
-    p1t: "Vision unifiée.",
-    p1d: "Versements, dépenses, positions et immobilisations au même endroit.",
-    p2t: "Contrôle opérationnel.",
-    p2d: "Alertes sur écarts, retards et anomalies avant qu’ils ne coûtent cher.",
-    p3t: "Rentabilité par véhicule.",
-    p3d: "Comparez chauffeurs et véhicules. Gardez vos meilleurs actifs, coupez les pertes.",
-    p4t: "Discipline d’exploitation.",
-    p4d: "Objectifs, suivi et pénalités : un cadre clair pour stabiliser les résultats.",
-    foncTitle: "Tout le contrôle, sur un seul tableau de bord.",
-    foncSub:
-      "Recettes, gestion, entretien, géolocalisation : du bureau au terrain.",
-    bAt: "Sécurisez vos recettes et détectez les pertes.",
-    bA1: "Écarts et retards de versement détectés vite.",
-    bA2: "Recouvrement : jour, rattrapage, exceptionnel.",
-    bA3: "Soldes chauffeurs mis à jour automatiquement.",
-    bAalt: "Calendrier des recettes",
-    bBt: "Standardisez la gestion, stabilisez les résultats.",
-    bBd: "Règles et pénalités, tableaux de bord actionnables, alertes sur baisse de performance.",
-    bBalt: "Tableau de bord",
-    bCt: "Réduisez les arrêts non planifiés.",
-    bCd: "Pannes, sinistres et entretiens tracés par véhicule, rappels d’entretien automatiques.",
+    bAalt: "Tableau des revenus et synthèse du jour",
     bCalt: "État de parc",
-    bDt: "Localisez, sécurisez, agissez au bon moment.",
-    bD1: "GPS véhicule + position chauffeur.",
-    bD2: "Alertes : sortie de zone, arrêt prolongé.",
-    bD3: "Alarme et immobilisation à distance.",
     bDalt: "Carte des véhicules",
-    bEt: "Module Yango.",
-    bEd: "Synchronisation des courses, suivi des commissions et réconciliation des versements, sans ressaisie.",
-    bFt: "Application VTC Driver.",
-    bFd: "Objectifs visibles, saisie et validation des versements, position et disponibilité remontées du terrain.",
-    more: "En savoir plus",
     resTitle: "Ils pilotent leur flotte avec VTC Control.",
     prev: "Témoignage précédent",
     next: "Témoignage suivant",
@@ -259,47 +279,67 @@ export function getLandingData(st, setState, actions) {
     tagLate: "Late payment",
     pause: "Pause the video",
     play: "Play the video",
-    produitTitle: "Go from simple tracking to total control.",
-    produitSub:
-      "Four levers to see clearly, react fast and collect every franc.",
-    c1head: "Dashboard · today",
+    featuresTitle: "Everything you need to earn more with each vehicle.",
+    featureTiles: [
+      {
+        title: "See every payment.",
+        points: [
+          "Log payments in cash, Orange Money or MTN MoMo.",
+          "Spot late payments and shortfalls right away.",
+          "Track debts and advances by driver.",
+          "Keep balances up to date automatically.",
+        ],
+      },
+      {
+        title: "See where your vehicles are.",
+        points: [
+          "Track locations and trips in real time.",
+          "Get an alert when a vehicle leaves its zone or stays stopped for too long.",
+          "Trigger the alarm or immobilise a vehicle remotely.",
+        ],
+      },
+      {
+        title: "Keep vehicles on the road.",
+        points: [
+          "Track breakdowns and incidents through to repair.",
+          "Get reminders before maintenance is due.",
+          "Keep insurance and documents up to date.",
+          "Review the full history of each vehicle.",
+        ],
+      },
+      {
+        title: "Set clear rules for drivers.",
+        points: [
+          "Set revenue targets.",
+          "Apply penalties for late payments.",
+          "Rank drivers and vehicles.",
+        ],
+      },
+      {
+        title: "See the margin on each vehicle.",
+        points: [
+          "Subtract expenses from revenue to see the actual profit on each vehicle.",
+          "Manage accounts in the same tool.",
+        ],
+      },
+      {
+        title: "Sync Yango without re-entering data.",
+        points: [
+          "Sync trips.",
+          "Track commissions.",
+          "Reconcile payments.",
+        ],
+      },
+      {
+        title: "An AI assistant.",
+        description: "Ask a question about your fleet and get an answer in seconds.",
+      },
+    ],
     c3head: "Margin per vehicle",
     c4ring: "target",
-    c4r1: "Late > 24 h → penalty",
-    c4r2: "Target: 140,000 / week",
-    c4r3: "18 drivers on track",
-    p1t: "Unified view.",
-    p1d: "Payments, expenses, locations and downtime in one place.",
-    p2t: "Operational control.",
-    p2d: "Alerts on gaps, delays and anomalies before they get expensive.",
-    p3t: "Profitability per vehicle.",
-    p3d: "Compare drivers and vehicles. Keep your best assets, cut the losses.",
-    p4t: "Operating discipline.",
-    p4d: "Targets, tracking and penalties: a clear frame to stabilize results.",
-    foncTitle: "All the control, on a single dashboard.",
-    foncSub:
-      "Revenue, management, maintenance, tracking: from the office to the field.",
-    bAt: "Secure your revenue and spot losses.",
-    bA1: "Payment gaps and delays caught fast.",
-    bA2: "Collection: daily, catch-up, one-off.",
-    bA3: "Driver balances updated automatically.",
-    bAalt: "Revenue calendar",
-    bBt: "Standardize management, stabilize results.",
-    bBd: "Rules and penalties, actionable dashboards, alerts when performance drops.",
-    bBalt: "Dashboard",
-    bCt: "Reduce unplanned downtime.",
-    bCd: "Breakdowns, claims and servicing tracked per vehicle, with automatic reminders.",
+    bAalt: "Revenue table and daily summary",
     bCalt: "Fleet status",
-    bDt: "Locate, secure, act at the right time.",
-    bD1: "Vehicle GPS + driver location.",
-    bD2: "Alerts: zone exit, long stop.",
-    bD3: "Remote alarm and immobilization.",
     bDalt: "Vehicle map",
-    bEt: "Yango module.",
-    bEd: "Ride sync, commission tracking and payment reconciliation, with no re-typing.",
-    bFt: "VTC Driver app.",
-    bFd: "Visible targets, payment entry and approval, location and availability straight from the field.",
-    more: "Learn more",
     resTitle: "They run their fleet with VTC Control.",
     prev: "Previous testimonial",
     next: "Next testimonial",
@@ -377,39 +417,6 @@ export function getLandingData(st, setState, actions) {
     dOff = { bg: "transparent", fg: "#64748B" };
   const setLang = (lang) => () => setState({ lang });
 
-  const c1rows = (
-    en
-      ? [
-          ["Paid today", "87,500", "#2554AE"],
-          ["Left to collect", "312,000", "#FACC15"],
-          ["Vehicles in service", "24 / 26", "#00A63E"],
-          ["Immobilized", "2", "#DC2626"],
-        ]
-      : [
-          ["Versé aujourd’hui", "87 500", "#2554AE"],
-          ["Reste à encaisser", "312 000", "#FACC15"],
-          ["Véhicules en service", "24 / 26", "#00A63E"],
-          ["Immobilisés", "2", "#DC2626"],
-        ]
-  ).map(([l, v, c], i) => ({ l, v, c, d: i * 0.3 + "s" }));
-  const c2toasts = (
-    en
-      ? [
-          ["Overdue installment", "CE 221 KD · 2 days", "#FEF2F2", "#DC2626"],
-          [
-            "Maintenance overdue",
-            "LT 116 CM · oil change",
-            "#FEF9C3",
-            "#A16207",
-          ],
-          ["Insurance expired", "LT 907 FT · on 21/11", "#EEF3FB", "#2554AE"],
-        ]
-      : [
-          ["Échéance en retard", "CE 221 KD · 2 jours", "#FEF2F2", "#DC2626"],
-          ["Entretien dépassé", "LT 116 CM · vidange", "#FEF9C3", "#A16207"],
-          ["Assurance expirée", "LT 907 FT · le 21/11", "#EEF3FB", "#2554AE"],
-        ]
-  ).map(([tt, s, bg, c]) => ({ t: tt, s, bg, c }));
   const c3bars = [
     ["LT 482 AB", "92 %", "92%", "#2554AE", "#2554AE"],
     ["CE 554 PA", "74 %", "74%", "#8DABE0", "#111827"],
@@ -501,6 +508,8 @@ export function getLandingData(st, setState, actions) {
   });
   // ---- mock-ups of the new VTC Control web app (staging, 12/2026): same labels, layout and states ----
   const IC = {
+    sync: "M20 7h-9M14 17H5m5-14L6 7l4 4m4 2 4 4-4 4",
+    assistant: "M11 3.5 12.9 9l5.6 2-5.6 1.9L11 18.5 9.1 13 3.5 11l5.6-1.9L11 3.5ZM19 3v4m2-2h-4m2 12v4m2-2h-4",
     grid: "M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z",
     car: "M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2M7 17a2 2 0 1 0 4 0a2 2 0 1 0-4 0M15 17a2 2 0 1 0 4 0a2 2 0 1 0-4 0M11 17h4",
     cal: "M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z",
@@ -1265,7 +1274,7 @@ export function getLandingData(st, setState, actions) {
     menuOpen: st.menu,
     menuExpanded: st.menu ? "true" : "false",
     toggleMenu: () => setState({ menu: !st.menu }),
-    goProduit: goto("produit"),
+    goProduit: goto("fonctionnalites"),
     goFonc: goto("fonctionnalites"),
     goProcess: goto("process"),
     goTarifs: goto("tarifs"),
@@ -1279,8 +1288,6 @@ export function getLandingData(st, setState, actions) {
     pausedCls: reelPlaying ? "" : "rd-paused",
     playLabel: st.playing ? t.pause : t.play,
     togglePlay: actions.togglePlay,
-    c1rows,
-    c2toasts,
     c3bars,
     testiList,
     tcarPrev: () => actions.moveTestimonials(-1),
@@ -1303,6 +1310,8 @@ export function getLandingData(st, setState, actions) {
     kbCols,
     vehCols,
     helloMets,
+    icAssistant: IC.assistant,
+    icSync: IC.sync,
     icCar: IC.car,
     icUsers: IC.users,
     devSide: SIDE.map((d, i) => ({
