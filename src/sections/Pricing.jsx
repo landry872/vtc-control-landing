@@ -111,7 +111,7 @@ export function Pricing({ periods, plans, t }) {
                           color: "#0A1A38",
                         }}
                       >
-                        {pl.name}.
+                        {pl.name}
                       </h3>
                       <div
                         style={{
