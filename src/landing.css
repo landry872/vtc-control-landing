@@ -1233,6 +1233,10 @@ body {
     gap: 24px;
   }
 
+  .rd-audience-copy {
+    padding-right: 0;
+  }
+
   .rd-audience-description {
     font-size: 14px;
     text-wrap: balance;
