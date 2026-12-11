@@ -39,7 +39,6 @@ export function Testimonials({ t, testiList }) {
                   </div>
                   <div className="rd-testimonial-content">
                     <div className="rd-testimonial-heading">
-                      <span className="rd-testimonial-number" aria-hidden="true">{number(index)}</span>
                       <h3>{quote.name}</h3>
                       <span className="rd-testimonial-company">{quote.company}</span>
                     </div>
