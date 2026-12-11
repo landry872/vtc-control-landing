@@ -89,6 +89,9 @@ function HeroBackdrop({ slide, running, onProgress, onAdvance }) {
 
 export function Hero({
   enterHero,
+  goContact,
+  goProcess,
+  icWrench,
   activeSlideIndex,
   nextSlide,
   reelPlaying,
@@ -135,7 +138,7 @@ export function Hero({
               />
             </div>
           </div>
-          <header className={`rd-hero-layer ${pausedCls}`} ref={hero}>
+          <div className={`rd-hero-layer ${pausedCls}`} ref={hero}>
             <div
               className="rd-bg"
               aria-hidden="true"
@@ -159,126 +162,6 @@ export function Hero({
               }}
             ></div>
             <div className="rd-sheen" aria-hidden="true"></div>
-            <div
-              className="rd-section rd-hero-inner"
-              style={{
-                position: "relative",
-                zIndex: "2",
-                height: "100%",
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-                justifyContent: "center",
-                textAlign: "center",
-                paddingTop: "112px",
-                paddingBottom: "150px",
-              }}
-            >
-              <div
-                className="rd-wrap rd-hero-copy"
-                style={{
-                  display: "flex",
-                  flexDirection: "column",
-                  alignItems: "center",
-                  gap: "28px",
-                }}
-              >
-                <div className="rd-hero-heading">
-                  <p className="rd-hero-award">
-                    <svg className="rd-award-orange" viewBox="0 0 32 32" aria-hidden="true">
-                      <rect width="32" height="32" fill="#F6821F" />
-                      <rect
-                        x="6.1719"
-                        y="23.7466"
-                        width="19.6562"
-                        height="3.26891"
-                        fill="#FFF"
-                      />
-                    </svg>
-                    <span>{t.heroAward}</span>
-                  </p>
-                  <h1
-                    className="rd-h1"
-                    style={{
-                      margin: "0",
-                      maxWidth: "1100px",
-                      color: "#FFFFFF",
-                      textShadow: "0 2px 30px rgba(10, 26, 56, 0.35)",
-                    }}
-                  >
-                    {t.h1a}
-                    <span style={{ color: "#FACC15" }}>{t.h1c}</span>
-                  </h1>
-                </div>
-                <p
-                  className="rd-lead"
-                  style={{
-                    margin: "0",
-                    maxWidth: "680px",
-                    ...leadTypography,
-                    color: "#DDE7F7",
-                  }}
-                >
-                  {t.heroSub}
-                </p>
-                <div
-                  style={{
-                    display: "flex",
-                    flexDirection: "column",
-                    alignItems: "center",
-                    gap: "18px",
-                  }}
-                >
-                  <div
-                    className="rd-ctas"
-                    style={{
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      gap: "28px",
-                    }}
-                  >
-                    <a
-                      href={links.contact}
-                      className="rd-btn rd-btn-y"
-                      style={{
-                        display: "inline-flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        gap: "8px",
-                        height: "56px",
-                        padding: "0 28px",
-                        borderRadius: "14px",
-                        background: "#FACC15",
-                        color: "#111827",
-                        fontSize: "16px",
-                        fontWeight: "600",
-                      }}
-                    >
-                      {t.ctaContact}
-                      <ButtonArrow />
-                    </a>
-                    <a
-                      href={links.login}
-                      className="rd-btn rd-btn-link"
-                      style={{
-                        display: "inline-flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        gap: "8px",
-                        height: "56px",
-                        color: "#FFFFFF",
-                        fontSize: "16px",
-                        fontWeight: "600",
-                      }}
-                    >
-                      {t.login}
-                      <ButtonArrow />
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
             {/* vehicle types: chapter index with round thumbnails */}
             <div
               className="rd-section rd-chapters"
@@ -415,7 +298,59 @@ export function Hero({
                 </div>
               </div>
             </div>
+          </div>
+          <div className="rd-hero-scrim" aria-hidden="true" />
+          <header className="rd-section rd-hero-message">
+            <div className="rd-wrap rd-hero-message-copy">
+            <p className="rd-hero-award">
+              <svg className="rd-award-orange" viewBox="0 0 32 32" aria-hidden="true">
+                <rect width="32" height="32" fill="#F6821F" />
+                <rect
+                  x="6.1719"
+                  y="23.7466"
+                  width="19.6562"
+                  height="3.26891"
+                  fill="#FFF"
+                />
+              </svg>
+              <span>{t.heroAward}</span>
+            </p>
+              <h1 className="rd-h1">{t.h1a}{t.h1c}</h1>
+              <p className="rd-lead rd-hero-subtitle">{t.heroSub}</p>
+              <p className="rd-hero-audience">{t.heroAudience}</p>
+              <div className="rd-hero-actions">
+                <a href={links.contact} onClick={goContact} className="rd-btn rd-btn-y">
+                  {t.ctaContact}<ButtonArrow />
+                </a>
+                <a
+                  href="#process"
+                  className="rd-btn rd-btn-link"
+                  onClick={(event) => {
+                    event.preventDefault();
+                    goProcess();
+                  }}
+                >
+                  {t.heroProcess}<ButtonArrow />
+                </a>
+              </div>
+            </div>
           </header>
+          <ul className="rd-vehicle-tags">
+            <li className="rd-vehicle-tag rd-vehicle-tag-car">
+              <span><i className="rd-vehicle-tag-dot" aria-hidden="true" />{t.heroCarTag}</span>
+            </li>
+            <li className="rd-vehicle-tag rd-vehicle-tag-moto">
+              <span><i className="rd-vehicle-tag-dot" aria-hidden="true" />{t.heroMotoTag}</span>
+            </li>
+            <li className="rd-vehicle-tag rd-vehicle-tag-van">
+              <span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d={icWrench} />
+                </svg>
+                {t.heroVanTag}
+              </span>
+            </li>
+          </ul>
           <button
             type="button"
             className="rd-cue"
