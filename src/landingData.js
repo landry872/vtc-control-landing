@@ -10,7 +10,7 @@ export function getLandingData(st, setState, actions) {
       .replace(/\B(?=(\d{3})+(?!\d))/g, " ");
 
   const FR = {
-    siteTitle: "VTC Control | Gestion de flotte VTC, taxi et livraison.",
+    siteTitle: "VTC Control | Gestion de flotte VTC, taxi et livraison",
     siteDescription: "Pilotez vos véhicules, vos chauffeurs et vos recettes depuis un seul tableau de bord avec VTC Control.",
     navLabel: "Navigation principale",
     langLabel: "Langue",
@@ -23,7 +23,7 @@ export function getLandingData(st, setState, actions) {
     useCasesTitle: "À chaque rôle, ses outils.",
     useCasesByRole: [
       {
-        role: "Propriétaire de flotte.",
+        role: "Propriétaire de flotte",
         scenarios: [
           ["Géolocalisation en temps réel", "Avec Ewa Track, localisez vos véhicules équipés et retrouvez leurs trajets."],
           ["Alertes de zone (géofencing)", "Délimitez une zone et soyez alerté lorsqu’un véhicule y entre ou en sort."],
@@ -32,7 +32,7 @@ export function getLandingData(st, setState, actions) {
         ],
       },
       {
-        role: "Gestionnaire de flotte.",
+        role: "Gestionnaire de flotte",
         scenarios: [
           ["Retards de versement", "Identifiez les chauffeurs à relancer et les montants encore dus."],
           ["Rappels d’entretien", "Suivez les échéances par véhicule pour planifier les interventions."],
@@ -41,7 +41,7 @@ export function getLandingData(st, setState, actions) {
         ],
       },
       {
-        role: "Chauffeur.",
+        role: "Chauffeur",
         scenarios: [
           ["Objectifs de recettes", "Consultez le montant fixé par votre gestionnaire et suivez votre progression."],
           ["Déclaration de versement", "Saisissez le montant versé et transmettez-le pour validation."],
@@ -190,7 +190,7 @@ export function getLandingData(st, setState, actions) {
       "La solution de gestion de flotte VTC, taxi et livraison qui rend chaque véhicule rentable et lisible.",
   };
   const EN = {
-    siteTitle: "VTC Control | Fleet management for ride-hailing, taxi and delivery.",
+    siteTitle: "VTC Control | Fleet management for ride-hailing, taxi and delivery",
     siteDescription: "Manage your vehicles, drivers and revenue from a single dashboard with VTC Control.",
     navLabel: "Main navigation",
     langLabel: "Language",
@@ -203,7 +203,7 @@ export function getLandingData(st, setState, actions) {
     useCasesTitle: "The right tools for each role.",
     useCasesByRole: [
       {
-        role: "Fleet owner.",
+        role: "Fleet owner",
         scenarios: [
           ["Live vehicle tracking", "Use Ewa Track to locate equipped vehicles and review past journeys."],
           ["Geofencing alerts", "Set a zone and get an alert when a vehicle enters or leaves it."],
@@ -212,7 +212,7 @@ export function getLandingData(st, setState, actions) {
         ],
       },
       {
-        role: "Fleet manager.",
+        role: "Fleet manager",
         scenarios: [
           ["Late payments", "See which drivers to follow up with and how much they still owe."],
           ["Maintenance reminders", "Check what’s due for each vehicle and schedule the work."],
@@ -221,7 +221,7 @@ export function getLandingData(st, setState, actions) {
         ],
       },
       {
-        role: "Driver.",
+        role: "Driver",
         scenarios: [
           ["Revenue targets", "Check the target set by your fleet manager and track your progress."],
           ["Payment reporting", "Enter the amount you paid and send it for approval."],

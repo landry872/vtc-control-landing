@@ -149,7 +149,7 @@ function Landing() {
     document.documentElement.lang = state.lang;
     document.title = siteTitle;
     document.querySelector('meta[name="description"]').content = siteDescription;
-    document.querySelector('meta[property="og:title"]').content = siteTitle;
+    document.querySelector('meta[property="og:title"]').content = `${siteTitle}.`;
     document.querySelector('meta[property="og:description"]').content = siteDescription;
   }, [state.lang, siteTitle, siteDescription]);
 

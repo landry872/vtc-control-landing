@@ -1,6 +1,5 @@
 const INTRO_DISTANCE = 300;
 const PROCESS_DISTANCE = 1200;
-const NAV_HIDE_THRESHOLD = 80;
 const clamp = (value) => Math.max(0, Math.min(1, value));
 
 function smooth(start, end, progress) {
@@ -209,8 +208,9 @@ export function createLandingMotion(page, { update }) {
     }
 
     const scrollY = Math.max(0, Math.min(window.scrollY, root.scrollHeight - window.innerHeight));
-    if (scrollY !== previousScrollY) {
-      const hidden = scrollY > NAV_HIDE_THRESHOLD && scrollY > previousScrollY;
+    const insideHero = introBounds.bottom > 0;
+    if (insideHero || scrollY !== previousScrollY) {
+      const hidden = !insideHero && scrollY > previousScrollY;
       if (hidden !== navHidden) {
         navHidden = hidden;
         update("navHidden", hidden);
