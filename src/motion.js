@@ -1,5 +1,4 @@
 const PROCESS_DISTANCE = 1200;
-const PORTRAIT_ENTRY = 0.42;
 const clamp = (value) => Math.max(0, Math.min(1, value));
 
 export function createLandingMotion(page, { update }) {
@@ -9,7 +8,7 @@ export function createLandingMotion(page, { update }) {
   const processVisual = process.querySelector("#process-visual");
   const testimonials = page.querySelector(".rd-testimonials");
   const testimonialStage = testimonials.querySelector(".rd-testimonials-stage");
-  const portraits = [...testimonials.querySelectorAll(".rd-testimonial-stacked")];
+  const portraits = [...testimonials.querySelectorAll(".rd-testimonial-portraits .rd-testimonial-photo")];
   const testimonies = [...testimonials.querySelectorAll(".rd-testimonial")].map((item) => ({
     item,
     detail: item.querySelector(".rd-testimonial-detail"),
@@ -71,15 +70,13 @@ export function createLandingMotion(page, { update }) {
   function paintTestimonials() {
     if (testimonials.dataset.mode !== "pinned") return;
 
-    const bounds = testimonials.getBoundingClientRect();
-    const distance = Math.max(1, bounds.height - testimonialStage.offsetHeight);
-    const position = clamp(-bounds.top / distance) * portraits.length;
-    portraits.slice(1).forEach((portrait, index) => {
-      const progress = clamp((position - index - 1 + PORTRAIT_ENTRY) / PORTRAIT_ENTRY);
-      portrait.style.setProperty("--portrait-offset", (1 - progress) * 100 + "%");
-    });
-
-    const selected = Math.min(portraits.length - 1, Math.floor(position + 0.12));
+    const viewportCenter = window.innerHeight / 2;
+    let selected = 0;
+    for (let index = 1; index < portraits.length; index++) {
+      const { top, height } = portraits[index].getBoundingClientRect();
+      if (top + height / 2 > viewportCenter) break;
+      selected = index;
+    }
     if (selected === activeTestimonial) return;
     activeTestimonial = selected;
     testimonies.forEach(({ item, detail }, index) => {
