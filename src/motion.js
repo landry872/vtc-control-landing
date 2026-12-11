@@ -70,14 +70,15 @@ export function createLandingMotion(page, { update }) {
   function paintTestimonials() {
     if (testimonials.dataset.mode !== "pinned") return;
 
-    let selected = 0;
-    let previousPortrait = portraits[0]?.getBoundingClientRect();
+    const { top, height } = testimonials.getBoundingClientRect();
+    const travel = Math.max(1, height - testimonialStage.offsetHeight);
+    const position = clamp(-top / travel) * portraits.length;
     for (let index = 1; index < portraits.length; index++) {
-      const arrivingPortrait = portraits[index].getBoundingClientRect();
-      if (arrivingPortrait.top > previousPortrait.top + previousPortrait.height / 2) break;
-      selected = index;
-      previousPortrait = arrivingPortrait;
+      // Each portrait is halfway into the frame at its testimonial boundary.
+      const progress = clamp((position - index + 0.35) / 0.7);
+      portraits[index].style.setProperty("--portrait-offset", `${(1 - progress) * 100}%`);
     }
+    const selected = Math.min(portraits.length - 1, Math.floor(position));
     if (selected === activeTestimonial) return;
     activeTestimonial = selected;
     testimonies.forEach(({ item, detail }, index) => {
