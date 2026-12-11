@@ -1,6 +1,5 @@
 import { Fragment } from "react";
-import { ButtonArrow, CheckItem } from "../components.jsx";
-import { links } from "../links.js";
+import { CheckItem } from "../components.jsx";
 
 function RevenueMockup({ revRows, t, ui }) {
   return (
@@ -732,7 +731,7 @@ function FeatureIcon({ path }) {
   );
 }
 
-export function Features({ c3bars, icAssistant, icSync, kbCols, goContact, revRows, t, ui }) {
+export function Features({ c3bars, icAssistant, icSync, kbCols, revRows, t, ui }) {
   const visuals = [
     <RevenueMockup revRows={revRows} t={t} ui={ui} />,
     <FleetMap t={t} />,
@@ -776,11 +775,6 @@ export function Features({ c3bars, icAssistant, icSync, kbCols, goContact, revRo
               {visuals[index] && <div className="rd-feature-mockup">{visuals[index]}</div>}
             </article>
           ))}
-        </div>
-        <div className="rd-feature-cta" data-rv="">
-          <a className="rd-btn rd-btn-y" href={links.contact} onClick={goContact}>
-            {t.ctaContact}<ButtonArrow />
-          </a>
         </div>
       </div>
     </section>
