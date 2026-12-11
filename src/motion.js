@@ -70,12 +70,13 @@ export function createLandingMotion(page, { update }) {
   function paintTestimonials() {
     if (testimonials.dataset.mode !== "pinned") return;
 
-    const viewportCenter = window.innerHeight / 2;
     let selected = 0;
+    let previousPortrait = portraits[0]?.getBoundingClientRect();
     for (let index = 1; index < portraits.length; index++) {
-      const { top, height } = portraits[index].getBoundingClientRect();
-      if (top + height / 2 > viewportCenter) break;
+      const arrivingPortrait = portraits[index].getBoundingClientRect();
+      if (arrivingPortrait.top > previousPortrait.top + previousPortrait.height / 2) break;
       selected = index;
+      previousPortrait = arrivingPortrait;
     }
     if (selected === activeTestimonial) return;
     activeTestimonial = selected;
