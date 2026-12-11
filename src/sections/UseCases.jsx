@@ -8,19 +8,6 @@ const profilePhotos = [
   "/assets/profile-driver.jpg",
 ];
 
-function StoreBadges({ t }) {
-  return (
-    <div className="rd-audience-stores">
-      <a href={links.appStore}>
-        <img src="/assets/66fc188daed6c684257451fdf3bf6918.svg" alt={t.audienceAppStore} />
-      </a>
-      <a href={links.googlePlay}>
-        <img src="/assets/7905d3429b0d9d694bb87b14383d2ee5.png" alt={t.audienceGooglePlay} />
-      </a>
-    </div>
-  );
-}
-
 export function UseCases({ t, goContact, goTarifs }) {
   const [{ active, wrapped }, setSlide] = useState({ active: 0, wrapped: -1 });
   const deck = useRef(null);
@@ -88,7 +75,7 @@ export function UseCases({ t, goContact, goTarifs }) {
             <p className="rd-audience-status" aria-live="polite" aria-atomic="true">
               {active + 1} / {count} · {t.audienceCards[active].title}
             </p>
-            {t.audienceCards.map(({ title, copy, points, metrics }, index) => {
+            {t.audienceCards.map(({ title, copy, points }, index) => {
               const photo = profilePhotos[index];
               return (
                 <article
@@ -110,15 +97,6 @@ export function UseCases({ t, goContact, goTarifs }) {
                         <li key={point}><CheckItem label={point} /></li>
                       ))}
                     </ul>
-                    <dl className="rd-audience-metrics">
-                      {metrics.map(([word, detail]) => (
-                        <div key={word}>
-                          <dt>{word}</dt>
-                          <dd>{detail}</dd>
-                        </div>
-                      ))}
-                    </dl>
-                    {index === 0 && <StoreBadges t={t} />}
                   </div>
                 </article>
               );
