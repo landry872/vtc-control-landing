@@ -79,7 +79,7 @@ export function createLandingMotion(page, { update }) {
         const fadeIn = index === 0 ? 1 : clamp((elapsed + QUOTE_FADE) / QUOTE_FADE);
         const fadeOut = beforeLast ? clamp((1 - elapsed) / QUOTE_FADE) : 1;
         card.style.setProperty("--quote-opacity", Math.min(fadeIn, fadeOut));
-        card.style.setProperty("--quote-read", reveal * quote.childElementCount);
+        card.style.setProperty("--quote-read", Math.ceil(reveal * quote.childElementCount));
         card.style.setProperty("--quote-progress", reveal);
         if (index === active) card.removeAttribute("aria-hidden");
         else card.setAttribute("aria-hidden", "true");
@@ -89,7 +89,7 @@ export function createLandingMotion(page, { update }) {
     quotes.forEach(({ card, quote }) => {
       const box = quote.getBoundingClientRect();
       const progress = clamp((viewport * 0.9 - box.top) / (box.height + viewport * 0.18));
-      card.style.setProperty("--quote-read", progress * quote.childElementCount);
+      card.style.setProperty("--quote-read", Math.ceil(progress * quote.childElementCount));
     });
   }
 
