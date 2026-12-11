@@ -4,6 +4,7 @@ import { createLandingMotion } from "./motion.js";
 import { getLandingData } from "./landingData.js";
 import { Navigation } from "./sections/Navigation.jsx";
 import { Hero } from "./sections/Hero.jsx";
+import { Partners } from "./sections/Partners.jsx";
 import { Product } from "./sections/Product.jsx";
 import { Features } from "./sections/Features.jsx";
 import { UseCases } from "./sections/UseCases.jsx";
@@ -84,7 +85,7 @@ function Landing() {
     };
   }, [state.lang]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     motion.current = createLandingMotion(page.current, {
       update: (key, value) =>
         setState((previous) =>
@@ -158,6 +159,7 @@ function Landing() {
       <Navigation {...data} />
       <main inert={state.menu || undefined}>
         <Hero {...data} />
+        <Partners title={data.t.partnersTitle} />
         <Product {...data} />
         <Features {...data} />
         <UseCases t={data.t} />

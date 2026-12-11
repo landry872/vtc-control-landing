@@ -22,7 +22,7 @@ const photo = {
   ],
 };
 
-function drawWindshield(stage, cars, photoBox, progress) {
+function drawWindshield(stage, cars, photoBox, copyBottom, progress) {
   const width = stage.clientWidth;
   const height = stage.clientHeight;
   const portrait = width / height < 0.9;
@@ -32,13 +32,16 @@ function drawWindshield(stage, cars, photoBox, progress) {
     0,
     Math.max(width - photo.width * scale, width / 2 - 1186 * scale),
   );
-  const top = Math.min(
+  const transitionTop = Math.min(
     0,
     Math.max(
       height - photo.height * scale,
       height * (portrait ? 0.58 : 0.62) - 1480 * scale,
     ),
   );
+  const roof = (portrait ? 1220 : 1120) * scale;
+  const roadTop = Math.min(0, Math.max(transitionTop, copyBottom + 22 - roof));
+  const top = roadTop + (transitionTop - roadTop) * smooth(0.04, 0.45, progress);
   const focusX = left + 1186 * scale;
   const focusY = top + 1324 * scale;
   const fullZoom = Math.max(
@@ -75,6 +78,17 @@ function drawWindshield(stage, cars, photoBox, progress) {
   });
   cars.style.transform = `translate(${centerX - zoom * focusX}px, ${centerY - zoom * focusY}px) scale(${zoom})`;
 
+  // At the color handoff this gray supports both black and white at AA.
+  const contrastHandoff = 0.53;
+  const skyShade = smooth(0.32, contrastHandoff, progress);
+  const sceneShade = smooth(contrastHandoff, 0.9, progress);
+  const gray = Math.round(255 - 138 * skyShade);
+  const scrimColor = [10, 26, 56].map((channel) => Math.round(gray + (channel - gray) * sceneShade));
+  const scrimOpacity = 0.54 + 0.46 * smooth(0.06, 0.32, progress) - 0.35 * smooth(0.9, 1, progress);
+  const ink = progress < contrastHandoff
+    ? `rgb(${[10, 26, 56].map((channel) => Math.round(channel * (1 - skyShade))).join(" ")})`
+    : "#fff";
+
   const properties = {
     "--clip": progress >= 1 ? "none" : `polygon(${polygon.join(", ")})`,
     "--hl": smooth(0.03, 0.3, progress),
@@ -85,6 +99,17 @@ function drawWindshield(stage, cars, photoBox, progress) {
     "--sh": 1 - smooth(0.12, 0.6, progress),
     "--cue": 1 - smooth(0, 0.1, progress),
     "--bgs": 1 + 0.3 * (1 - smooth(0, 0.95, progress)),
+    "--hero-ink": ink,
+    "--hero-scrim": `rgb(${scrimColor.join(" ")} / ${scrimOpacity})`,
+    "--hero-copy-bottom": copyBottom + "px",
+    "--hero-tags-o": 1 - smooth(0.015, 0.17, progress),
+    "--hero-tags-v": progress < 0.17 ? "visible" : "hidden",
+    "--hero-tag-car-x": left + (portrait ? 1186 : 1050) * scale + "px",
+    "--hero-tag-car-y": top + (portrait ? 1740 : 1660) * scale + "px",
+    "--hero-tag-moto-x": left + 532 * scale + "px",
+    "--hero-tag-moto-y": top + 1204 * scale + "px",
+    "--hero-tag-van-x": left + 1950 * scale + "px",
+    "--hero-tag-van-y": top + 1138 * scale + "px",
   };
   for (const [name, value] of Object.entries(properties))
     stage.style.setProperty(name, value);
@@ -96,6 +121,7 @@ export function createLandingMotion(page, { update }) {
   const cars = stage.querySelector(".rd-cars");
   const photoBox = stage.querySelector(".rd-photo-box");
   const hero = stage.querySelector(".rd-hero-layer");
+  const heroMessage = stage.querySelector(".rd-hero-message");
   const cue = stage.querySelector(".rd-cue");
   const process = page.querySelector(".rd-proc-sec");
   const processTrack = process.parentElement;
@@ -167,7 +193,7 @@ export function createLandingMotion(page, { update }) {
   function updateHero(progress) {
     if (drawnProgress === progress) return;
     drawnProgress = progress;
-    drawWindshield(stage, cars, photoBox, progress);
+    drawWindshield(stage, cars, photoBox, heroMessage.offsetHeight, progress);
     const open = progress > 0.9;
     stage.classList.toggle("rd-intro-done", open);
     hero.inert = !open;
@@ -276,6 +302,7 @@ export function createLandingMotion(page, { update }) {
     .forEach((element) => reveal.observe(element));
   layout.observe(process);
   layout.observe(carousel);
+  layout.observe(heroMessage);
   window.addEventListener("scroll", schedulePaint, { passive: true });
   window.addEventListener("resize", resizeAndPaint);
   document.addEventListener("visibilitychange", schedulePaint);

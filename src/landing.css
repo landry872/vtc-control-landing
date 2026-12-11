@@ -305,6 +305,291 @@ body {
   height: 1.125rem;
 }
 
+.rd-hero-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(
+    var(--hero-scrim, rgb(255 255 255 / 54%)) calc(var(--hero-copy-bottom, 390px) + 5px),
+    transparent calc(var(--hero-copy-bottom, 390px) + 110px)
+  );
+}
+
+.rd-hero-message {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 4;
+  padding-top: clamp(102px, 13svh, 134px);
+  color: var(--hero-ink, #0a1a38);
+  text-align: center;
+  pointer-events: none;
+}
+
+.rd-hero-message-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+}
+
+.rd-hero-message .rd-h1 {
+  max-width: 1100px;
+  margin: 0;
+  font-size: clamp(40px, 4.2vw, 72px);
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+.rd-hero-subtitle {
+  max-width: 800px;
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+
+.rd-hero-audience {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.35;
+  font-weight: 500;
+}
+
+.rd-hero-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 2vw, 28px);
+  margin-top: 4px;
+}
+
+.rd-hero-actions .rd-btn {
+  height: 50px;
+  white-space: nowrap;
+  pointer-events: auto;
+}
+
+.rd-hero-actions .rd-btn-link {
+  color: inherit;
+}
+
+.rd-vehicle-tags {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  margin: 0;
+  padding: 0;
+  opacity: var(--hero-tags-o, 1);
+  visibility: var(--hero-tags-v, visible);
+  list-style: none;
+  pointer-events: none;
+}
+
+.rd-vehicle-tag {
+  position: absolute;
+  inset-inline-start: clamp(88px, var(--tag-x), calc(100% - 88px));
+  inset-block-start: min(var(--tag-y), calc(100% - 72px));
+  transform: translateX(-50%);
+}
+
+.rd-vehicle-tag > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #fff;
+  color: #0a1a38;
+  box-shadow: 0 8px 22px rgb(10 26 56 / 14%);
+  font-size: 13px;
+  line-height: 1.15;
+  font-weight: 600;
+  white-space: nowrap;
+  animation: rdVehicleTagEnter 420ms ease-out var(--tag-delay, 0s) both;
+}
+
+.rd-vehicle-tag-car {
+  --tag-x: var(--hero-tag-car-x, 50%);
+  --tag-y: var(--hero-tag-car-y, 80%);
+}
+
+.rd-vehicle-tag-moto {
+  --tag-x: var(--hero-tag-moto-x, 20%);
+  --tag-y: var(--hero-tag-moto-y, 60%);
+  --tag-delay: 0.4s;
+}
+
+.rd-vehicle-tag-van {
+  --tag-x: var(--hero-tag-van-x, 80%);
+  --tag-y: var(--hero-tag-van-y, 60%);
+  --tag-delay: 0.8s;
+}
+
+.rd-vehicle-tag-dot {
+  position: relative;
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #00a63e;
+}
+
+.rd-vehicle-tag-moto .rd-vehicle-tag-dot::after {
+  position: absolute;
+  inset: 0;
+  border: 1px solid #00a63e;
+  border-radius: inherit;
+  content: "";
+  animation: rdVehicleTagPulse 1.8s ease-out infinite;
+}
+
+.rd-vehicle-tag svg {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  color: #c45a11;
+}
+
+@keyframes rdVehicleTagEnter {
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes rdVehicleTagPulse {
+  0% { opacity: 0.85; transform: scale(1); }
+  75%, 100% { opacity: 0; transform: scale(2.25); }
+}
+
+.rd-partners {
+  padding: clamp(24px, 3vw, 42px) 16px;
+  background: #fff;
+}
+
+.rd-partners > p {
+  margin: 0 0 18px;
+  color: #2554ae;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.rd-partners-window {
+  max-width: 1280px;
+  margin-inline: auto;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+}
+
+.rd-partners-track {
+  display: flex;
+  width: max-content;
+  animation: rdPartnersSlide 36s linear infinite;
+}
+
+.rd-partners-window:hover .rd-partners-track {
+  animation-play-state: paused;
+}
+
+.rd-partners-logos {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: clamp(28px, 5vw, 68px);
+  min-width: max(38rem, 100vw);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rd-partners-logos img {
+  height: 32px;
+  width: auto;
+  opacity: 0.85;
+  transition: opacity 180ms ease;
+}
+
+.rd-partners-logos img[alt="Yfleet Partner"],
+.rd-partners-logos img[src$="partner-yfleet.svg"] {
+  height: 36px;
+}
+
+.rd-partners-logos img:hover {
+  opacity: 1;
+}
+
+@keyframes rdPartnersSlide {
+  to { transform: translateX(-50%); }
+}
+
+@media (max-width: 640px) {
+  .rd-hero-message {
+    padding-top: 98px;
+  }
+
+  .rd-hero-message-copy {
+    gap: 7px;
+  }
+
+  .rd-hero-message .rd-h1 {
+    font-size: clamp(26px, 8vw, 40px) !important;
+    line-height: 1.06 !important;
+  }
+
+  .rd-hero-message .rd-hero-subtitle {
+    line-height: 1.28 !important;
+  }
+
+  .rd-hero-actions .rd-btn {
+    height: 44px;
+    padding-inline: 12px;
+    font-size: 13px;
+  }
+
+  .rd-vehicle-tag-moto,
+  .rd-vehicle-tag-van {
+    display: none;
+  }
+
+  .rd-partners-logos img {
+    height: 24px;
+  }
+
+  .rd-partners-logos img[src$="partner-yfleet.svg"] {
+    height: 27px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rd-vehicle-tag > span,
+  .rd-vehicle-tag-moto .rd-vehicle-tag-dot::after,
+  .rd-partners-track {
+    animation: none;
+  }
+
+  .rd-partners-window {
+    mask-image: none;
+  }
+
+  .rd-partners-track {
+    width: auto;
+  }
+
+  .rd-partners-logos {
+    flex: 1;
+    flex-wrap: wrap;
+    justify-content: center;
+    min-width: 0;
+  }
+
+  .rd-partners-logos[aria-hidden] {
+    display: none;
+  }
+}
+
 .rd-proc-sec {
   scroll-margin-top: 75px;
 }
