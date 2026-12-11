@@ -174,6 +174,9 @@ export function Testimonials({ t, tcarNext, tcarPrev, testiList }) {
                     >
                       {q.role}
                     </span>
+                    {q.logo && (
+                      <img className="rd-tcard-logo" src={q.logo.src} alt={q.logo.alt} loading="lazy" />
+                    )}
                   </figcaption>
                 </div>
               </figure>

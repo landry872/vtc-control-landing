@@ -660,19 +660,19 @@ function MarginMockup({ c3bars, t }) {
 
 function GoalMockup({ t }) {
   return (
-    <div className="rd-feature-chart" aria-hidden="true">
+    <div className="rd-feature-chart rd-feature-goal" aria-hidden="true">
       <div
         style={{
           position: "relative",
           flex: "none",
-          width: "104px",
-          height: "104px",
+          width: "120px",
+          height: "120px",
         }}
       >
         <svg
           className="rd-ring"
-          width="104"
-          height="104"
+          width="120"
+          height="120"
           viewBox="0 0 104 104"
         >
           <circle
