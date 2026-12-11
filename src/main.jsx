@@ -53,6 +53,7 @@ function fitSectionHeadings(headings) {
 
 function Landing() {
   const [state, setState] = useState(initialState);
+  const [contactPreset, setContactPreset] = useState(null);
   const page = useRef(null);
   const motion = useRef(null);
   const set = (patch) => setState((previous) => ({ ...previous, ...patch }));
@@ -68,7 +69,7 @@ function Landing() {
   }, []);
 
   useLayoutEffect(() => {
-    const headings = page.current.querySelectorAll("h2:not(.rd-footer-title, .rd-constat-title, .rd-proc-title, .rd-features-title, .rd-audience-title)");
+    const headings = page.current.querySelectorAll("h2:not(.rd-constat-title, .rd-proc-title, .rd-features-title, .rd-audience-title, .rd-testimonials-title, #contact-title)");
     const fit = () => fitSectionHeadings(headings);
     let active = true;
 
@@ -138,7 +139,7 @@ function Landing() {
       });
     },
     pickProcess: (step) => motion.current.pickProcess(step),
-    moveTestimonials: (direction) => motion.current.moveTestimonials(direction),
+    prefillContact: (message) => setContactPreset({ message }),
     nextSlide,
     togglePlay: () => set({ playing: !state.playing }),
   });
@@ -165,7 +166,7 @@ function Landing() {
         <Testimonials {...data} />
         <Pricing {...data} />
         <Faq {...data} />
-        <Contact t={data.t} />
+        <Contact t={data.t} preset={contactPreset} />
       </main>
       <div inert={state.menu || undefined}>
         <Footer {...data} />
