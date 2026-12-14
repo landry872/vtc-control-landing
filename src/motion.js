@@ -50,7 +50,7 @@ export function createLandingMotion(page, { update }) {
       for (const { detail } of testimonies) detail.removeAttribute("aria-hidden");
     }
     if (mode === "pinned") {
-      testimonialTop = parseFloat(getComputedStyle(testimonialStage).top);
+      testimonialTop = parseFloat(getComputedStyle(testimonialStage).top) - parseFloat(getComputedStyle(testimonials).paddingTop);
       const travel = parseFloat(getComputedStyle(testimonials, "::after").height);
       testimonialPhase = travel / Math.max(1, portraits.length - 1);
     }
