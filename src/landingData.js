@@ -13,6 +13,9 @@ export function getLandingData(st, setState, actions) {
     siteTitle: "VTC Control | Gestion de flotte VTC, taxi et livraison",
     siteDescription: "Pilotez vos véhicules, vos chauffeurs et vos recettes depuis un seul tableau de bord avec VTC Control.",
     navLabel: "Navigation principale",
+    navHome: "VTC Control, retour à l'accueil",
+    storeApple: "Télécharger VTC Control sur l'App Store",
+    storeGoogle: "Télécharger VTC Control sur Google Play",
     langLabel: "Langue",
     menuOpen: "Ouvrir le menu",
     menuClose: "Fermer le menu",
@@ -27,7 +30,6 @@ export function getLandingData(st, setState, actions) {
     audiencePagination: "Choisir un profil",
     audiencePrevious: "Profil précédent",
     audienceNext: "Profil suivant",
-    audiencePricing: "Voir les tarifs",
     audienceCards: [
       {
         title: "Entrepreneur, investisseur",
@@ -218,6 +220,9 @@ export function getLandingData(st, setState, actions) {
     siteTitle: "VTC Control | Fleet management for ride-hailing, taxi and delivery",
     siteDescription: "Manage your vehicles, drivers and revenue from a single dashboard with VTC Control.",
     navLabel: "Main navigation",
+    navHome: "VTC Control, back to home",
+    storeApple: "Download VTC Control on the App Store",
+    storeGoogle: "Download VTC Control on Google Play",
     langLabel: "Language",
     menuOpen: "Open menu",
     menuClose: "Close menu",
@@ -232,7 +237,6 @@ export function getLandingData(st, setState, actions) {
     audiencePagination: "Choose a profile",
     audiencePrevious: "Previous profile",
     audienceNext: "Next profile",
-    audiencePricing: "See pricing",
     audienceCards: [
       {
         title: "Entrepreneur, investor",
@@ -433,17 +437,19 @@ export function getLandingData(st, setState, actions) {
   const c3bars = [
     ["LT 482 AB", "92 %", "92%", "#2554AE", "#2554AE"],
     ["CE 554 PA", "74 %", "74%", "#8DABE0", "#111827"],
+    ["LT 907 FT", "66 %", "66%", "#8DABE0", "#111827"],
     ["LT 330 BN", "58 %", "58%", "#8DABE0", "#111827"],
+    ["LT 116 CM", "44 %", "44%", "#8DABE0", "#111827"],
     ["CE 221 KD", "31 %", "31%", "#F87171", "#DC2626"],
   ].map(([p, v, w, c, tc], i) => ({ p, v, w, c, tc, d: 0.2 + i * 0.15 + "s" }));
 
   const T = [
     {
       name: "Ricardo Boti",
-      company: "URBAN DRIVERS",
+      company: "Urban Drivers",
       role: en
-        ? "Fleet manager, URBAN DRIVERS"
-        : "Responsable flotte chez URBAN DRIVERS",
+        ? "Fleet manager, Urban Drivers"
+        : "Responsable flotte chez Urban Drivers",
       photo: "/assets/eca6e8f2ee0e5a4f24f5d60815d825e8.webp",
       quote: en
         ? "VTC Control helps us manage vehicles and collect revenue for owners more effectively. It has allowed us to reduce unpaid amounts, track repairs better and limit certain losses. We have also seen our revenue improve."
