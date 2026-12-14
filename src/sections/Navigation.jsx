@@ -1,6 +1,14 @@
 import { links } from "../links.js";
 import { BrandLogo } from "../BrandLogo.jsx";
 import { ButtonArrow } from "../components.jsx";
+
+function returnToTop(event) {
+  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  history.replaceState(null, "", "#top");
+  window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+}
+
 export function Navigation({
   goContact,
   goFaq,
@@ -36,15 +44,9 @@ export function Navigation({
             border: "1px solid rgba(15, 23, 42, 0.06)",
           }}
         >
-          <BrandLogo
-            className="rd-nav-logo"
-            style={{
-              display: "block",
-              flex: "none",
-              width: "128px",
-              height: "29px",
-            }}
-          />
+          <a className="rd-home-link" href={location.pathname === "/" ? "#top" : "/"} aria-label={t.navHome} onClick={location.pathname === "/" ? returnToTop : undefined}>
+            <BrandLogo className="rd-nav-logo" style={{ display: "block", width: "128px", height: "29px" }} />
+          </a>
           <div
             className="rd-nav-links"
             style={{ alignItems: "center", gap: "clamp(16px, 2vw, 32px)" }}

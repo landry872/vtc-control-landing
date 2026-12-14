@@ -1,7 +1,47 @@
 import { Fragment } from "react";
-import { CheckItem } from "../components.jsx";
+import { CheckItem, CheckIcon, Icon } from "../components.jsx";
+import { BrandLogo } from "../BrandLogo.jsx";
 
-function RevenueMockup({ revRows, t, ui }) {
+const demo = {
+  fr: {
+    received: "Versée · 15 000 XOF",
+    zone: "Sortie de zone · LT 482 AB",
+    flagged: "Panne signalée",
+    repair: "En réparation",
+    goal: "Objectif de la semaine",
+    target: "Objectif : 140 000 XOF / semaine",
+    drivers: "18 chauffeurs dans les clous",
+    late: "Retard > 24 h → pénalité",
+    penalty: "Pénalité appliquée",
+    average: "Marge moyenne de la flotte : 64 %",
+    growth: "+6 pts ce mois-ci",
+    trip: "Course synchronisée · 4 500 XOF",
+    commission: "Commission suivie · 675 XOF",
+    question: "Quel véhicule m'a rapporté le moins ce mois-ci ?",
+    answer: "CE 221 KD : 31 % de marge, 4 jours d'immobilisation.",
+    prompts: ["Qui n'a pas versé aujourd'hui ?", "Quels entretiens arrivent cette semaine ?", "Quelle est ma recette du mois ?"],
+  },
+  en: {
+    received: "Paid · 15 000 XOF",
+    zone: "Geofence exit · LT 482 AB",
+    flagged: "Breakdown reported",
+    repair: "Under repair",
+    goal: "Weekly target",
+    target: "Target: 140 000 XOF / week",
+    drivers: "18 drivers on track",
+    late: "More than 24 h late → penalty",
+    penalty: "Penalty applied",
+    average: "Average fleet margin: 64%",
+    growth: "+6 pts this month",
+    trip: "Trip synced · 4 500 XOF",
+    commission: "Commission tracked · 675 XOF",
+    question: "Which vehicle made me the least this month?",
+    answer: "CE 221 KD: 31% margin, 4 days off the road.",
+    prompts: ["Who hasn't paid today?", "What servicing is due this week?", "How much have I earned this month?"],
+  },
+};
+
+function RevenueMockup({ revRows, t, ui, copy }) {
   return (
     <div
       className="rd-shot rd-ui rd-app rd-feature-revenue"
@@ -68,6 +108,7 @@ function RevenueMockup({ revRows, t, ui }) {
             <span>{ui.thStatus}</span>
             <span>{ui.thPaid}</span>
           </div>
+          <div className="rd-revenue-notice rd-demo-in"><CheckIcon />{copy.received}</div>
           {revRows.map((r, index) => (
             <Fragment key={index}>
               <div
@@ -295,14 +336,14 @@ function RevenueMockup({ revRows, t, ui }) {
                 strokeWidth="10"
               ></circle>
               <circle
-                className="rd-ring-arc"
+                className="rd-demo-revenue-ring"
                 cx="46"
                 cy="46"
                 r="36"
                 fill="none"
                 stroke="#16A34A"
                 strokeWidth="10"
-                style={{ "--arc": "125" }}
+                pathLength="100"
               ></circle>
             </svg>
             <b
@@ -317,7 +358,8 @@ function RevenueMockup({ revRows, t, ui }) {
                 color: "#1F2937",
               }}
             >
-              {"55 %"}
+              <span className="rd-revenue-final">55 %</span>
+              <span className="rd-revenue-initial" aria-hidden="true">40 %</span>
             </b>
           </span>
           <span
@@ -372,18 +414,19 @@ function RevenueMockup({ revRows, t, ui }) {
   );
 }
 
-function FleetMap({ t }) {
+function FleetMap({ t, copy }) {
   return (
     <div className="rd-feature-map">
       <img src="/assets/6be6bd0aefcde752a34367f3ee2a679b.webp" alt={t.bDalt} loading="lazy" />
       <span className="rd-ping" aria-hidden="true" style={{ top: "30%", left: "60%" }} />
       <span className="rd-ping" aria-hidden="true" style={{ top: "55%", left: "72%", animationDelay: ".8s" }} />
       <span className="rd-ping" aria-hidden="true" style={{ top: "70%", left: "34%", animationDelay: "1.5s" }} />
+      <div className="rd-map-notice rd-demo-in"><span aria-hidden="true" />{copy.zone}</div>
     </div>
   );
 }
 
-function MaintenanceMockup({ kbCols, t }) {
+function MaintenanceMockup({ kbCols, t, copy }) {
   return (
     <div
       className="rd-shot rd-ui rd-app rd-feature-kanban"
@@ -393,7 +436,15 @@ function MaintenanceMockup({ kbCols, t }) {
         padding: "14px",
       }}
     >
-      <div className="rd-ui-kb">
+      <div className="rd-ui-kb rd-repair-columns">
+        <div className="rd-repair-transfer rd-ui-card">
+          <Icon size={16} path={kbCols[0].cards[0].ic} />
+          <div>
+            <b>{kbCols[0].cards[0].p}</b>
+            <span className="rd-repair-before" aria-hidden="true">{copy.flagged}</span>
+            <span className="rd-repair-after">{copy.repair}</span>
+          </div>
+        </div>
         {kbCols.map((c, index) => (
           <Fragment key={index}>
             <div
@@ -442,7 +493,7 @@ function MaintenanceMockup({ kbCols, t }) {
                   {c.n}
                 </span>
               </div>
-              {c.cards.map((k, index) => (
+              {c.cards.slice(index === 0 ? 1 : 0).map((k, index) => (
                 <Fragment key={index}>
                   <div
                     className="rd-ui-card rd-row-in"
@@ -581,164 +632,95 @@ function MaintenanceMockup({ kbCols, t }) {
   );
 }
 
-function MarginMockup({ c3bars, t }) {
+function MarginMockup({ c3bars, t, copy }) {
   return (
-    <div className="rd-feature-chart" aria-hidden="true">
-      <div
-        style={{
-          width: "100%",
-          padding: "16px",
-          borderRadius: "16px",
-          background: "#FFFFFF",
-          border: "1px solid #E2E8F0",
-          display: "flex",
-          flexDirection: "column",
-          gap: "10px",
-        }}
-      >
-        <span
-          style={{
-            fontSize: "11px",
-            fontWeight: "600",
-            color: "#64748B",
-          }}
-        >
-          {t.c3head}
+    <div className="rd-feature-dashboard rd-margin-dashboard">
+      <div className="rd-margin-summary">
+        <strong>{copy.average}</strong>
+        <span>
+          <Icon size={14} path="M5 12h14m-7-7 7 7-7 7" className="rd-margin-growth-arrow" />
+          {copy.growth}
         </span>
-        {c3bars.map((b, index) => (
-          <Fragment key={index}>
-            <div
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                gap: "5px",
-              }}
-            >
-              <div
-                style={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  fontSize: "11px",
-                }}
-              >
-                <span style={{ fontWeight: "600", color: "#111827" }}>
-                  {b.p}
-                </span>
-                <span style={{ fontWeight: "600", color: b.tc }}>
-                  {b.v}
-                </span>
-              </div>
-              <div
-                style={{
-                  height: "6px",
-                  borderRadius: "999px",
-                  background: "#EEF3FB",
-                }}
-              >
-                <div
-                  className="rd-hbar"
-                  style={{
-                    width: b.w,
-                    height: "100%",
-                    borderRadius: "999px",
-                    background: b.c,
-                    animationDelay: b.d,
-                  }}
-                ></div>
-              </div>
+      </div>
+      <strong>{t.c3head}</strong>
+      <div className="rd-margin-bars">
+        {c3bars.map(({ p, v, w, c, tc, d }) => (
+          <div key={p}>
+            <div className="rd-margin-label"><b>{p}</b><b style={{ color: tc }}>{v}</b></div>
+            <div className="rd-margin-track">
+              <div className="rd-demo-bar" style={{ width: w, backgroundColor: c, animationDelay: d }} />
             </div>
-          </Fragment>
+          </div>
         ))}
       </div>
     </div>
   );
 }
 
-function GoalMockup({ t }) {
+function GoalMockup({ copy }) {
   return (
-    <div className="rd-feature-chart rd-feature-goal" aria-hidden="true">
-      <div
-        style={{
-          position: "relative",
-          flex: "none",
-          width: "120px",
-          height: "120px",
-        }}
-      >
-        <svg
-          className="rd-ring"
-          width="120"
-          height="120"
-          viewBox="0 0 104 104"
-        >
-          <circle
-            cx="52"
-            cy="52"
-            r="42"
-            fill="none"
-            stroke="#DCE5F3"
-            strokeWidth="10"
-          ></circle>
-          <circle
-            className="rd-ring-arc rd-ring-loop"
-            cx="52"
-            cy="52"
-            r="42"
-            fill="none"
-            stroke="#2554AE"
-            strokeWidth="10"
-            strokeLinecap="round"
-            style={{ "--arc": "216" }}
-          ></circle>
+    <div className="rd-feature-dashboard rd-goal-dashboard">
+      <div className="rd-goal-meter">
+        <svg viewBox="0 0 104 104" width="92" height="92" aria-hidden="true">
+          <circle cx="52" cy="52" r="42" fill="none" stroke="#DCE5F3" strokeWidth="9" />
+          <circle cx="52" cy="52" r="42" fill="none" stroke="#2554AE" strokeWidth="9"
+            strokeLinecap="round" pathLength="100" className="rd-demo-goal-ring" />
         </svg>
-        <span
-          style={{
-            position: "absolute",
-            inset: "0",
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            justifyContent: "center",
-            fontSize: "24px",
-            fontWeight: "600",
-            color: "#0A1A38",
-          }}
-        >
-          {"82 %"}
-          <span
-            style={{
-              fontSize: "11px",
-              fontWeight: "500",
-              color: "#64748B",
-            }}
-          >
-            {t.c4ring}
-          </span>
-        </span>
+        <b>82 %</b>
+      </div>
+      <strong>{copy.goal}</strong>
+      <ul>
+        <li>{copy.target}</li>
+        <li>{copy.drivers}</li>
+        <li>{copy.late} <span className="rd-demo-penalty">{copy.penalty}</span></li>
+      </ul>
+    </div>
+  );
+}
+
+function YangoMockup({ copy, icon }) {
+  return (
+    <div className="rd-yango-demo">
+      <img className="rd-yango-photo" src="/assets/feature-yango-abidjan.jpg" alt="" loading="lazy" />
+      <div className="rd-yango-brand">
+        <img src="/assets/partner-yango.png" alt="Yango" />
+        <Icon path={icon} size={19} />
+        <BrandLogo style={{ width: 99, height: 24 }} />
+      </div>
+      <div className="rd-yango-events">
+        <div className="rd-demo-in"><CheckIcon />{copy.trip}</div>
+        <div className="rd-demo-in"><CheckIcon />{copy.commission}</div>
       </div>
     </div>
   );
 }
 
-function FeatureIcon({ path }) {
+function AssistantMockup({ copy, icon }) {
   return (
-    <svg className="rd-feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d={path} />
-    </svg>
+    <div className="rd-ai-demo">
+      <p className="rd-ai-question rd-demo-in">{copy.question}</p>
+      <div className="rd-ai-exchange">
+        <div className="rd-ai-typing" aria-hidden="true"><i /><i /><i /></div>
+        <p className="rd-ai-answer rd-demo-in"><Icon path={icon} size={16} />{copy.answer}</p>
+      </div>
+      <div className="rd-ai-prompts">
+        {copy.prompts.map((prompt) => <span key={prompt}>{prompt}</span>)}
+      </div>
+    </div>
   );
 }
 
-export function Features({ c3bars, icAssistant, icSync, kbCols, revRows, t, ui }) {
+export function Features({ c3bars, en, icAssistant, icSync, kbCols, revRows, t, ui }) {
+  const copy = demo[en ? "en" : "fr"];
   const visuals = [
-    <RevenueMockup revRows={revRows} t={t} ui={ui} />,
-    <FleetMap t={t} />,
-    <MaintenanceMockup kbCols={kbCols} t={t} />,
-    <GoalMockup t={t} />,
-    <MarginMockup c3bars={c3bars} t={t} />,
-    null,
-    null,
+    <RevenueMockup revRows={revRows} t={t} ui={ui} copy={copy} />,
+    <FleetMap t={t} copy={copy} />,
+    <MaintenanceMockup kbCols={kbCols} t={t} copy={copy} />,
+    <GoalMockup copy={copy} />,
+    <MarginMockup c3bars={c3bars} t={t} copy={copy} />,
+    <YangoMockup copy={copy} icon={icSync} />,
+    <AssistantMockup copy={copy} icon={icAssistant} />,
   ];
-  const icons = [icSync, icAssistant];
   const spans = [7, 5, 6, 3, 3, 6, 6];
 
   return (
@@ -757,7 +739,6 @@ export function Features({ c3bars, icAssistant, icSync, kbCols, revRows, t, ui }
               style={{ "--feature-span": spans[index] }}
             >
               <div className="rd-feature-copy">
-                {icons[index - 5] && <FeatureIcon path={icons[index - 5]} />}
                 <h3>{title}</h3>
                 {points && (
                   <ul className="rd-feature-checks">
@@ -768,7 +749,7 @@ export function Features({ c3bars, icAssistant, icSync, kbCols, revRows, t, ui }
                 )}
                 {description && <p>{description}</p>}
               </div>
-              {visuals[index] && <div className="rd-feature-mockup">{visuals[index]}</div>}
+              <div className="rd-feature-mockup">{visuals[index]}</div>
             </article>
           ))}
         </div>
