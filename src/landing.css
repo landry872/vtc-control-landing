@@ -1266,15 +1266,12 @@ body {
   bottom: calc(-1 * var(--rd-proc-step-gap));
 }
 
-.rd-proc-placeholder {
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: 12px;
-  box-sizing: border-box;
-  background: #f0f2f4;
-  color: #475569;
-  font-weight: 600;
+.rd-pwin.rd-proc-photo {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+  object-position: 40% center;
+  border: 0;
 }
 
 #process-visual {
