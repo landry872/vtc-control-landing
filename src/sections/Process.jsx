@@ -114,13 +114,13 @@ export function Process({
             </div>
             <div id="process-visual" data-rv="" style={{ "--d": ".15s" }}>
               {proc.s0 ? (
-                <div className="rd-pwin rd-proc-placeholder">
-                  <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M4 7h4l2-3h4l2 3h4a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z" />
-                    <circle cx="12" cy="13" r="3" />
-                  </svg>
-                  <span>{t.procPhoto}</span>
-                </div>
+                <img
+                  className="rd-pwin rd-proc-photo"
+                  src="/assets/installation-gps-abidjan.jpg"
+                  alt={t.procPhotoAlt}
+                  loading="lazy"
+                  decoding="async"
+                />
               ) : (
                 <div className="rd-pwin rd-app">
                   <div className="rd-pwin-top">
