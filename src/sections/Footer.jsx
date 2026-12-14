@@ -51,16 +51,16 @@ export function Footer({ en, enDark, footCols, fr, frDark, setEn, setFr, t }) {
                   {t.footBlurb}
                 </p>
                 <div style={{ display: "flex", gap: "10px" }}>
-                  <img
+                  <a className="rd-store-link" href={links.appStore} target="_blank" rel="noopener" aria-label={t.storeApple}><img
                     src="/assets/66fc188daed6c684257451fdf3bf6918.svg"
-                    alt="Télécharger dans l’App Store"
+                    alt=""
                     style={{ width: "auto", height: "40px" }}
-                  />
-                  <img
+                  /></a>
+                  <a className="rd-store-link" href={links.googlePlay} target="_blank" rel="noopener" aria-label={t.storeGoogle}><img
                     src="/assets/7905d3429b0d9d694bb87b14383d2ee5.png"
-                    alt="Disponible sur Google Play"
+                    alt=""
                     style={{ width: "auto", height: "40px" }}
-                  />
+                  /></a>
                 </div>
               </div>
               <div className="rd-foot-cols">

@@ -8,7 +8,7 @@ const profilePhotos = [
   "/assets/profile-driver.jpg",
 ];
 
-export function UseCases({ t, goContact, goTarifs }) {
+export function UseCases({ t, goContact }) {
   const [{ active, wrapped }, setSlide] = useState({ active: 0, wrapped: -1 });
   const deck = useRef(null);
   const gesture = useRef(null);
@@ -122,16 +122,6 @@ export function UseCases({ t, goContact, goTarifs }) {
 
         <div className="rd-audience-actions">
           <a className="rd-btn rd-btn-y" href={links.contact} onClick={goContact}>{t.ctaContact}<ButtonArrow /></a>
-          <a
-            className="rd-btn rd-btn-link rd-audience-pricing"
-            href="#tarifs"
-            onClick={(event) => {
-              event.preventDefault();
-              goTarifs();
-            }}
-          >
-            {t.audiencePricing}<ButtonArrow />
-          </a>
         </div>
       </div>
     </section>

@@ -31,26 +31,6 @@ const initialState = {
   pAll: false,
 };
 
-function fitSectionHeadings(headings) {
-  const range = document.createRange();
-
-  for (const heading of headings) {
-    heading.removeAttribute("data-title-fitted");
-
-    const availableWidth = heading.clientWidth;
-    let size = Number.parseFloat(getComputedStyle(heading).fontSize);
-    range.selectNodeContents(heading);
-    let textWidth = range.getBoundingClientRect().width;
-
-    while (textWidth > availableWidth && size > 1 && availableWidth > 0) {
-      size = Math.max(1, Math.floor((size * (availableWidth - 1)) / textWidth));
-      heading.style.setProperty("--rd-title-fit", `${size}px`);
-      heading.setAttribute("data-title-fitted", "");
-      textWidth = range.getBoundingClientRect().width;
-    }
-  }
-}
-
 function Landing() {
   const [state, setState] = useState(initialState);
   const [contactPreset, setContactPreset] = useState(null);
@@ -67,23 +47,6 @@ function Landing() {
         : previous,
     );
   }, []);
-
-  useLayoutEffect(() => {
-    const headings = page.current.querySelectorAll("h2:not(.rd-constat-title, .rd-proc-title, .rd-features-title, .rd-audience-title, .rd-testimonials-title, #contact-title)");
-    const fit = () => fitSectionHeadings(headings);
-    let active = true;
-
-    fit();
-    document.fonts.ready.then(() => {
-      if (active) fit();
-    });
-    window.addEventListener("resize", fit);
-
-    return () => {
-      active = false;
-      window.removeEventListener("resize", fit);
-    };
-  }, [state.lang]);
 
   useLayoutEffect(() => {
     motion.current = createLandingMotion(page.current, {
@@ -154,19 +117,19 @@ function Landing() {
   }, [state.lang, siteTitle, siteDescription]);
 
   return (
-    <div className="rd" ref={page}>
+    <div className="rd" id="top" ref={page}>
       <Navigation {...data} />
       <main inert={state.menu || undefined}>
         <Hero {...data} />
         <Partners title={data.t.partnersTitle} />
         <Constat t={data.t} />
         <Process {...data} />
-        <Features {...data} />
-        <UseCases t={data.t} goContact={data.goContact} goTarifs={data.goTarifs} />
+        <Features {...data} en={state.lang === "en"} />
+        <UseCases t={data.t} goContact={data.goContact} />
         <Testimonials {...data} />
         <Pricing {...data} />
         <Faq {...data} />
-        <Contact t={data.t} preset={contactPreset} />
+        <Contact t={data.t} en={state.lang === "en"} preset={contactPreset} />
       </main>
       <div inert={state.menu || undefined}>
         <Footer {...data} />
