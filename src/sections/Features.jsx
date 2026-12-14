@@ -490,7 +490,8 @@ function MaintenanceMockup({ kbCols, t, copy }) {
                   className="rd-ui-pill"
                   style={{ background: c.nBg, color: c.nFg }}
                 >
-                  {c.n}
+                  <span className="rd-repair-count-current">{c.cards.length + (index === 0 ? -1 : 1)}</span>
+                  <span className="rd-repair-count-before" aria-hidden="true">{c.n}</span>
                 </span>
               </div>
               {c.cards.slice(index === 0 ? 1 : 0).map((k, index) => (
@@ -660,6 +661,7 @@ function MarginMockup({ c3bars, t, copy }) {
 function GoalMockup({ copy }) {
   return (
     <div className="rd-feature-dashboard rd-goal-dashboard">
+      <div className="rd-goal-summary">
       <div className="rd-goal-meter">
         <svg viewBox="0 0 104 104" width="92" height="92" aria-hidden="true">
           <circle cx="52" cy="52" r="42" fill="none" stroke="#DCE5F3" strokeWidth="9" />
@@ -669,6 +671,7 @@ function GoalMockup({ copy }) {
         <b>82 %</b>
       </div>
       <strong>{copy.goal}</strong>
+      </div>
       <ul>
         <li>{copy.target}</li>
         <li>{copy.drivers}</li>
