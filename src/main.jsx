@@ -1,16 +1,18 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { createLandingMotion } from "./motion.js";
 import { getLandingData } from "./landingData.js";
 import { Navigation } from "./sections/Navigation.jsx";
 import { Hero } from "./sections/Hero.jsx";
-import { Product } from "./sections/Product.jsx";
+import { Partners } from "./sections/Partners.jsx";
+import { Constat } from "./sections/Constat.jsx";
 import { Features } from "./sections/Features.jsx";
+import { UseCases } from "./sections/UseCases.jsx";
 import { Testimonials } from "./sections/Testimonials.jsx";
-import { Devices } from "./sections/Devices.jsx";
 import { Process } from "./sections/Process.jsx";
 import { Pricing } from "./sections/Pricing.jsx";
 import { Faq } from "./sections/Faq.jsx";
+import { Contact } from "./sections/Contact.jsx";
 import { Footer } from "./sections/Footer.jsx";
 import "./landing.css";
 
@@ -18,6 +20,7 @@ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const initialState = {
   menu: false,
   navSolid: false,
+  navHidden: false,
   period: 0,
   steps: [0, 0, 0, 0],
   proc: 0,
@@ -30,6 +33,7 @@ const initialState = {
 
 function Landing() {
   const [state, setState] = useState(initialState);
+  const [contactPreset, setContactPreset] = useState(null);
   const page = useRef(null);
   const motion = useRef(null);
   const set = (patch) => setState((previous) => ({ ...previous, ...patch }));
@@ -44,7 +48,7 @@ function Landing() {
     );
   }, []);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     motion.current = createLandingMotion(page.current, {
       update: (key, value) =>
         setState((previous) =>
@@ -53,14 +57,6 @@ function Landing() {
     });
     return () => motion.current.destroy();
   }, []);
-
-  useEffect(() => {
-    document.documentElement.lang = state.lang;
-    document.title =
-      state.lang === "en"
-        ? "VTC Control | Fleet management for ride-hailing, taxi and delivery"
-        : "VTC Control | Gestion de flotte VTC, taxi et livraison";
-  }, [state.lang]);
 
   useEffect(() => {
     if (!state.menu) return;
@@ -105,25 +101,35 @@ function Landing() {
         });
       });
     },
-    enterHero: () => motion.current.enterHero(),
     pickProcess: (step) => motion.current.pickProcess(step),
-    moveTestimonials: (direction) => motion.current.moveTestimonials(direction),
+    prefillContact: (message) => setContactPreset({ message }),
     nextSlide,
     togglePlay: () => set({ playing: !state.playing }),
   });
 
+  const { siteTitle, siteDescription } = data.t;
+  useEffect(() => {
+    document.documentElement.lang = state.lang;
+    document.title = siteTitle;
+    document.querySelector('meta[name="description"]').content = siteDescription;
+    document.querySelector('meta[property="og:title"]').content = `${siteTitle}.`;
+    document.querySelector('meta[property="og:description"]').content = siteDescription;
+  }, [state.lang, siteTitle, siteDescription]);
+
   return (
-    <div className="rd" ref={page}>
+    <div className="rd" id="top" ref={page}>
       <Navigation {...data} />
       <main inert={state.menu || undefined}>
         <Hero {...data} />
-        <Product {...data} />
-        <Features {...data} />
-        <Testimonials {...data} />
-        <Devices {...data} />
+        <Partners title={data.t.partnersTitle} />
+        <Constat t={data.t} />
         <Process {...data} />
+        <Features {...data} en={state.lang === "en"} />
+        <UseCases t={data.t} goContact={data.goContact} />
+        <Testimonials {...data} />
         <Pricing {...data} />
         <Faq {...data} />
+        <Contact t={data.t} en={state.lang === "en"} preset={contactPreset} />
       </main>
       <div inert={state.menu || undefined}>
         <Footer {...data} />

@@ -8,7 +8,7 @@ export function BrandLogo(props) {
       viewBox="0 0 159 36"
       fill="none"
       role="img"
-      aria-label="VTCControl"
+      aria-label="VTC Control"
     >
       <path
         d={

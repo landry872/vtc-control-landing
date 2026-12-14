@@ -1,21 +1,37 @@
 import { links } from "../links.js";
 import { BrandLogo } from "../BrandLogo.jsx";
+import { ButtonArrow } from "../components.jsx";
+
+function returnToTop(event) {
+  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  history.replaceState(null, "", "#top");
+  window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+}
+
 export function Navigation({
+  goContact,
   goFaq,
   goFonc,
   goProcess,
   goProduit,
+  goPourQui,
   goTarifs,
   menuExpanded,
   menuOpen,
   navCls,
-  navShadow,
+  navHidden,
   t,
   toggleMenu,
 }) {
   return (
     <>
-      <div className={`rd-nav ${navCls}`} inert={menuOpen || undefined}>
+      <div
+        className={`rd-nav ${navCls}`}
+        data-scroll-hidden={navHidden && !menuOpen ? "" : undefined}
+        data-menu-open={menuOpen || undefined}
+        inert={menuOpen || undefined}
+      >
         <nav
           className="rd-nav-pill"
           aria-label={t.navLabel}
@@ -25,28 +41,20 @@ export function Navigation({
             borderRadius: "20px",
             background: "rgba(255, 255, 255, 0.9)",
             backdropFilter: "blur(18px)",
-            boxShadow: navShadow,
             border: "1px solid rgba(15, 23, 42, 0.06)",
           }}
         >
-          <BrandLogo
-            className="rd-nav-logo"
-            style={{
-              display: "block",
-              flex: "none",
-              width: "128px",
-              height: "29px",
-            }}
-          />
+          <a className="rd-home-link" href={location.pathname === "/" ? "#top" : "/"} aria-label={t.navHome} onClick={location.pathname === "/" ? returnToTop : undefined}>
+            <BrandLogo className="rd-nav-logo" style={{ display: "block", width: "128px", height: "29px" }} />
+          </a>
           <div
             className="rd-nav-links"
-            style={{ alignItems: "center", gap: "32px" }}
+            style={{ alignItems: "center", gap: "clamp(16px, 2vw, 32px)" }}
           >
             <button
               type="button"
               className="rd-navlink"
               onClick={goProduit}
-              style={{ fontSize: "14px", color: "#374151" }}
             >
               {t.nav1}
             </button>
@@ -54,7 +62,6 @@ export function Navigation({
               type="button"
               className="rd-navlink"
               onClick={goFonc}
-              style={{ fontSize: "14px", color: "#374151" }}
             >
               {t.nav2}
             </button>
@@ -62,15 +69,20 @@ export function Navigation({
               type="button"
               className="rd-navlink"
               onClick={goProcess}
-              style={{ fontSize: "14px", color: "#374151" }}
             >
               {t.nav3}
             </button>
             <button
               type="button"
               className="rd-navlink"
+              onClick={goPourQui}
+            >
+              {t.navAudience}
+            </button>
+            <button
+              type="button"
+              className="rd-navlink"
               onClick={goTarifs}
-              style={{ fontSize: "14px", color: "#374151" }}
             >
               {t.nav4}
             </button>
@@ -78,57 +90,24 @@ export function Navigation({
               type="button"
               className="rd-navlink"
               onClick={goFaq}
-              style={{ fontSize: "14px", color: "#374151" }}
             >
               {"FAQ"}
             </button>
           </div>
-          <div style={{ display: "flex", alignItems: "center", gap: "22px" }}>
+          <div className="rd-nav-actions">
             <a
               href={links.login}
-              className="rd-navlink rd-nav-secondary"
-              style={{
-                padding: "8px 6px",
-                fontSize: "14px",
-                fontWeight: "600",
-                color: "#111827",
-              }}
+              className="rd-btn rd-btn-link rd-nav-secondary"
             >
               {t.login}
+              <ButtonArrow />
             </a>
             <a
               href={links.contact}
               className="rd-btn rd-btn-y rd-nav-cta"
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "8px",
-                height: "44px",
-                padding: "0 18px",
-                borderRadius: "12px",
-                background: "#FACC15",
-                color: "#111827",
-                fontSize: "14px",
-                fontWeight: "600",
-              }}
             >
               {t.ctaContact}
-              <span className="rd-arrow">
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M5 12h14"></path>
-                  <path d="m12 5 7 7-7 7"></path>
-                </svg>
-              </span>
+              <ButtonArrow />
             </a>
             <button
               type="button"
@@ -178,7 +157,6 @@ export function Navigation({
               position: "fixed",
               inset: "0",
               zIndex: "60",
-              background: "#0A1A38",
               color: "#FFFFFF",
               padding: "100px 24px 32px",
               display: "flex",
@@ -199,8 +177,8 @@ export function Navigation({
                 height: "44px",
                 border: "0",
                 borderRadius: "12px",
-                background: "rgba(255, 255, 255, 0.1)",
-                color: "#FFFFFF",
+                  background: "#F1F5F9",
+                  color: "#111827",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
@@ -264,6 +242,19 @@ export function Navigation({
             <button
               type="button"
               className="rd-flink"
+              onClick={goPourQui}
+              style={{
+                fontSize: "32px",
+                lineHeight: "40px",
+                color: "#FFFFFF",
+                borderBottom: "1px solid rgba(255, 255, 255, 0.1)",
+              }}
+            >
+              {t.navAudience}
+            </button>
+            <button
+              type="button"
+              className="rd-flink"
               onClick={goTarifs}
               style={{
                 fontSize: "32px",
@@ -297,70 +288,18 @@ export function Navigation({
             >
               <a
                 href={links.contact}
+                onClick={goContact}
                 className="rd-btn rd-btn-y"
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  gap: "8px",
-                  height: "54px",
-                  borderRadius: "12px",
-                  background: "#FACC15",
-                  color: "#111827",
-                  fontSize: "16px",
-                  fontWeight: "600",
-                }}
               >
                 {t.ctaContact}
-                <span className="rd-arrow">
-                  <svg
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M5 12h14"></path>
-                    <path d="m12 5 7 7-7 7"></path>
-                  </svg>
-                </span>
+                <ButtonArrow />
               </a>
               <a
                 href={links.login}
-                className="rd-btn rd-btn-link"
-                style={{
-                  alignSelf: "center",
-                  display: "inline-flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  gap: "8px",
-                  height: "54px",
-                  color: "#FFFFFF",
-                  fontSize: "16px",
-                  fontWeight: "600",
-                }}
+                className="rd-btn rd-btn-link rd-mobile-login"
               >
                 {t.login}
-                <span className="rd-arrow">
-                  <svg
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M5 12h14"></path>
-                    <path d="m12 5 7 7-7 7"></path>
-                  </svg>
-                </span>
+                <ButtonArrow />
               </a>
             </div>
           </div>

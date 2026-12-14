@@ -7,10 +7,15 @@ export function getLandingData(st, setState, actions) {
   const fmt = (n) =>
     Math.round(n)
       .toString()
-      .replace(/\B(?=(\d{3})+(?!\d))/g, en ? "," : " ");
+      .replace(/\B(?=(\d{3})+(?!\d))/g, " ");
 
   const FR = {
+    siteTitle: "VTC Control | Gestion de flotte VTC, taxi et livraison",
+    siteDescription: "Pilotez vos véhicules, vos chauffeurs et vos recettes depuis un seul tableau de bord avec VTC Control.",
     navLabel: "Navigation principale",
+    navHome: "VTC Control, retour à l'accueil",
+    storeApple: "Télécharger VTC Control sur l'App Store",
+    storeGoogle: "Télécharger VTC Control sur Google Play",
     langLabel: "Langue",
     menuOpen: "Ouvrir le menu",
     menuClose: "Fermer le menu",
@@ -18,84 +23,142 @@ export function getLandingData(st, setState, actions) {
     nav2: "Fonctionnalités",
     nav3: "Comment ça marche",
     nav4: "Tarifs",
+    navAudience: "Pour qui",
+    audienceTitle: "Ce que VTC Control change pour vous.",
+    audienceCarousel: "carrousel",
+    audienceInstructions: "Utilisez les flèches gauche et droite pour changer de carte",
+    audiencePagination: "Choisir un profil",
+    audiencePrevious: "Profil précédent",
+    audienceNext: "Profil suivant",
+    audienceCards: [
+      {
+        title: "Entrepreneur, investisseur",
+        copy: "Vous avez quelques véhicules et vous ne pouvez pas être sur place tous les jours ? L'application mobile vous dit ce qui se passe, où que vous soyez.",
+        points: [
+          "Vos recettes du jour et ce qui reste à encaisser.",
+          "Une alerte dès qu'un versement manque ou est incomplet.",
+          "La position de vos véhicules, et le blocage à distance.",
+          "Le suivi des pannes et des entretiens.",
+        ],
+      },
+      {
+        title: "Entreprise de flotte",
+        copy: "Vous gérez des dizaines ou des centaines de véhicules ? La plateforme web donne à votre équipe une vue complète de la flotte, sans Excel ni relances à la main.",
+        points: [
+          "Un tableau de bord pour toute la flotte.",
+          "Les chauffeurs à relancer et les montants encore dus.",
+          "Le rapprochement des courses et versements Yango.",
+          "La comptabilité et la marge de chaque véhicule.",
+        ],
+      },
+      {
+        title: "Et vos chauffeurs ?",
+        copy: "Avec l'application VTC Driver, vos chauffeurs savent ce qu'on attend d'eux et vous tiennent informé, sans appels.",
+        points: [
+          "Leurs objectifs de recette et leur progression.",
+          "La déclaration de leurs versements, validée par vous.",
+          "Le signalement d'une panne ou d'un sinistre en quelques secondes.",
+          "Les missions et consignes que vous leur confiez.",
+        ],
+      },
+    ],
     login: "Se connecter",
-    ctaContact: "Nous contacter",
-    heroEyebrow: "Gestion de flotte VTC, taxi et livraison",
+    ctaContact: "Demander une démo",
     heroAward: "Lauréat Orange Fab 2026",
     h1a: "Reprenez le contrôle de la rentabilité de ",
-    h1c: "chaque véhicule",
+    h1c: "chaque véhicule.",
     reelLabel: "Types de véhicules",
     heroSub:
-      "Une vision claire de vos revenus, coûts, incidents et écarts pour prendre de meilleures décisions et protéger vos marges.",
+      "Recettes, dépenses, positions, pannes : voyez ce que chaque véhicule vous rapporte vraiment, et agissez avant de perdre de l'argent.",
+    heroProcess: "Voir comment ça marche",
+    partnersTitle: "Nos clients et partenaires",
+    constatTitle: "Une flotte gérée sur WhatsApp perd de l'argent sans le voir.",
+    constatIntro: "Appels, messages, fichiers Excel : l'information est partout, et les pertes passent inaperçues.",
+    constatMessage: "Patron, je verse demain.",
+    constatLate: "Versement en retard",
+    constatVehicleStatus: (days) => `Immobilisé depuis ${days} ${days === 1 ? "jour" : "jours"}`,
+    constatMapStatus: "Position inconnue",
+    constatLastSignal: "Dernier signal il y a 3 jours",
+    constatCards: [
+      ["Des versements qui manquent.", "Un chauffeur verse moins que prévu, un autre saute un jour. À la fin du mois, l'écart est là."],
+      ["Des véhicules à l'arrêt.", "Une panne mal suivie, un entretien oublié : chaque jour d'arrêt est un jour sans recette."],
+      ["Des véhicules qu'on ne voit pas.", "Où est la voiture ? Qui la conduit ? Sans suivi, impossible de le savoir."],
+    ],
     trust1: "Sans engagement",
     trust2: "Mise en place rapide",
     trust3: "Support inclus",
-    scrollCue: "Faites défiler pour entrer",
     tagPaid: "Versement reçu",
     tagGps: "En service · 32 km/h",
     tagLate: "Retard de versement",
     pause: "Mettre la vidéo en pause",
     play: "Lire la vidéo",
-    ebProduit: "Produit",
-    produitTitle: "Passez du simple suivi à un contrôle total",
-    produitSub:
-      "Quatre leviers pour voir clair, réagir vite et faire rentrer chaque franc.",
-    c1head: "Tableau de bord · aujourd’hui",
+    featuresTitle: "Tout ce qu'il faut pour gagner plus avec chaque véhicule.",
+    featureTiles: [
+      {
+        title: "Vos recettes, sans angle mort.",
+        points: [
+          "Versements en espèces, Orange Money ou MTN MoMo.",
+          "Retards et écarts repérés tout de suite.",
+          "Dettes et avances suivies par chauffeur.",
+          "Soldes mis à jour automatiquement.",
+        ],
+      },
+      {
+        title: "Vos véhicules, en direct.",
+        points: [
+          "Position et trajets en temps réel.",
+          "Alerte si un véhicule sort de sa zone ou reste trop longtemps à l'arrêt.",
+          "Alarme et blocage à distance.",
+        ],
+      },
+      {
+        title: "Moins de jours à l'arrêt.",
+        points: [
+          "Pannes et sinistres suivis jusqu'à la réparation.",
+          "Rappels d'entretien avant l'échéance.",
+          "Assurances et documents à jour.",
+          "Historique complet de chaque véhicule.",
+        ],
+      },
+      {
+        title: "Des règles claires pour vos chauffeurs.",
+        points: [
+          "Objectifs de recette.",
+          "Pénalités de retard.",
+          "Classement des chauffeurs et des véhicules.",
+        ],
+      },
+      {
+        title: "Votre marge, véhicule par véhicule.",
+        points: [
+          "Recettes moins dépenses : la rentabilité réelle de chaque véhicule.",
+          "Comptabilité intégrée.",
+        ],
+      },
+      {
+        title: "Yango, sans double saisie.",
+        points: [
+          "Courses synchronisées.",
+          "Commissions suivies.",
+          "Versements rapprochés.",
+        ],
+      },
+      {
+        title: "Un assistant IA.",
+        description: "Posez une question sur votre flotte, il vous répond en quelques secondes.",
+      },
+    ],
     c3head: "Marge par véhicule",
     c4ring: "objectif",
-    c4r1: "Retard > 24 h → pénalité",
-    c4r2: "Objectif : 140 000 / semaine",
-    c4r3: "18 chauffeurs dans les clous",
-    p1t: "Vision unifiée",
-    p1d: "Versements, dépenses, positions et immobilisations au même endroit.",
-    p2t: "Contrôle opérationnel",
-    p2d: "Alertes sur écarts, retards et anomalies avant qu’ils ne coûtent cher.",
-    p3t: "Rentabilité par véhicule",
-    p3d: "Comparez chauffeurs et véhicules. Gardez vos meilleurs actifs, coupez les pertes.",
-    p4t: "Discipline d’exploitation",
-    p4d: "Objectifs, suivi et pénalités : un cadre clair pour stabiliser les résultats.",
-    ebFonc: "Fonctionnalités",
-    foncTitle: "Tout le contrôle, sur un seul tableau de bord.",
-    foncSub:
-      "Recettes, gestion, entretien, géolocalisation : du bureau au terrain.",
-    bAk: "RECETTES",
-    bAt: "Sécurisez vos recettes et détectez les pertes",
-    bA1: "Écarts et retards de versement détectés vite",
-    bA2: "Recouvrement : jour, rattrapage, exceptionnel",
-    bA3: "Soldes chauffeurs mis à jour automatiquement",
-    bAalt: "Calendrier des recettes",
-    bBk: "PILOTAGE",
-    bBt: "Standardisez la gestion, stabilisez les résultats",
-    bBd: "Règles et pénalités, tableaux de bord actionnables, alertes sur baisse de performance.",
-    bBalt: "Tableau de bord",
-    bCk: "ENTRETIEN",
-    bCt: "Réduisez les arrêts non planifiés",
-    bCd: "Pannes, sinistres et entretiens tracés par véhicule, rappels d’entretien automatiques.",
+    bAalt: "Tableau des revenus et synthèse du jour",
     bCalt: "État de parc",
-    bDk: "GÉOLOCALISATION",
-    bDt: "Localisez, sécurisez, agissez au bon moment",
-    bD1: "GPS véhicule + position chauffeur",
-    bD2: "Alertes : sortie de zone, arrêt prolongé",
-    bD3: "Alarme et immobilisation à distance",
     bDalt: "Carte des véhicules",
-    bEt: "Module Yango",
-    bEd: "Synchronisation des courses, suivi des commissions et réconciliation des versements, sans ressaisie.",
-    bFt: "Application VTC Driver",
-    bFd: "Objectifs visibles, saisie et validation des versements, position et disponibilité remontées du terrain.",
-    more: "En savoir plus",
-    ebRes: "Témoignages",
-    resTitle: "Ils pilotent leur flotte avec VTCControl",
-    prev: "Témoignage précédent",
-    next: "Témoignage suivant",
-    testiLabel: "Témoignages clients",
-    see: "Voir le témoignage de ",
+    resTitle: "Ils pilotent leur flotte avec VTC Control.",
     portrait: "Portrait de ",
-    ebApp: "Disponible sur",
-    appTitle: "Gardez le contrôle où que vous soyez",
-    appSub: "Accédez à vos données en temps réel, sur tous vos appareils.",
-    appAlt: "VTCControl sur ordinateur et sur téléphone",
     ebProc: "Comment ça marche",
-    procTitle: "Opérationnel en moins de 10 minutes.",
+    procTitle: "Un GPS dans vos véhicules. Toute votre gestion dans un seul outil.",
+    procIntro: "Nous équipons vos véhicules, nous configurons votre espace, vous pilotez.",
+    procPhotoAlt: "Un technicien installe un boîtier GPS dans un véhicule.",
     pGoal: "Objectif",
     pFleet: "Flotte Douala",
     pPlate: "Plaque",
@@ -105,60 +168,61 @@ export function getLandingData(st, setState, actions) {
     pWeek: "Cette semaine",
     pMonth: "Ce mois",
     pChart: "Chiffre d’affaires par jour",
-    suStep: "ÉTAPE 1 SUR 3",
-    suTitle: "Créer un compte",
-    suSub: "Renseignez vos informations pour continuer",
-    suCiv: "Civilité",
-    suCivV: "Monsieur",
-    suFirst: "Prénom",
-    suLast: "Nom",
-    suLastPh: "Entrez votre nom",
-    suBtn: "Continuer",
-    suHave: "Vous avez déjà un compte ?",
-    suLogin: "Se connecter",
-    s0head: "Créer votre espace",
-    s0web: "14 jours offerts",
-    s0app: "App mobile",
-    s0appD: "30 jours offerts",
-    s0field: "Nom de la flotte",
-    s0btn: "Démarrer l’essai",
     s1head: "Véhicules",
     s1count: "12 ajoutés",
     s1tag: "Importé",
     s2head: "Tableau de bord",
     s2alert: "Retard de versement · CE 221 KD · 2 jours",
     perBase: "de base /mois",
-    ebPrice: "Tarifs",
-    priceTitle: "Choisissez le plan qui vous convient",
-    priceSub: "Une offre adaptée à votre flotte, à votre rythme.",
+    priceTitle: "Choisissez la formule adaptée à votre flotte.",
+    priceSub: "Un abonnement selon le nombre de véhicules. Prélèvement automatique, résiliable.",
+    priceGps: "Le boîtier GPS Ewatrack et son installation sont proposés en plus de l'abonnement.",
     periodLabel: "Période de facturation",
     recommended: "Recommandé",
     vehicles: "véhicules",
     less: "Moins de véhicules",
     more2: "Plus de véhicules",
-    subscribe: "S’abonner",
-    priceNote:
-      "Tous les plans incluent 14 jours d’essai gratuit · Paiement par carte Visa ou Mobile Money",
-    faqTitle: "Questions fréquentes",
+    subscribe: "S'abonner",
+    faqTitle: "Questions fréquentes.",
     faqMore: "Vous avez d’autres questions ?",
     faqMoreSub: "Notre équipe répond sous 24 h.",
-    helpName: "Support VTCControl",
+    helpName: "Support VTC Control",
     helpMsg:
-      "Bonjour ! Une question sur VTCControl, vos tarifs ou la mise en place ? Écrivez-nous, on vous répond.",
+      "Bonjour ! Une question sur VTC Control, vos tarifs ou la mise en place ? Écrivez-nous, on vous répond.",
     helpOr: "ou par e-mail :",
-    faqBtn: "Nous contacter sur WhatsApp",
-    ebFinal: "Prêt à démarrer",
-    finalA: "Reprenez le contrôle de",
-    finalB: "votre flotte.",
-    finalSub:
-      "Avec VTCControl, vous savez où vous gagnez, où vous perdez et où agir en priorité.",
+    contactTitle: "Prêt à voir ce que rapporte vraiment chaque véhicule ?",
+    contactIntro: "Demandez une démo : un conseiller vous montre VTC Control avec des exemples adaptés à votre flotte.",
+    contactAssurances: ["Installation du GPS par nos techniciens.","Accompagnement à la prise en main.","Une équipe basée en Côte d'Ivoire."],
+    contactName: "Nom complet",
+    contactPhone: "Téléphone / WhatsApp",
+    contactDialCode: "Indicatif téléphonique",
+    contactCompany: "Entreprise",
+    contactFleet: "Taille de la flotte",
+    contactFleetPrompt: "Sélectionnez une taille",
+    contactFleetOptions: ["1 à 10 véhicules","11 à 50 véhicules","51 à 100 véhicules","Plus de 100 véhicules"],
+    contactCity: "Ville",
+    contactMessage: "Message",
+    contactOptional: "(facultatif)",
+    contactSubmit: "Demander ma démo",
+    contactSubject: "Demande de démo VTC Control",
+    contactEmpty: "Veuillez renseigner ce champ.",
+    contactPhoneInvalid: "Saisissez un numéro de téléphone valide.",
+    contactHandoff: "Envoyez le message depuis votre messagerie pour transmettre votre demande.",
+    contactOpenEmail: "Ouvrir le message",
+    contactConfirm: "J’ai envoyé le message",
+    contactThanks: "Merci ! Un conseiller vous rappelle sous 24 h.",
+    contactPlan: "Je suis intéressé par la formule ",
+    faqBtn: "Nous contacter",
     footContact: "CONTACT",
-    footBlurb:
-      "La solution de gestion de flotte VTC, taxi et livraison qui rend chaque véhicule rentable et lisible.",
-    rights: "Tous droits réservés.",
+    footBlurb: "La gestion de flotte qui vous montre ce que rapporte chaque véhicule.",
   };
   const EN = {
+    siteTitle: "VTC Control | Fleet management for ride-hailing, taxi and delivery",
+    siteDescription: "Manage your vehicles, drivers and revenue from a single dashboard with VTC Control.",
     navLabel: "Main navigation",
+    navHome: "VTC Control, back to home",
+    storeApple: "Download VTC Control on the App Store",
+    storeGoogle: "Download VTC Control on Google Play",
     langLabel: "Language",
     menuOpen: "Open menu",
     menuClose: "Close menu",
@@ -166,84 +230,142 @@ export function getLandingData(st, setState, actions) {
     nav2: "Features",
     nav3: "How it works",
     nav4: "Pricing",
+    navAudience: "Who it's for",
+    audienceTitle: "What VTC Control changes for you.",
+    audienceCarousel: "carousel",
+    audienceInstructions: "Use the left and right arrow keys to switch cards",
+    audiencePagination: "Choose a profile",
+    audiencePrevious: "Previous profile",
+    audienceNext: "Next profile",
+    audienceCards: [
+      {
+        title: "Entrepreneur, investor",
+        copy: "Do you run a few vehicles but can't be there every day? See what's happening in the mobile app, wherever you are.",
+        points: [
+          "Today's revenue and what you still need to collect.",
+          "An alert when a payment is missing or incomplete.",
+          "Vehicle locations and remote immobilisation.",
+          "Breakdown and maintenance tracking.",
+        ],
+      },
+      {
+        title: "Fleet company",
+        copy: "Do you manage dozens or hundreds of vehicles? The web platform gives your team a complete view of the fleet, without Excel or manual follow-ups.",
+        points: [
+          "One dashboard for the entire fleet.",
+          "Which drivers to follow up with and how much they still owe.",
+          "Reconciliation of Yango trips and payments.",
+          "Accounts and profit margins for each vehicle.",
+        ],
+      },
+      {
+        title: "What about your drivers?",
+        copy: "With the VTC Driver app, your drivers know what's expected of them and can keep you informed without calling.",
+        points: [
+          "Their revenue targets and progress.",
+          "Payment reports for you to approve.",
+          "Breakdown and incident reporting in seconds.",
+          "The jobs and instructions you assign to them.",
+        ],
+      },
+    ],
     login: "Log in",
-    ctaContact: "Contact us",
-    heroEyebrow: "Fleet management for ride-hailing, taxi and delivery",
+    ctaContact: "Request a demo",
     heroAward: "Orange Fab 2026 laureate",
     h1a: "Take back control of the profitability of ",
-    h1c: "every vehicle",
+    h1c: "every vehicle.",
     reelLabel: "Vehicle types",
     heroSub:
-      "A clear view of your revenue, costs, incidents and gaps, so you make better decisions and protect your margins.",
+      "Revenue, expenses, locations and breakdowns: see what each vehicle really earns and act before you lose money.",
+    heroProcess: "See how it works",
+    partnersTitle: "Our clients and partners",
+    constatTitle: "A fleet run on WhatsApp can lose money without noticing.",
+    constatIntro: "Calls, messages and Excel files scatter the information, and losses go unnoticed.",
+    constatMessage: "Boss, I'll pay tomorrow.",
+    constatLate: "Late payment",
+    constatVehicleStatus: (days) => `Off the road for ${days} ${days === 1 ? "day" : "days"}`,
+    constatMapStatus: "Location unknown",
+    constatLastSignal: "Last signal 3 days ago",
+    constatCards: [
+      ["Missing payments.", "One driver pays less than expected, another skips a day. By the end of the month, the shortfall is there."],
+      ["Vehicles off the road.", "A breakdown left unresolved or a missed service means another day without revenue."],
+      ["Vehicles you can't see.", "Where's the car? Who's driving it? Without tracking, there's no way to know."],
+    ],
     trust1: "No commitment",
     trust2: "Quick setup",
     trust3: "Support included",
-    scrollCue: "Scroll to step in",
     tagPaid: "Payment received",
     tagGps: "In service · 32 km/h",
     tagLate: "Late payment",
     pause: "Pause the video",
     play: "Play the video",
-    ebProduit: "Product",
-    produitTitle: "Go from simple tracking to total control",
-    produitSub:
-      "Four levers to see clearly, react fast and collect every franc.",
-    c1head: "Dashboard · today",
+    featuresTitle: "Everything you need to earn more with each vehicle.",
+    featureTiles: [
+      {
+        title: "See every payment.",
+        points: [
+          "Log payments in cash, Orange Money or MTN MoMo.",
+          "Spot late payments and shortfalls right away.",
+          "Track debts and advances by driver.",
+          "Keep balances up to date automatically.",
+        ],
+      },
+      {
+        title: "See where your vehicles are.",
+        points: [
+          "Track locations and trips in real time.",
+          "Get an alert when a vehicle leaves its zone or stays stopped for too long.",
+          "Trigger the alarm or immobilise a vehicle remotely.",
+        ],
+      },
+      {
+        title: "Keep vehicles on the road.",
+        points: [
+          "Track breakdowns and incidents through to repair.",
+          "Get reminders before maintenance is due.",
+          "Keep insurance and documents up to date.",
+          "Review the full history of each vehicle.",
+        ],
+      },
+      {
+        title: "Set clear rules for drivers.",
+        points: [
+          "Set revenue targets.",
+          "Apply penalties for late payments.",
+          "Rank drivers and vehicles.",
+        ],
+      },
+      {
+        title: "See the margin on each vehicle.",
+        points: [
+          "Subtract expenses from revenue to see the actual profit on each vehicle.",
+          "Manage accounts in the same tool.",
+        ],
+      },
+      {
+        title: "Sync Yango without re-entering data.",
+        points: [
+          "Sync trips.",
+          "Track commissions.",
+          "Reconcile payments.",
+        ],
+      },
+      {
+        title: "An AI assistant.",
+        description: "Ask a question about your fleet and get an answer in seconds.",
+      },
+    ],
     c3head: "Margin per vehicle",
     c4ring: "target",
-    c4r1: "Late > 24 h → penalty",
-    c4r2: "Target: 140,000 / week",
-    c4r3: "18 drivers on track",
-    p1t: "Unified view",
-    p1d: "Payments, expenses, locations and downtime in one place.",
-    p2t: "Operational control",
-    p2d: "Alerts on gaps, delays and anomalies before they get expensive.",
-    p3t: "Profitability per vehicle",
-    p3d: "Compare drivers and vehicles. Keep your best assets, cut the losses.",
-    p4t: "Operating discipline",
-    p4d: "Targets, tracking and penalties: a clear frame to stabilize results.",
-    ebFonc: "Features",
-    foncTitle: "All the control, on a single dashboard.",
-    foncSub:
-      "Revenue, management, maintenance, tracking: from the office to the field.",
-    bAk: "REVENUE",
-    bAt: "Secure your revenue and spot losses",
-    bA1: "Payment gaps and delays caught fast",
-    bA2: "Collection: daily, catch-up, one-off",
-    bA3: "Driver balances updated automatically",
-    bAalt: "Revenue calendar",
-    bBk: "MANAGEMENT",
-    bBt: "Standardize management, stabilize results",
-    bBd: "Rules and penalties, actionable dashboards, alerts when performance drops.",
-    bBalt: "Dashboard",
-    bCk: "MAINTENANCE",
-    bCt: "Reduce unplanned downtime",
-    bCd: "Breakdowns, claims and servicing tracked per vehicle, with automatic reminders.",
+    bAalt: "Revenue table and daily summary",
     bCalt: "Fleet status",
-    bDk: "TRACKING",
-    bDt: "Locate, secure, act at the right time",
-    bD1: "Vehicle GPS + driver location",
-    bD2: "Alerts: zone exit, long stop",
-    bD3: "Remote alarm and immobilization",
     bDalt: "Vehicle map",
-    bEt: "Yango module",
-    bEd: "Ride sync, commission tracking and payment reconciliation, with no re-typing.",
-    bFt: "VTC Driver app",
-    bFd: "Visible targets, payment entry and approval, location and availability straight from the field.",
-    more: "Learn more",
-    ebRes: "Testimonials",
-    resTitle: "They run their fleet with VTCControl",
-    prev: "Previous testimonial",
-    next: "Next testimonial",
-    testiLabel: "Customer stories",
-    see: "See testimonial from ",
+    resTitle: "They run their fleet with VTC Control.",
     portrait: "Portrait of ",
-    ebApp: "Available on",
-    appTitle: "Stay in control wherever you are",
-    appSub: "Access your data in real time, on all your devices.",
-    appAlt: "VTCControl on desktop and phone",
     ebProc: "How it works",
-    procTitle: "Up and running in under 10 minutes.",
+    procTitle: "GPS in your vehicles. All your fleet management in one tool.",
+    procIntro: "We equip your vehicles and set up your workspace. You run your fleet.",
+    procPhotoAlt: "A technician installs a GPS device in a vehicle.",
     pGoal: "Target",
     pFleet: "Douala fleet",
     pPlate: "Plate",
@@ -253,163 +375,136 @@ export function getLandingData(st, setState, actions) {
     pWeek: "This week",
     pMonth: "This month",
     pChart: "Daily revenue",
-    suStep: "STEP 1 OF 3",
-    suTitle: "Create an account",
-    suSub: "Enter your details to continue",
-    suCiv: "Title",
-    suCivV: "Mr",
-    suFirst: "First name",
-    suLast: "Last name",
-    suLastPh: "Enter your last name",
-    suBtn: "Continue",
-    suHave: "Already have an account?",
-    suLogin: "Sign in",
-    s0head: "Create your workspace",
-    s0web: "14 days free",
-    s0app: "Mobile app",
-    s0appD: "30 days free",
-    s0field: "Fleet name",
-    s0btn: "Start the trial",
     s1head: "Vehicles",
     s1count: "12 added",
     s1tag: "Imported",
     s2head: "Dashboard",
     s2alert: "Late payment · CE 221 KD · 2 days",
     perBase: "base /month",
-    ebPrice: "Pricing",
-    priceTitle: "Choose the plan that suits you",
-    priceSub: "An offer that fits your fleet and your pace.",
+    priceTitle: "Choose the right plan for your fleet.",
+    priceSub: "Your subscription is based on the number of vehicles. Automatic payments, cancel any time.",
+    priceGps: "The Ewatrack GPS device and installation are available at an additional cost.",
     periodLabel: "Billing period",
     recommended: "Recommended",
     vehicles: "vehicles",
     less: "Fewer vehicles",
     more2: "More vehicles",
     subscribe: "Subscribe",
-    priceNote:
-      "Every plan includes a 14-day free trial · Pay by Visa card or Mobile Money",
-    faqTitle: "Frequently asked questions",
+    faqTitle: "Frequently asked questions.",
     faqMore: "Any other questions?",
     faqMoreSub: "Our team replies within 24 hours.",
-    helpName: "VTCControl support",
+    helpName: "VTC Control support",
     helpMsg:
-      "Hello! A question about VTCControl, pricing or setup? Write to us and we will get back to you.",
+      "Hello! A question about VTC Control, pricing or setup? Write to us and we will get back to you.",
     helpOr: "or by email:",
-    faqBtn: "Contact us on WhatsApp",
-    ebFinal: "Ready to start",
-    finalA: "Take back control of",
-    finalB: "your fleet.",
-    finalSub:
-      "With VTCControl, you know where you win, where you lose and where to act first.",
+    contactTitle: "Ready to see what each vehicle really earns?",
+    contactIntro: "Request a demo. An adviser will show you VTC Control with examples tailored to your fleet.",
+    contactAssurances: ["GPS installation by our technicians.","Support to help you get started.","A team based in Côte d'Ivoire."],
+    contactName: "Full name",
+    contactPhone: "Phone / WhatsApp",
+    contactDialCode: "Country calling code",
+    contactCompany: "Company",
+    contactFleet: "Fleet size",
+    contactFleetPrompt: "Select a fleet size",
+    contactFleetOptions: ["1 to 10 vehicles","11 to 50 vehicles","51 to 100 vehicles","More than 100 vehicles"],
+    contactCity: "City",
+    contactMessage: "Message",
+    contactOptional: "(optional)",
+    contactSubmit: "Request my demo",
+    contactSubject: "VTC Control demo request",
+    contactEmpty: "Please fill in this field.",
+    contactPhoneInvalid: "Enter a valid phone number.",
+    contactHandoff: "Send the message from your email app to complete your request.",
+    contactOpenEmail: "Open the message",
+    contactConfirm: "I sent the message",
+    contactThanks: "Thank you! An adviser will call you back within 24 hours.",
+    contactPlan: "I am interested in the ",
+    faqBtn: "Contact us",
     footContact: "CONTACT",
-    footBlurb:
-      "The fleet management solution for ride-hailing, taxi and delivery that makes every vehicle profitable and readable.",
-    rights: "All rights reserved.",
+    footBlurb: "Fleet management that shows you what each vehicle earns.",
   };
   const t = en ? EN : FR;
 
   const segOn = {
     bg: "#FFFFFF",
     fg: "#111827",
-    sh: "0 2px 6px rgba(15, 23, 42, 0.1)",
   };
-  const segOff = { bg: "transparent", fg: "#64748B", sh: "none" };
+  const segOff = { bg: "transparent", fg: "#64748B" };
   const dOn = { bg: "#FFFFFF", fg: "#111827" },
     dOff = { bg: "transparent", fg: "#64748B" };
   const setLang = (lang) => () => setState({ lang });
 
-  const c1rows = (
-    en
-      ? [
-          ["Paid today", "87,500", "#2554AE"],
-          ["Left to collect", "312,000", "#FACC15"],
-          ["Vehicles in service", "24 / 26", "#00A63E"],
-          ["Immobilized", "2", "#DC2626"],
-        ]
-      : [
-          ["Versé aujourd’hui", "87 500", "#2554AE"],
-          ["Reste à encaisser", "312 000", "#FACC15"],
-          ["Véhicules en service", "24 / 26", "#00A63E"],
-          ["Immobilisés", "2", "#DC2626"],
-        ]
-  ).map(([l, v, c], i) => ({ l, v, c, d: i * 0.3 + "s" }));
-  const c2toasts = (
-    en
-      ? [
-          ["Overdue installment", "CE 221 KD · 2 days", "#FEF2F2", "#DC2626"],
-          [
-            "Maintenance overdue",
-            "LT 116 CM · oil change",
-            "#FEF9C3",
-            "#A16207",
-          ],
-          ["Insurance expired", "LT 907 FT · on 21/11", "#EEF3FB", "#2554AE"],
-        ]
-      : [
-          ["Échéance en retard", "CE 221 KD · 2 jours", "#FEF2F2", "#DC2626"],
-          ["Entretien dépassé", "LT 116 CM · vidange", "#FEF9C3", "#A16207"],
-          ["Assurance expirée", "LT 907 FT · le 21/11", "#EEF3FB", "#2554AE"],
-        ]
-  ).map(([tt, s, bg, c]) => ({ t: tt, s, bg, c }));
   const c3bars = [
     ["LT 482 AB", "92 %", "92%", "#2554AE", "#2554AE"],
     ["CE 554 PA", "74 %", "74%", "#8DABE0", "#111827"],
+    ["LT 907 FT", "66 %", "66%", "#8DABE0", "#111827"],
     ["LT 330 BN", "58 %", "58%", "#8DABE0", "#111827"],
+    ["LT 116 CM", "44 %", "44%", "#8DABE0", "#111827"],
     ["CE 221 KD", "31 %", "31%", "#F87171", "#DC2626"],
   ].map(([p, v, w, c, tc], i) => ({ p, v, w, c, tc, d: 0.2 + i * 0.15 + "s" }));
 
   const T = [
     {
       name: "Ricardo Boti",
+      company: "Urban Drivers",
       role: en
-        ? "Fleet manager, URBAN DRIVERS"
-        : "Responsable flotte chez URBAN DRIVERS",
-      photo: "./assets/eca6e8f2ee0e5a4f24f5d60815d825e8.webp",
+        ? "Fleet manager, Urban Drivers"
+        : "Responsable flotte chez Urban Drivers",
+      photo: "/assets/eca6e8f2ee0e5a4f24f5d60815d825e8.webp",
       quote: en
-        ? "VTCControl helps us manage vehicles and collect revenue for owners more effectively. It has allowed us to reduce unpaid amounts, track repairs better and limit certain losses. We have also seen our revenue improve."
-        : "VTCControl nous aide à mieux gérer les véhicules et la collecte des recettes pour les propriétaires. La solution nous a permis de réduire les impayés, de mieux suivre les réparations et de limiter certaines pertes. Nous avons aussi constaté une amélioration de notre chiffre d’affaires.",
+        ? "VTC Control helps us manage vehicles and collect revenue for owners more effectively. It has allowed us to reduce unpaid amounts, track repairs better and limit certain losses. We have also seen our revenue improve."
+        : "VTC Control nous aide à mieux gérer les véhicules et la collecte des recettes pour les propriétaires. La solution nous a permis de réduire les impayés, de mieux suivre les réparations et de limiter certaines pertes. Nous avons aussi constaté une amélioration de notre chiffre d’affaires.",
     },
     {
       name: "Dominique Gnamba",
+      company: "Veep",
       role: en ? "Founder, Veep" : "Fondateur, Veep",
-      photo: "./assets/d66e5b180d4028a09390cd1db61c2c12.webp",
+      photo: "/assets/d66e5b180d4028a09390cd1db61c2c12.webp",
       quote: en
-        ? "In electric mobility, we needed a clear view of the revenue generated by our vehicles. VTCControl gives us an overview of our business and helps us see what to improve. The tool is simple to use, and we are following the upcoming features closely."
-        : "Dans le secteur de la mobilité électrique, nous recherchions une solution capable de nous donner une vision claire des recettes générées par nos véhicules. VTCControl nous aide à avoir une vue d’ensemble de notre activité et à mieux identifier les points à améliorer. L’outil est simple à utiliser, et nous suivons avec intérêt les prochaines fonctionnalités.",
+        ? "In electric mobility, we needed a clear view of the revenue generated by our vehicles. VTC Control gives us an overview of our business and helps us see what to improve. The tool is simple to use, and we are following the upcoming features closely."
+        : "Dans le secteur de la mobilité électrique, nous recherchions une solution capable de nous donner une vision claire des recettes générées par nos véhicules. VTC Control nous aide à avoir une vue d’ensemble de notre activité et à mieux identifier les points à améliorer. L’outil est simple à utiliser, et nous suivons avec intérêt les prochaines fonctionnalités.",
     },
     {
       name: "Felly Bapapa",
+      company: "Yfleet Kinshasa",
       role: en
         ? "Fleet manager, Yfleet Kinshasa"
         : "Responsable flotte chez Yfleet Kinshasa",
-      photo: "./assets/26a8b46074083c6e2ae00d981aaa086d.webp",
+      photo: "/assets/26a8b46074083c6e2ae00d981aaa086d.webp",
       quote: en
-        ? "Bringing VTCControl into our daily operations makes us more responsive. Real-time tracking and alerts, especially for vehicle maintenance and unpaid revenue, help us follow our activity day to day."
-        : "L’intégration de VTCControl dans nos opérations quotidiennes nous aide à être plus réactifs. Le suivi en temps réel et les alertes, notamment pour l’entretien des véhicules et les recettes impayées, nous permettent de mieux suivre notre activité au quotidien.",
+        ? "Bringing VTC Control into our daily operations makes us more responsive. Real-time tracking and alerts, especially for vehicle maintenance and unpaid revenue, help us follow our activity day to day."
+        : "L’intégration de VTC Control dans nos opérations quotidiennes nous aide à être plus réactifs. Le suivi en temps réel et les alertes, notamment pour l’entretien des véhicules et les recettes impayées, nous permettent de mieux suivre notre activité au quotidien.",
     },
   ];
   const testiList = T.map((q) => ({ ...q, alt: t.portrait + q.name }));
 
   const stepsTxt = en
     ? [
-        ["Start your free trial", "Web (14 days) or App (30 days)."],
         [
-          "Add vehicles and drivers",
-          "Yango import available. Set up in minutes.",
+          "We install your GPS.",
+          "Our technicians fit an Ewatrack device in each car, motorcycle or van, in 30 minutes to an hour per vehicle. Already fitted with GPS? We'll check whether your device is compatible.",
         ],
         [
-          "Track everything in real time",
-          "Payments, gaps, alerts. You stay in control.",
+          "We set up your workspace.",
+          "We help you set up your vehicles, drivers and payment targets. You can import your Yango data.",
+        ],
+        [
+          "You run your fleet.",
+          "Track revenue, vehicles and drivers in real time on your computer or phone.",
         ],
       ]
     : [
-        ["Lancez votre essai gratuit", "Web (14 jours) ou App (30 jours)."],
         [
-          "Ajoutez véhicules et chauffeurs",
-          "Import Yango possible. Configurez en quelques minutes.",
+          "Nous installons le GPS.",
+          "Nos techniciens posent un boîtier Ewatrack dans chaque voiture, moto ou utilitaire, en 30 minutes à 1 heure par véhicule. Vos véhicules sont déjà équipés ? Nous vérifions si votre boîtier est compatible.",
         ],
         [
-          "Suivez tout en temps réel",
-          "Versements, écarts, alertes. Vous gardez le contrôle.",
+          "Nous configurons votre espace.",
+          "Véhicules, chauffeurs, objectifs de versement : on vous accompagne pour tout mettre en place. Vos données Yango peuvent être importées.",
+        ],
+        [
+          "Vous pilotez.",
+          "Recettes, véhicules, chauffeurs : vous suivez tout en temps réel, sur ordinateur ou sur téléphone.",
         ],
       ];
   const pr = st.proc;
@@ -425,16 +520,17 @@ export function getLandingData(st, setState, actions) {
       notDone: !done,
       sel: on ? "true" : "false",
       pick: () => actions.pickProcess(i),
-      op: on ? 1 : done ? 0.75 : 0.45,
+      op: on ? 1 : 0.84,
       lineF: "var(--pl" + i + ", " + (done ? 1 : 0) + ")",
       dotBg: on || done ? "#2554AE" : "#FFFFFF",
       dotFg: on || done ? "#FFFFFF" : "#94A3B8",
       dotBd: on || done ? "#2554AE" : "#CBD5E1",
-      dotSh: on ? "0 0 0 6px rgba(37, 84, 174, 0.14)" : "none",
     };
   });
-  // ---- mock-ups of the new VTCControl web app (staging, 12/2026): same labels, layout and states ----
+  // ---- mock-ups of the new VTC Control web app (staging, 12/2026): same labels, layout and states ----
   const IC = {
+    sync: "M20 7h-9M14 17H5m5-14L6 7l4 4m4 2 4 4-4 4",
+    assistant: "M11 3.5 12.9 9l5.6 2-5.6 1.9L11 18.5 9.1 13 3.5 11l5.6-1.9L11 3.5ZM19 3v4m2-2h-4m2 12v4m2-2h-4",
     grid: "M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z",
     car: "M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2M7 17a2 2 0 1 0 4 0a2 2 0 1 0-4 0M15 17a2 2 0 1 0 4 0a2 2 0 1 0-4 0M11 17h4",
     cal: "M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z",
@@ -469,12 +565,7 @@ export function getLandingData(st, setState, actions) {
         paid: "Paid",
         unpaid: "Unpaid",
         expected: "Expected revenue",
-        owner: "Owner",
-        leftCol: "Left to collect",
-        inService: "Vehicles in service",
         paidCount: "Revenue paid",
-        todo: "To handle",
-        todoN: "15",
         chipVeh: "Vehicles",
         chipDrv: "Drivers",
         dayRev: "Today’s revenue",
@@ -499,12 +590,7 @@ export function getLandingData(st, setState, actions) {
         paid: "Versé",
         unpaid: "Non versé",
         expected: "Recettes attendues",
-        owner: "Propriétaire",
-        leftCol: "Reste à encaisser",
-        inService: "Véhicules en service",
         paidCount: "Recettes versées",
-        todo: "À traiter",
-        todoN: "15",
         chipVeh: "Véhicules",
         chipDrv: "Chauffeurs",
         dayRev: "Recettes du jour",
@@ -600,31 +686,6 @@ export function getLandingData(st, setState, actions) {
       d: 0.1 + k * 0.1 + "s",
     };
   });
-  // Tableau de bord › À traiter
-  const todoRows = (
-    en
-      ? [
-          ["Overdue installments", "4", "r", IC.calLate],
-          ["Installments due within 7 days", "2", "y", IC.calCheck],
-          ["Immobilized, no intervention", "1", "y", IC.fileAlert],
-          ["Overdue maintenance", "3", "r", IC.wrench],
-          ["Non-compliant files", "5", "r", IC.shield],
-        ]
-      : [
-          ["Échéances en retard", "4", "r", IC.calLate],
-          ["Échéances à régler sous 7 jours", "2", "y", IC.calCheck],
-          ["Immobilisés sans intervention", "1", "y", IC.fileAlert],
-          ["Entretiens dépassés", "3", "r", IC.wrench],
-          ["Dossiers non conformes", "5", "r", IC.shield],
-        ]
-  ).map(([l, n, tone, ic], k) => ({
-    l,
-    n,
-    ic,
-    bg: tone === "r" ? "#FEE2E2" : "#FEF3C7",
-    fg: tone === "r" ? "#DC2626" : "#B45309",
-    d: 0.1 + k * 0.08 + "s",
-  }));
   // État du parc › Pannes et maintenance
   const tagU = { tag: "Urgent", tFg: "#B91C1C", tBd: "#FCA5A5" },
     tagN = {
@@ -645,7 +706,6 @@ export function getLandingData(st, setState, actions) {
     ifg,
     d: 0.15 + k * 0.12 + "s",
     bd: sel ? "#2554AE" : "#E5E7EB",
-    sh: sel ? "0 0 0 1px #2554AE" : "none",
   });
   const kbCols = [
     {
@@ -1000,8 +1060,8 @@ export function getLandingData(st, setState, actions) {
       cur: pl.quote ? "" : "XOF",
       unit: pl.quote
         ? en
-          ? "tailored to your fleet"
-          : "adapté à votre parc"
+          ? "tailored to your fleet."
+          : "adapté à votre parc."
         : per[3],
       tier: pl.tiers[i],
       dec: setI(Math.max(0, i - 1)),
@@ -1011,11 +1071,7 @@ export function getLandingData(st, setState, actions) {
       decOp: i === 0 ? 0.35 : 1,
       incOp: i === n - 1 ? 0.35 : 1,
       isContact: !!pl.quote,
-      cta: pl.quote
-        ? en
-          ? "Contact us"
-          : "Nous contacter"
-        : (en ? "Choose " : "Choisir ") + name,
+      cta: pl.quote ? t.ctaContact : (en ? "Choose " : "Choisir ") + name,
       ctaCls: pl.rec ? "rd-btn-y" : "rd-plan-cta-n",
       features: pl.features,
       hasBase: !!pl.base,
@@ -1042,24 +1098,36 @@ export function getLandingData(st, setState, actions) {
     en
       ? [
           [
-            "Who is VTCControl for?",
-            "Ride-hailing entrepreneurs, investors, fleet managers and transport companies who want more control over their business and better profitability.",
+            "Who is VTC Control for?",
+            "Owners, investors, managers and fleet companies operating ride-hailing vehicles, taxis, motorcycles and delivery vehicles, from 2 to more than 300 vehicles.",
           ],
           [
-            "What can I track with VTCControl?",
-            "Your vehicles, drivers, payments, expenses and the key indicators you need to run your fleet.",
-          ],
-          [
-            "How long does it take to get started?",
-            "Getting started is quick. Once your vehicles and drivers are added, you can start using your data right away.",
+            "What can I track with VTC Control?",
+            "Revenue and payments, expenses, vehicle locations, breakdowns, maintenance, incidents, documents and the profitability of each vehicle.",
           ],
           [
             "Is GPS required?",
-            "No. Tracking can use a vehicle GPS or, in some cases, the driver’s phone with their consent.",
+            "It is recommended. The Ewatrack GPS device lets you locate your vehicles, receive alerts and immobilise them remotely.",
           ],
           [
-            "Can I try it before paying?",
-            "Yes. A trial period lets you discover the solution before subscribing.",
+            "My vehicles already have GPS. Is it compatible?",
+            "We can activate tracking on a compatible device that is already installed. Contact us to check.",
+          ],
+          [
+            "How long does installation take?",
+            "Between 30 minutes and 1 hour per vehicle. Our technicians come to you, or you can visit a partner centre.",
+          ],
+          [
+            "Which vehicles can be fitted?",
+            "Cars, motorcycles, vans and trucks.",
+          ],
+          [
+            "Can I see the tool before buying?",
+            "Yes. Request a demo and an adviser will show you VTC Control with examples tailored to your fleet.",
+          ],
+          [
+            "Which countries do you operate in?",
+            "We operate in Côte d'Ivoire.",
           ],
           [
             "Is my data secure?",
@@ -1072,24 +1140,36 @@ export function getLandingData(st, setState, actions) {
         ]
       : [
           [
-            "À qui s’adresse VTCControl ?",
-            "Aux entrepreneurs VTC, investisseurs, gestionnaires de flotte et entreprises de transport qui veulent mieux contrôler leur activité et améliorer leur rentabilité.",
+            "À qui s'adresse VTC Control ?",
+            "Aux propriétaires, investisseurs, gestionnaires et entreprises de flotte VTC, taxi, moto et livraison, de 2 à plus de 300 véhicules.",
           ],
           [
-            "Que puis-je suivre avec VTCControl ?",
-            "Vos véhicules, vos chauffeurs, vos versements, vos dépenses et les principaux indicateurs utiles à la gestion de votre flotte.",
-          ],
-          [
-            "Combien de temps faut-il pour démarrer ?",
-            "La prise en main est rapide. Après ajout des véhicules et chauffeurs, vous pouvez commencer à exploiter vos données rapidement.",
+            "Que puis-je suivre avec VTC Control ?",
+            "Vos recettes et versements, vos dépenses, la position de vos véhicules, les pannes, entretiens et sinistres, vos documents, et la rentabilité de chaque véhicule.",
           ],
           [
             "Le GPS est-il obligatoire ?",
-            "Non. Le suivi peut se faire via un GPS véhicule ou, selon les cas, via le téléphone du chauffeur avec son accord.",
+            "Il est recommandé. Le boîtier GPS Ewatrack permet de localiser vos véhicules, de recevoir des alertes et de les bloquer à distance.",
           ],
           [
-            "Puis-je tester la solution avant de payer ?",
-            "Oui. Une période d’essai vous permet de découvrir la solution avant abonnement.",
+            "Mes véhicules ont déjà un GPS. Est-ce compatible ?",
+            "Nous pouvons activer le suivi sur un boîtier compatible déjà installé. Contactez-nous pour vérifier.",
+          ],
+          [
+            "Combien de temps prend l'installation ?",
+            "Entre 30 minutes et 1 heure par véhicule. Nos techniciens se déplacent, ou vous reçoivent dans un centre partenaire.",
+          ],
+          [
+            "Quels véhicules peut-on équiper ?",
+            "Voitures, motos, utilitaires et camions.",
+          ],
+          [
+            "Puis-je voir l'outil avant d'acheter ?",
+            "Oui. Demandez une démo : un conseiller vous présente VTC Control avec des exemples adaptés à votre flotte.",
+          ],
+          [
+            "Dans quels pays êtes-vous présents ?",
+            "Nous sommes présents en Côte d'Ivoire.",
           ],
           [
             "Mes données sont-elles sécurisées ?",
@@ -1133,40 +1213,40 @@ export function getLandingData(st, setState, actions) {
 
   const slides = [
     [
-      "./assets/hero-cars-poster.webp",
+      "/assets/hero-cars-poster.webp",
       "50% 50%",
       "50% 50%",
       1,
       "Voitures",
       "Cars",
-      import.meta.env.VITE_HERO_VIDEO_URL || "./assets/hero-cars.mp4",
+      import.meta.env.VITE_HERO_VIDEO_URL || "/assets/hero-cars.mp4",
     ],
     [
-      "./assets/hero-trucks-poster.webp",
+      "/assets/hero-trucks-poster.webp",
       "50% 50%",
       "50% 50%",
       1,
       "Camions",
       "Trucks",
-      "./assets/hero-trucks.mp4",
+      "/assets/hero-trucks.mp4",
     ],
     [
-      "./assets/hero-motorcycles-poster.webp",
+      "/assets/hero-motorcycles-poster.webp",
       "50% 50%",
       "50% 50%",
       1,
       "Motos",
       "Motorbikes",
-      "./assets/hero-motorcycles.mp4",
+      "/assets/hero-motorcycles.mp4",
     ],
     [
-      "./assets/hero-fleet-poster.webp",
+      "/assets/hero-fleet-poster.webp",
       "50% 50%",
       "50% 50%",
       1,
       "Toute la flotte",
       "Whole fleet",
-      "./assets/hero-fleet.mp4",
+      "/assets/hero-fleet.mp4",
     ],
   ].map(([src, pos, origin, sc, fr, enl, video], i) => ({
     src,
@@ -1196,33 +1276,37 @@ export function getLandingData(st, setState, actions) {
     setFr: setLang("fr"),
     setEn: setLang("en"),
     navCls: st.navSolid ? "rd-nav-solid" : "",
-    navShadow: "0 10px 30px rgba(10, 26, 56, 0.10)",
-    enterHero: () => actions.enterHero(),
+    navHidden: st.navHidden,
     slideNum: "0" + (st.slide + 1),
     slideLabel: slides[st.slide].label,
     menuOpen: st.menu,
     menuExpanded: st.menu ? "true" : "false",
     toggleMenu: () => setState({ menu: !st.menu }),
-    goProduit: goto("produit"),
+    goProduit: goto("fonctionnalites"),
     goFonc: goto("fonctionnalites"),
     goProcess: goto("process"),
+    goPourQui: goto("pour-qui"),
     goTarifs: goto("tarifs"),
     goFaq: goto("faq"),
+    goPlanContact: (event, name) => {
+      event.preventDefault();
+      actions.prefillContact(t.contactPlan + name + (en ? " plan." : "."));
+      actions.navigate("contact");
+    },
+    goContact: (event) => {
+      event.preventDefault();
+      actions.navigate("contact");
+    },
     playing: st.playing,
     notPlaying: !st.playing,
     pausedCls: reelPlaying ? "" : "rd-paused",
     playLabel: st.playing ? t.pause : t.play,
     togglePlay: actions.togglePlay,
-    c1rows,
-    c2toasts,
     c3bars,
     testiList,
-    tcarPrev: () => actions.moveTestimonials(-1),
-    tcarNext: () => actions.moveTestimonials(1),
 
     procSteps,
     proc: { s0: st.proc === 0, s1: st.proc === 1, s2: st.proc === 2 },
-    procWinCls: st.proc === 0 ? "rd-pwin-auth" : "",
     s2kpis,
     procSide,
     s2bars,
@@ -1234,23 +1318,13 @@ export function getLandingData(st, setState, actions) {
     procBell: ["0", "2", "15"][st.proc],
     ui,
     revRows,
-    todoRows,
     kbCols,
     vehCols,
     helloMets,
+    icAssistant: IC.assistant,
+    icSync: IC.sync,
     icCar: IC.car,
     icUsers: IC.users,
-    devSide: SIDE.map((d, i) => ({
-      d,
-      bg: i === 0 ? "#E3EAF6" : "transparent",
-      fg: i === 0 ? "#1F4FA9" : "#4B5563",
-    })),
-    devTabs: [
-      [IC.grid, en ? "Home" : "Accueil"],
-      [IC.car, en ? "Fleet" : "Parc"],
-      [IC.wallet, "Finances"],
-      [IC.users, en ? "Drivers" : "Chauffeurs"],
-    ].map(([d, l], i) => ({ d, l, c: i === 0 ? "#1F4FA9" : "#9CA3AF" })),
     periods,
     plans,
     faq,

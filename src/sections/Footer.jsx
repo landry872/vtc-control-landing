@@ -19,7 +19,7 @@ export function Footer({ en, enDark, footCols, fr, frDark, setEn, setFr, t }) {
           className="rd-section"
           style={{
             position: "relative",
-            paddingTop: "120px",
+            paddingTop: "64px",
             paddingBottom: "40px",
           }}
         >
@@ -27,58 +27,7 @@ export function Footer({ en, enDark, footCols, fr, frDark, setEn, setFr, t }) {
             className="rd-wrap"
             style={{ display: "flex", flexDirection: "column", gap: "72px" }}
           >
-            <div
-              className="rd-foot-cta"
-              style={{
-                position: "relative",
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "flex-start",
-                gap: "32px",
-              }}
-            >
-              <h2
-                data-rv=""
-                className="rd-giant"
-                style={{
-                  margin: "0",
-                  maxWidth: "1000px",
-                  fontWeight: "400",
-                  letterSpacing: "-0.045em",
-                }}
-              >
-                {t.finalA} <span style={{ color: "#2554AE" }}>{t.finalB}</span>
-              </h2>
-              <div
-                data-rv=""
-                style={{
-                  "--d": ".1s",
-                  display: "flex",
-                  flexWrap: "wrap",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  gap: "24px",
-                  width: "100%",
-                }}
-              >
-                <p
-                  className="rd-lead"
-                  style={{
-                    margin: "0",
-                    maxWidth: "560px",
-                    fontSize: "18px",
-                    lineHeight: "28px",
-                    color: "#64748B",
-                  }}
-                >
-                  {t.finalSub}
-                </p>
-              </div>
-            </div>
-            <div
-              className="rd-foot-grid"
-              style={{ paddingTop: "48px", borderTop: "1px solid #E2E8F0" }}
-            >
+            <div className="rd-foot-grid">
               <div
                 style={{
                   display: "flex",
@@ -102,16 +51,16 @@ export function Footer({ en, enDark, footCols, fr, frDark, setEn, setFr, t }) {
                   {t.footBlurb}
                 </p>
                 <div style={{ display: "flex", gap: "10px" }}>
-                  <img
-                    src="./assets/66fc188daed6c684257451fdf3bf6918.svg"
-                    alt="Télécharger dans l’App Store"
+                  <a className="rd-store-link" href={links.appStore} target="_blank" rel="noopener" aria-label={t.storeApple}><img
+                    src="/assets/66fc188daed6c684257451fdf3bf6918.svg"
+                    alt=""
                     style={{ width: "auto", height: "40px" }}
-                  />
-                  <img
-                    src="./assets/7905d3429b0d9d694bb87b14383d2ee5.png"
-                    alt="Disponible sur Google Play"
+                  /></a>
+                  <a className="rd-store-link" href={links.googlePlay} target="_blank" rel="noopener" aria-label={t.storeGoogle}><img
+                    src="/assets/7905d3429b0d9d694bb87b14383d2ee5.png"
+                    alt=""
                     style={{ width: "auto", height: "40px" }}
-                  />
+                  /></a>
                 </div>
               </div>
               <div className="rd-foot-cols">
@@ -166,7 +115,7 @@ export function Footer({ en, enDark, footCols, fr, frDark, setEn, setFr, t }) {
                   </span>
                   <a
                     className="rd-flink"
-                    href={links.contact}
+                    href={links.email}
                     style={{
                       fontSize: "16px",
                       color: "#64748B",
@@ -277,10 +226,7 @@ export function Footer({ en, enDark, footCols, fr, frDark, setEn, setFr, t }) {
                 color: "#64748B",
               }}
             >
-              <span>
-                {"© 2026 Yepado SARL. "}
-                {t.rights}
-              </span>
+              <span>© 2026 Yepado SARL.</span>
               <div
                 className="rd-lang"
                 role="group"

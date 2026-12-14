@@ -1,121 +1,34 @@
-const INTRO_DISTANCE = 1400;
 const PROCESS_DISTANCE = 1200;
 const clamp = (value) => Math.max(0, Math.min(1, value));
 
-function smooth(start, end, progress) {
-  const t = clamp((progress - start) / (end - start));
-  return t * t * (3 - 2 * t);
-}
-
-const photo = {
-  width: 2400,
-  height: 2626,
-  windshield: [
-    [952, 1378],
-    [980, 1324],
-    [1012, 1271],
-    [1186, 1265],
-    [1362, 1272],
-    [1392, 1324],
-    [1420, 1378],
-    [1186, 1380],
-  ],
-};
-
-function drawWindshield(stage, cars, photoBox, progress) {
-  const width = stage.clientWidth;
-  const height = stage.clientHeight;
-  const portrait = width / height < 0.9;
-  const coverScale = Math.max(width / photo.width, height / photo.height);
-  const scale = portrait ? Math.max(coverScale, width / 820) : coverScale;
-  const left = Math.min(
-    0,
-    Math.max(width - photo.width * scale, width / 2 - 1186 * scale),
-  );
-  const top = Math.min(
-    0,
-    Math.max(
-      height - photo.height * scale,
-      height * (portrait ? 0.58 : 0.62) - 1480 * scale,
-    ),
-  );
-  const focusX = left + 1186 * scale;
-  const focusY = top + 1324 * scale;
-  const fullZoom = Math.max(
-    (1.3 * height) / (110 * scale),
-    (1.3 * width) / (350 * scale),
-  );
-  const zoom = 1 + (fullZoom - 1) * smooth(0, 0.82, progress) ** 2.1;
-  const centerProgress = smooth(0, 0.6, progress);
-  const centerX = focusX + (width / 2 - focusX) * centerProgress;
-  const centerY = focusY + (height / 2 - focusY) * centerProgress;
-  const edgeProgress = smooth(0.56, 0.82, progress);
-  const edges = [
-    [-2, height + 2],
-    [-2, height / 2],
-    [-2, -2],
-    [width / 2, -2],
-    [width + 2, -2],
-    [width + 2, height / 2],
-    [width + 2, height + 2],
-    [width / 2, height + 2],
-  ];
-  const polygon = photo.windshield.map(([x, y], index) => {
-    const sceneX = centerX + zoom * (left + x * scale - focusX);
-    const sceneY = centerY + zoom * (top + y * scale - focusY);
-    const [edgeX, edgeY] = edges[index];
-    return `${(sceneX + (edgeX - sceneX) * edgeProgress).toFixed(1)}px ${(sceneY + (edgeY - sceneY) * edgeProgress).toFixed(1)}px`;
-  });
-
-  Object.assign(photoBox.style, {
-    left: left + "px",
-    top: top + "px",
-    width: photo.width * scale + "px",
-    height: photo.height * scale + "px",
-  });
-  cars.style.transform = `translate(${centerX - zoom * focusX}px, ${centerY - zoom * focusY}px) scale(${zoom})`;
-
-  const properties = {
-    "--clip": progress >= 1 ? "none" : `polygon(${polygon.join(", ")})`,
-    "--hl": smooth(0.03, 0.3, progress),
-    "--cars-o": 1 - smooth(0.79, 0.89, progress),
-    "--cars-v": progress >= 0.89 ? "hidden" : "visible",
-    "--windshield-detail": smooth(0.36, 0.57, progress),
-    "--tx": smooth(0.62, 0.95, progress),
-    "--sh": 1 - smooth(0.12, 0.6, progress),
-    "--cue": 1 - smooth(0, 0.1, progress),
-    "--bgs": 1 + 0.3 * (1 - smooth(0, 0.95, progress)),
-  };
-  for (const [name, value] of Object.entries(properties))
-    stage.style.setProperty(name, value);
-}
-
 export function createLandingMotion(page, { update }) {
   const intro = page.querySelector(".rd-intro");
-  const stage = intro.querySelector(".rd-intro-stage");
-  const cars = stage.querySelector(".rd-cars");
-  const photoBox = stage.querySelector(".rd-photo-box");
-  const hero = stage.querySelector(".rd-hero-layer");
-  const cue = stage.querySelector(".rd-cue");
   const process = page.querySelector(".rd-proc-sec");
   const processTrack = process.parentElement;
-  const carousel = page.querySelector(".rd-tcar");
-  const testimonials = carousel.closest("section");
+  const processVisual = process.querySelector("#process-visual");
+  const testimonials = page.querySelector(".rd-testimonials");
+  const testimonialStage = testimonials.querySelector(".rd-testimonials-stage");
+  const portraits = [...testimonials.querySelectorAll(".rd-testimonial-portraits .rd-testimonial-photo")];
+  const testimonies = [...testimonials.querySelectorAll(".rd-testimonial")].map((item) => ({
+    item,
+    detail: item.querySelector(".rd-testimonial-detail"),
+  }));
   const footer = page.querySelector(".rd-footer");
   const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const testimonialDesktop = window.matchMedia("(min-width: 768px)");
   const desktopMenu = window.matchMedia("(min-width: 1101px)");
   const fits = [...page.querySelectorAll(".rd-fit")];
   const root = document.documentElement;
-  let stageSize = [0, 0];
   let processTop = 0;
   let heroActive = false;
-  let drawnProgress = -1;
   let handleAnimation = 0;
-  let driftProgress = 0;
-  let driftOffset = 0;
-  let previousAutomaticScroll = null;
   let activeProcessStep = -1;
+  let activeTestimonial = -1;
+  let testimonialTop = 0;
+  let testimonialPhase = 0;
   let navSolid;
+  let navHidden = false;
+  let previousScrollY = Math.max(0, window.scrollY);
 
   const reveal = new IntersectionObserver(
     (entries) => {
@@ -130,26 +43,25 @@ export function createLandingMotion(page, { update }) {
 
   function resize() {
     root.classList.toggle("rd-live", !media.matches);
-    const h = Math.max(560, window.innerHeight);
-    if (
-      stageSize[0] !== window.innerWidth ||
-      Math.abs(stageSize[1] - h) > 120
-    ) {
-      stageSize = [window.innerWidth, h];
+    const mode = media.matches ? "still" : testimonialDesktop.matches ? "pinned" : "flow";
+    if (testimonials.dataset.mode !== mode) {
+      testimonials.dataset.mode = mode;
+      activeTestimonial = -1;
+      for (const { detail } of testimonies) detail.removeAttribute("aria-hidden");
     }
-    stage.style.height = stageSize[1] + "px";
-    intro.style.height =
-      stageSize[1] + (media.matches ? 0 : INTRO_DISTANCE) + "px";
+    if (mode === "pinned") {
+      testimonialTop = parseFloat(getComputedStyle(testimonialStage).top) - parseFloat(getComputedStyle(testimonials).paddingTop);
+      const travel = parseFloat(getComputedStyle(testimonials, "::after").height);
+      testimonialPhase = travel / Math.max(1, portraits.length - 1);
+    }
     const processHeight = process.offsetHeight;
+    const pinProcess = desktopMenu.matches && !media.matches;
     processTop = Math.min(0, window.innerHeight - processHeight);
-    process.style.top = media.matches ? "" : processTop + "px";
-    processTrack.style.height = media.matches
-      ? ""
-      : processHeight + PROCESS_DISTANCE + "px";
+    process.style.top = pinProcess ? processTop + "px" : "";
+    processTrack.style.height = pinProcess ? processHeight + PROCESS_DISTANCE + "px" : "";
     for (const element of fits) {
       element.style.transform = `scale(${element.parentElement.clientWidth / Number(element.dataset.fw)})`;
     }
-    drawnProgress = -1;
   }
 
   function paintProcess(selected, progress) {
@@ -162,70 +74,60 @@ export function createLandingMotion(page, { update }) {
     }
   }
 
-  function updateHero(progress) {
-    if (drawnProgress === progress) return;
-    drawnProgress = progress;
-    drawWindshield(stage, cars, photoBox, progress);
-    const open = progress > 0.9;
-    stage.classList.toggle("rd-intro-done", open);
-    hero.inert = !open;
-    cue.tabIndex = open ? -1 : 0;
-  }
+  function paintTestimonials() {
+    if (testimonials.dataset.mode !== "pinned" || !testimonialPhase) return;
 
-  function rememberCarouselScroll() {
-    const max = carousel.scrollWidth - carousel.clientWidth;
-    if (
-      previousAutomaticScroll !== null &&
-      Math.abs(previousAutomaticScroll - carousel.scrollLeft) < 1
-    ) {
-      previousAutomaticScroll = null;
-    } else if (!media.matches) {
-      driftOffset = carousel.scrollLeft - driftProgress * max;
+    const { top } = testimonials.getBoundingClientRect();
+    const position = Math.max(0, (testimonialTop - top) / testimonialPhase);
+    for (let index = 1; index < portraits.length; index++) {
+      portraits[index].style.setProperty("--portrait-offset", Math.max(0, index - position));
     }
+    const selected = Math.min(portraits.length - 1, Math.round(position));
+    if (selected === activeTestimonial) return;
+    activeTestimonial = selected;
+    testimonies.forEach(({ item, detail }, index) => {
+      item.toggleAttribute("data-active", index === selected);
+      if (index === selected) detail.removeAttribute("aria-hidden");
+      else detail.setAttribute("aria-hidden", "true");
+    });
   }
 
   function paint() {
     handleAnimation = 0;
     const introBounds = intro.getBoundingClientRect();
-    const progress = media.matches
-      ? 1
-      : clamp(-introBounds.top / INTRO_DISTANCE);
-    updateHero(progress);
     const active =
-      progress > 0.9 &&
-      introBounds.bottom > stageSize[1] * 0.35 &&
+      introBounds.bottom > introBounds.height * 0.35 &&
       document.visibilityState === "visible";
     if (active !== heroActive) {
       heroActive = active;
       update("heroActive", active);
     }
-    const solid = media.matches ? introBounds.bottom < 88 : progress >= 1;
+    const solid = introBounds.bottom < 88;
     if (solid !== navSolid) {
       navSolid = solid;
       update("navSolid", solid);
     }
 
+    const scrollY = Math.max(0, Math.min(window.scrollY, root.scrollHeight - window.innerHeight));
+    const insideHero = introBounds.bottom > 0;
+    if (insideHero || scrollY !== previousScrollY) {
+      const hidden = !insideHero && scrollY > previousScrollY;
+      if (hidden !== navHidden) {
+        navHidden = hidden;
+        update("navHidden", hidden);
+      }
+      previousScrollY = scrollY;
+    }
+
     if (media.matches) return;
 
-    const trackTop = processTrack.getBoundingClientRect().top;
-    const processProgress =
-      clamp((processTop - trackTop) / PROCESS_DISTANCE) * 3;
-    paintProcess(Math.min(2, Math.floor(processProgress)), processProgress);
-
-    const bounds = testimonials.getBoundingClientRect();
-    const viewport = window.innerHeight;
-    driftProgress = clamp(
-      ((viewport - bounds.top) / (viewport + bounds.height) - 0.2) / 0.55,
-    );
-    const max = carousel.scrollWidth - carousel.clientWidth;
-    const desired = Math.max(
-      0,
-      Math.min(max, driftProgress * max + driftOffset),
-    );
-    if (Math.abs(desired - carousel.scrollLeft) > 0.5) {
-      carousel.scrollLeft = desired;
-      previousAutomaticScroll = carousel.scrollLeft;
+    if (desktopMenu.matches) {
+      const trackTop = processTrack.getBoundingClientRect().top;
+      const processProgress = clamp((processTop - trackTop) / PROCESS_DISTANCE) * 3;
+      paintProcess(Math.min(2, Math.floor(processProgress)), processProgress);
     }
+
+    paintTestimonials();
   }
 
   function schedulePaint() {
@@ -249,6 +151,7 @@ export function createLandingMotion(page, { update }) {
 
   function closeDesktopMenu(event) {
     if (event.matches) update("menu", false);
+    resizeAndPaint();
   }
 
   function followPointer(event) {
@@ -262,13 +165,10 @@ export function createLandingMotion(page, { update }) {
     .querySelectorAll("[data-rv]")
     .forEach((element) => reveal.observe(element));
   layout.observe(process);
-  layout.observe(carousel);
+  layout.observe(testimonialStage);
   window.addEventListener("scroll", schedulePaint, { passive: true });
   window.addEventListener("resize", resizeAndPaint);
   document.addEventListener("visibilitychange", schedulePaint);
-  carousel.addEventListener("scroll", rememberCarouselScroll, {
-    passive: true,
-  });
   footer.addEventListener("pointermove", followPointer);
   media.addEventListener("change", onMotionPreference);
   desktopMenu.addEventListener("change", closeDesktopMenu);
@@ -282,16 +182,15 @@ export function createLandingMotion(page, { update }) {
   }
 
   return {
-    enterHero() {
-      window.scrollTo({
-        top:
-          window.scrollY + intro.getBoundingClientRect().top + INTRO_DISTANCE,
-        behavior: "smooth",
-      });
-    },
     pickProcess(index) {
-      if (media.matches) {
+      if (media.matches || !desktopMenu.matches) {
         paintProcess(index, index);
+        if (!desktopMenu.matches) {
+          requestAnimationFrame(() => processVisual.scrollIntoView({
+            block: "nearest",
+            behavior: media.matches ? "instant" : "smooth",
+          }));
+        }
         return;
       }
       window.scrollTo({
@@ -303,14 +202,6 @@ export function createLandingMotion(page, { update }) {
         behavior: "smooth",
       });
     },
-    moveTestimonials(direction) {
-      const step =
-        carousel.querySelector(".rd-tcard").getBoundingClientRect().width + 20;
-      carousel.scrollBy({
-        left: direction * step,
-        behavior: media.matches ? "instant" : "smooth",
-      });
-    },
     destroy() {
       cancelAnimationFrame(handleAnimation);
       reveal.disconnect();
@@ -319,7 +210,6 @@ export function createLandingMotion(page, { update }) {
       window.removeEventListener("scroll", schedulePaint);
       window.removeEventListener("resize", resizeAndPaint);
       document.removeEventListener("visibilitychange", schedulePaint);
-      carousel.removeEventListener("scroll", rememberCarouselScroll);
       footer.removeEventListener("pointermove", followPointer);
       media.removeEventListener("change", onMotionPreference);
       desktopMenu.removeEventListener("change", closeDesktopMenu);
