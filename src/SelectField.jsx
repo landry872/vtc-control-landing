@@ -87,7 +87,7 @@ export function SelectField({ name, label, options, value, onChange, placeholder
     <div ref={root} className="rd-select" onKeyDown={onKeyDown} onBlur={(event) => {
       if (event.relatedTarget && !root.current.contains(event.relatedTarget)) setOpen(false);
     }}>
-      <input name={name} type="hidden" value={selection?.detail ?? selection?.value ?? ""} />
+      {name && <input name={name} type="hidden" value={selection?.detail ?? selection?.value ?? ""} />}
       <button
         ref={trigger}
         type="button"
@@ -124,7 +124,7 @@ export function SelectField({ name, label, options, value, onChange, placeholder
                 }} onClick={() => choose(option)}>
                 {option.flag && <Flag code={option.flag} lazy />}
                 <span>{option.label}</span>
-                {option.detail && <span className="rd-select-detail">{option.detail}</span>}
+                {(option.detail || option.hint) && <span className="rd-select-detail">{option.detail ?? option.hint}</span>}
                 {option.value === value && <CheckIcon />}
               </div>
             ))}

@@ -7,6 +7,7 @@ export function Process({
   icCar,
   icUsers,
   procSetup,
+  procGps,
   procBell,
   procDrvN,
   procFleetN,
@@ -116,6 +117,10 @@ export function Process({
               </a>
             </div>
             <div id="process-visual" data-rv="" style={{ "--d": ".15s" }}>
+              {procGps ? (
+                <img className="rd-pwin rd-proc-photo" src="/assets/installation-gps-abidjan.jpg"
+                  alt={t.procPhotoAlt} loading="lazy" decoding="async" />
+              ) : (
                 <div className="rd-pwin rd-app">
                   <div className="rd-pwin-top">
                     <span
@@ -804,21 +809,10 @@ export function Process({
                     </div>
                   </div>
                 </div>
+              )}
             </div>
           </div>
         </section>
-      </div>
-      <div className="rd-section rd-proc-extra">
-        <aside className="rd-wrap" aria-labelledby="process-gps-title">
-          <div className="rd-proc-addon" data-rv="">
-            <div>
-              <span className="rd-proc-label">{t.procGpsLabel}</span>
-              <h3 id="process-gps-title">{t.procGpsTitle}</h3>
-              <p>{t.procGpsCopy}</p>
-            </div>
-            <img src="/assets/installation-gps-abidjan.jpg" alt={t.procPhotoAlt} loading="lazy" decoding="async" />
-          </div>
-        </aside>
       </div>
     </>
   );

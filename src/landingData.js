@@ -95,7 +95,8 @@ export function getLandingData(st, setState, actions) {
     featuresTitle: "Tout ce qu'il faut pour gagner plus avec chaque véhicule.",
     featureTiles: [
       {
-        title: "Vos recettes, sans angle mort.",
+        title: "Vos recettes,",
+        emphasis: "sans angle mort.",
         points: [
           "Versements en espèces, Orange Money ou MTN MoMo.",
           "Retards et écarts repérés tout de suite.",
@@ -104,7 +105,8 @@ export function getLandingData(st, setState, actions) {
         ],
       },
       {
-        title: "Votre marge, véhicule par véhicule.",
+        title: "Votre marge,",
+        emphasis: "véhicule par véhicule.",
         points: [
           "Recettes moins dépenses : la rentabilité réelle de chaque véhicule.",
           "Comptabilité intégrée.",
@@ -129,7 +131,6 @@ export function getLandingData(st, setState, actions) {
       },
       {
         title: "Suivez vos véhicules avec Ewatrack.",
-        label: "Service complémentaire · GPS",
         points: [
           "Position et trajets en temps réel.",
           "Alerte si un véhicule sort de sa zone ou reste trop longtemps à l'arrêt.",
@@ -159,9 +160,6 @@ export function getLandingData(st, setState, actions) {
     ebProc: "Comment ça marche",
     procTitle: "Prenez en main la gestion de votre flotte.",
     procIntro: "Configurez votre espace avec l’aide de notre équipe, puis retrouvez au même endroit les données dont vous avez besoin au quotidien.",
-    procGpsTitle: "Suivi GPS avec Ewatrack",
-    procGpsLabel: "Service complémentaire",
-    procGpsCopy: "Si vous souhaitez localiser vos véhicules en temps réel et recevoir des alertes, nos techniciens peuvent installer un boîtier Ewatrack. Si votre flotte est déjà équipée, nous vérifions la compatibilité de vos boîtiers.",
     procPhotoAlt: "Un technicien installe un boîtier GPS dans un véhicule.",
     pGoal: "Objectif",
     pFleet: "Flotte Douala",
@@ -179,13 +177,12 @@ export function getLandingData(st, setState, actions) {
     s2alert: "Retard de versement · CE 221 KD · 2 jours",
     priceTitle: "Choisissez la formule adaptée à votre flotte.",
     priceSub: "Un abonnement adapté au nombre de véhicules que vous gérez.",
-    priceBilling: "L’abonnement est réglé par prélèvement automatique et peut être résilié.",
-    priceGps: "Le boîtier GPS Ewatrack et son installation sont proposés en plus de l'abonnement.",
     periodLabel: "Période de facturation",
+    priceTier: "Nombre de véhicules",
+    priceQuote: "Sur devis",
+    priceQuoteUnit: "pour ce palier",
     recommended: "Recommandé",
     vehicles: "véhicules",
-    less: "Moins de véhicules",
-    more2: "Plus de véhicules",
     subscribe: "S'abonner",
     faqTitle: "Questions fréquentes.",
     faqMore: "Vous avez d’autres questions ?",
@@ -202,8 +199,9 @@ export function getLandingData(st, setState, actions) {
     contactDialCode: "Indicatif téléphonique",
     contactCompany: "Entreprise",
     contactFleet: "Taille de la flotte",
-    contactFleetPrompt: "Sélectionnez une taille",
+    contactFleetPrompt: "Sélectionnez la taille de votre flotte",
     contactFleetOptions: ["1 à 10 véhicules","11 à 50 véhicules","51 à 100 véhicules","Plus de 100 véhicules"],
+    contactVehicle: "Type de véhicule",
     contactCity: "Ville",
     contactMessage: "Message",
     contactOptional: "(facultatif)",
@@ -306,7 +304,8 @@ export function getLandingData(st, setState, actions) {
     featuresTitle: "Everything you need to earn more with each vehicle.",
     featureTiles: [
       {
-        title: "See every payment.",
+        title: "See every",
+        emphasis: "payment.",
         points: [
           "Log payments in cash, Orange Money or MTN MoMo.",
           "Spot late payments and shortfalls right away.",
@@ -315,7 +314,8 @@ export function getLandingData(st, setState, actions) {
         ],
       },
       {
-        title: "See the margin on each vehicle.",
+        title: "See the margin",
+        emphasis: "on each vehicle.",
         points: [
           "Subtract expenses from revenue to see the actual profit on each vehicle.",
           "Manage accounts in the same tool.",
@@ -340,7 +340,6 @@ export function getLandingData(st, setState, actions) {
       },
       {
         title: "Track vehicles with Ewatrack.",
-        label: "Optional service · GPS",
         points: [
           "Track locations and trips in real time.",
           "Get an alert when a vehicle leaves its zone or stays stopped for too long.",
@@ -370,9 +369,6 @@ export function getLandingData(st, setState, actions) {
     ebProc: "How it works",
     procTitle: "Get started with fleet management.",
     procIntro: "Set up your workspace with help from our team, then find the information you need every day in one place.",
-    procGpsTitle: "GPS tracking with Ewatrack",
-    procGpsLabel: "Optional service",
-    procGpsCopy: "If you want to see vehicle locations in real time and receive alerts, our technicians can install an Ewatrack device. If your fleet already has GPS devices, we will check whether they are compatible.",
     procPhotoAlt: "A technician installs a GPS device in a vehicle.",
     pGoal: "Target",
     pFleet: "Douala fleet",
@@ -390,13 +386,12 @@ export function getLandingData(st, setState, actions) {
     s2alert: "Late payment · CE 221 KD · 2 days",
     priceTitle: "Choose the right plan for your fleet.",
     priceSub: "A subscription based on the number of vehicles you manage.",
-    priceBilling: "Subscriptions are paid by automatic debit and can be cancelled.",
-    priceGps: "The Ewatrack GPS device and installation are available at an additional cost.",
     periodLabel: "Billing period",
+    priceTier: "Number of vehicles",
+    priceQuote: "On request",
+    priceQuoteUnit: "for this fleet size",
     recommended: "Recommended",
     vehicles: "vehicles",
-    less: "Fewer vehicles",
-    more2: "More vehicles",
     subscribe: "Subscribe",
     faqTitle: "Frequently asked questions.",
     faqMore: "Any other questions?",
@@ -413,8 +408,9 @@ export function getLandingData(st, setState, actions) {
     contactDialCode: "Country calling code",
     contactCompany: "Company",
     contactFleet: "Fleet size",
-    contactFleetPrompt: "Select a fleet size",
+    contactFleetPrompt: "Select your fleet size",
     contactFleetOptions: ["1 to 10 vehicles","11 to 50 vehicles","51 to 100 vehicles","More than 100 vehicles"],
+    contactVehicle: "Vehicle type",
     contactCity: "City",
     contactMessage: "Message",
     contactOptional: "(optional)",
@@ -493,6 +489,10 @@ export function getLandingData(st, setState, actions) {
           "Add your vehicles and drivers, then set their revenue targets. Our team guides you through the setup.",
         ],
         [
+          "Install GPS and track your vehicles.",
+          "If you opt for GPS tracking, our technicians can fit Ewatrack devices so you can locate equipped vehicles and receive alerts.",
+        ],
+        [
           "You run your fleet.",
           "See which payments came in, spot shortfalls and check each vehicle’s expenses on your computer or phone.",
         ],
@@ -501,6 +501,10 @@ export function getLandingData(st, setState, actions) {
         [
           "Vous configurez votre espace.",
           "Ajoutez vos véhicules et vos chauffeurs, puis fixez leurs objectifs de recette. Notre équipe vous accompagne à chaque étape.",
+        ],
+        [
+          "Installez le GPS et suivez vos véhicules.",
+          "Si vous choisissez le suivi GPS, nos techniciens installent les boîtiers Ewa Track. Vous localisez vos véhicules équipés et recevez des alertes.",
         ],
         [
           "Vous pilotez.",
@@ -984,49 +988,39 @@ export function getLandingData(st, setState, actions) {
         ma: "Suivez les manquements enregistrés",
         pl: "Organisez votre planning",
       };
+  const tiers = (ranges, price) => ranges.map((range) => ({ label: range + " " + veh, price }));
   const plansDef = [
     {
       name: "Essentiel",
       nameEn: "Essential",
-      from: false,
-      price: 50000,
-      tiers: ["1–5", "6–10"].map((r) => r + " " + veh),
+      tiers: tiers(["1–5", "6–10"], 50000),
       features: [F.ch, F.acc, F.pl, F.co, F.ma, F.ai],
     },
     {
       name: "Performance",
       nameEn: "Performance",
       from: true,
-      price: 150000,
       rec: true,
-      tiers: ["11–15", "16–20", "21–25", "26–30"].map((r) => r + " " + veh),
+      tiers: tiers(["11–15", "16–20", "21–25", "26–30"], 150000),
       features: [F.ch, F.im, F.acc, F.co, F.ma, F.ai],
     },
     {
       name: "Croissance",
       nameEn: "Growth",
       from: true,
-      price: 200000,
       tiers: [
-        "31–35",
-        "36–40",
-        "41–45",
-        "46–50",
-        "51–100",
-        "101–200",
-        "201–300",
-        "301–400",
-        "401–500",
-      ].map((r) => r + " " + veh),
+        ...tiers(["31–35", "36–40", "41–45", "46–50"], 200000),
+        ...tiers(["51–100", "101–200", "201–300", "301–400", "401–500"]),
+      ],
       features: [F.ch, F.im, F.acc, F.co, F.ma, F.ai],
     },
     {
       name: "Sur mesure",
       nameEn: "Custom",
-      quote: true,
-      tiers: ["501–750", "751–1 000", en ? "1,000+" : "1 000 +"].map(
-        (r) => r + " " + veh,
-      ),
+      tiers: [
+        ...tiers(["501–750", "751–1 000"]),
+        { label: en ? "1,001+ vehicles" : "1 001 véhicules et plus" },
+      ],
       features: en
         ? ["Everything in Growth", "A price set with you, based on your fleet"]
         : [
@@ -1036,36 +1030,28 @@ export function getLandingData(st, setState, actions) {
     },
   ];
   const plans = plansDef.map((pl, k) => {
-    const n = pl.tiers.length,
-      i = Math.min(st.steps[k] || 0, n - 1);
-    const setI = (j) => () => {
-      const s2 = st.steps.slice();
-      s2[k] = j;
-      setState({ steps: s2 });
-    };
+    const i = Math.min(st.steps[k] || 0, pl.tiers.length - 1);
+    const tier = pl.tiers[i];
+    const hasPrice = tier.price !== undefined;
     const name = en ? pl.nameEn : pl.name;
     return {
       name,
       rec: !!pl.rec,
       wrapCls: pl.rec ? "rd-plan-rec" : "",
       d: k * 0.12 + "s",
-      from: pl.from ? (en ? "From" : "À partir de") : "",
-      amt: pl.quote ? (en ? "Quote" : "Devis") : amt(pl.price),
-      cur: pl.quote ? "" : "XOF",
-      unit: pl.quote
-        ? en
-          ? "tailored to your fleet."
-          : "adapté à votre parc."
-        : per[3],
-      tier: pl.tiers[i],
-      dec: setI(Math.max(0, i - 1)),
-      inc: setI(Math.min(n - 1, i + 1)),
-      atMin: i === 0,
-      atMax: i === n - 1,
-      decOp: i === 0 ? 0.35 : 1,
-      incOp: i === n - 1 ? 0.35 : 1,
-      isContact: !!pl.quote,
-      cta: pl.quote ? t.ctaContact : (en ? "Choose " : "Choisir ") + name,
+      from: hasPrice && pl.from ? (en ? "From" : "À partir de") : "",
+      amt: hasPrice ? amt(tier.price) : t.priceQuote,
+      cur: hasPrice ? "XOF" : "",
+      unit: hasPrice ? per[3] : t.priceQuoteUnit,
+      tier: tier.label,
+      tierValue: String(i),
+      tierOptions: pl.tiers.map(({ label, price }, index) => ({
+        label,
+        value: String(index),
+        hint: price === undefined ? t.priceQuote : amt(price) + "\u00a0XOF",
+      })),
+      pickTier: (value) => setState({ steps: st.steps.map((step, index) => index === k ? Number(value) : step) }),
+      cta: hasPrice ? (en ? "Choose " : "Choisir ") + name : t.ctaContact,
       ctaCls: pl.rec ? "rd-btn-y" : "rd-plan-cta-n",
       shown: st.pAll ? pl.features : pl.features.slice(0, 4),
       hasMore: pl.features.length > 4,
@@ -1287,9 +1273,10 @@ export function getLandingData(st, setState, actions) {
     goPourQui: goto("pour-qui"),
     goTarifs: goto("tarifs"),
     goFaq: goto("faq"),
-    goPlanContact: (event, name) => {
+    goPlanContact: (event, plan) => {
       event.preventDefault();
-      actions.prefillContact(t.contactPlan + name + (en ? " plan." : "."));
+      const intro = t.contactPlan + plan.name + (en ? " plan." : ".");
+      actions.prefillContact(intro + " " + t.priceTier + " : " + plan.tier + ".");
       actions.navigate("contact");
     },
     goContact: (event) => {
@@ -1305,16 +1292,17 @@ export function getLandingData(st, setState, actions) {
     testiList,
 
     procSteps,
-    procSetup: st.proc === 0,
+    procSetup: pr === 0,
+    procGps: pr === 1,
     s2kpis,
     procSide,
     s2bars,
     procFleetN: "12",
     procDrvN: "10",
-    procGoal: ["24 %", "73 %"][st.proc],
-    procPaid: [fmt(28500), fmt(87500)][st.proc],
-    procRing: ["15 99", "46 99"][st.proc],
-    procBell: ["2", "15"][st.proc],
+    procGoal: pr === 2 ? "73 %" : "24 %",
+    procPaid: fmt(pr === 2 ? 87500 : 28500),
+    procRing: pr === 2 ? "46 99" : "15 99",
+    procBell: pr === 2 ? "15" : "2",
     ui,
     revRows,
     kbCols,

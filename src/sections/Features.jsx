@@ -733,7 +733,7 @@ export function Features({ c3bars, en, icAssistant, icSync, kbCols, revRows, t, 
           <h2 id="features-title" className="rd-features-title">{t.featuresTitle}</h2>
         </div>
         <div className="rd-feature-grid">
-          {t.featureTiles.map(({ title, points, description, label }, index) => (
+          {t.featureTiles.map(({ title, emphasis, points, description }, index) => (
             <article
               key={title}
               className="rd-tile rd-feature-tile"
@@ -742,8 +742,9 @@ export function Features({ c3bars, en, icAssistant, icSync, kbCols, revRows, t, 
               style={{ "--feature-span": spans[index] }}
             >
               <div className="rd-feature-copy">
-                {label && <span className="rd-feature-label">{label}</span>}
-                <h3>{title}</h3>
+                <h3 className="rd-feature-title">
+                  {title}{emphasis && <> <span>{emphasis}</span></>}
+                </h3>
                 {points && (
                   <ul className="rd-feature-checks">
                     {points.map((point) => (

@@ -68,6 +68,7 @@ export function Contact({ t, en, preset }) {
       [t.contactPhone, `+${data.get("dialCode").replace(/^\+/, "")} ${phone}`],
       [t.contactCompany, data.get("company").trim()],
       [t.contactFleet, t.contactFleetOptions[Number(data.get("fleet"))]],
+      [t.contactVehicle, data.get("vehicle").trim()],
       [t.contactCity, data.get("city").trim()],
     ];
     const message = data.get("message").trim();
@@ -139,10 +140,14 @@ export function Contact({ t, en, preset }) {
               {fleetInvalid && <p className="rd-select-error" role="alert">{t.contactFleetPrompt}.</p>}
             </fieldset>
             <label>
-              {t.contactCity} {t.contactOptional}
-              <input name="city" autoComplete="address-level2" maxLength={100} />
+              {t.contactVehicle} {t.contactOptional}
+              <input name="vehicle" maxLength={120} />
             </label>
           </div>
+          <label>
+            {t.contactCity} {t.contactOptional}
+            <input name="city" autoComplete="address-level2" maxLength={100} />
+          </label>
           <label>
             {t.contactMessage} {t.contactOptional}
             <textarea ref={messageField} name="message" rows={4} maxLength={1000} />
