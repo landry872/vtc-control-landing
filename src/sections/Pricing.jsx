@@ -199,53 +199,6 @@ export function Pricing({ goContact, goPlanContact, periods, plans, t }) {
                         paddingTop: "6px",
                       }}
                     >
-                      {pl.hasBase && (
-                        <>
-                          <div
-                            style={{
-                              display: "flex",
-                              alignItems: "center",
-                              gap: "12px",
-                              fontSize: "16px",
-                              lineHeight: "24px",
-                              color: "#334155",
-                              whiteSpace: "nowrap",
-                            }}
-                          >
-                            <span className="rd-pcheck" aria-hidden="true">
-                              <svg
-                                width="12"
-                                height="12"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                strokeWidth="3"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                              >
-                                <path d="M20 6 9 17l-5-5"></path>
-                              </svg>
-                            </span>
-                            <span>
-                              <b
-                                style={{ fontWeight: "600", color: "#0A1A38" }}
-                              >
-                                {pl.baseAmt}
-                              </b>
-                              <small
-                                style={{
-                                  fontSize: "11px",
-                                  fontWeight: "600",
-                                  color: "#64748B",
-                                }}
-                              >
-                                {"\u00a0XOF"}
-                              </small>{" "}
-                              {t.perBase}
-                            </span>
-                          </div>
-                        </>
-                      )}
                       {pl.shown.map((f, index) => (
                         <Fragment key={index}>
                           <div
@@ -308,7 +261,10 @@ export function Pricing({ goContact, goPlanContact, periods, plans, t }) {
               </Fragment>
             ))}
           </div>
-          <p className="rd-pricing-gps">{t.priceGps}</p>
+          <div className="rd-pricing-notes">
+            <p className="rd-pricing-gps">{t.priceGps}</p>
+            <p>{t.priceBilling}</p>
+          </div>
         </div>
       </section>
     </>

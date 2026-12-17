@@ -33,17 +33,17 @@ export function getLandingData(st, setState, actions) {
     audienceCards: [
       {
         title: "Entrepreneur, investisseur",
-        copy: "Vous avez quelques véhicules et vous ne pouvez pas être sur place tous les jours ? L'application mobile vous dit ce qui se passe, où que vous soyez.",
+        copy: "Même à distance, voyez ce que chaque véhicule a rapporté aujourd’hui et repérez les versements qu’il reste à encaisser.",
         points: [
           "Vos recettes du jour et ce qui reste à encaisser.",
           "Une alerte dès qu'un versement manque ou est incomplet.",
-          "La position de vos véhicules, et le blocage à distance.",
+          "Avec le suivi GPS, localisez et bloquez à distance les véhicules équipés.",
           "Le suivi des pannes et des entretiens.",
         ],
       },
       {
         title: "Entreprise de flotte",
-        copy: "Vous gérez des dizaines ou des centaines de véhicules ? La plateforme web donne à votre équipe une vue complète de la flotte, sans Excel ni relances à la main.",
+        copy: "Votre équipe voit les versements attendus sur toute la flotte et sait quels chauffeurs relancer et pour quel montant.",
         points: [
           "Un tableau de bord pour toute la flotte.",
           "Les chauffeurs à relancer et les montants encore dus.",
@@ -53,7 +53,7 @@ export function getLandingData(st, setState, actions) {
       },
       {
         title: "Et vos chauffeurs ?",
-        copy: "Avec l'application VTC Driver, vos chauffeurs savent ce qu'on attend d'eux et vous tiennent informé, sans appels.",
+        copy: "Chaque chauffeur consulte son objectif et déclare son versement dans VTC Driver. Vous pouvez le valider dans votre espace.",
         points: [
           "Leurs objectifs de recette et leur progression.",
           "La déclaration de leurs versements, validée par vous.",
@@ -69,7 +69,7 @@ export function getLandingData(st, setState, actions) {
     h1c: "chaque véhicule.",
     reelLabel: "Types de véhicules",
     heroSub:
-      "Recettes, dépenses, positions, pannes : voyez ce que chaque véhicule vous rapporte vraiment, et agissez avant de perdre de l'argent.",
+      "Suivez les versements de vos chauffeurs, les dépenses et les entretiens de votre flotte. Voyez ce que chaque véhicule vous rapporte.",
     heroProcess: "Voir comment ça marche",
     partnersTitle: "Nos clients et partenaires",
     constatTitle: "Une flotte gérée sur WhatsApp perd de l'argent sans le voir.",
@@ -104,11 +104,10 @@ export function getLandingData(st, setState, actions) {
         ],
       },
       {
-        title: "Vos véhicules, en direct.",
+        title: "Votre marge, véhicule par véhicule.",
         points: [
-          "Position et trajets en temps réel.",
-          "Alerte si un véhicule sort de sa zone ou reste trop longtemps à l'arrêt.",
-          "Alarme et blocage à distance.",
+          "Recettes moins dépenses : la rentabilité réelle de chaque véhicule.",
+          "Comptabilité intégrée.",
         ],
       },
       {
@@ -129,16 +128,18 @@ export function getLandingData(st, setState, actions) {
         ],
       },
       {
-        title: "Votre marge, véhicule par véhicule.",
+        title: "Suivez vos véhicules avec Ewatrack.",
+        label: "Service complémentaire · GPS",
         points: [
-          "Recettes moins dépenses : la rentabilité réelle de chaque véhicule.",
-          "Comptabilité intégrée.",
+          "Position et trajets en temps réel.",
+          "Alerte si un véhicule sort de sa zone ou reste trop longtemps à l'arrêt.",
+          "Alarme et blocage à distance.",
         ],
       },
       {
         title: "Yango, sans double saisie.",
         points: [
-          "Courses synchronisées.",
+          "Connectez votre compte partenaire Yango pour synchroniser vos courses.",
           "Commissions suivies.",
           "Versements rapprochés.",
         ],
@@ -156,8 +157,11 @@ export function getLandingData(st, setState, actions) {
     resTitle: "Ils pilotent leur flotte avec VTC Control.",
     portrait: "Portrait de ",
     ebProc: "Comment ça marche",
-    procTitle: "Un GPS dans vos véhicules. Toute votre gestion dans un seul outil.",
-    procIntro: "Nous équipons vos véhicules, nous configurons votre espace, vous pilotez.",
+    procTitle: "Prenez en main la gestion de votre flotte.",
+    procIntro: "Configurez votre espace avec l’aide de notre équipe, puis retrouvez au même endroit les données dont vous avez besoin au quotidien.",
+    procGpsTitle: "Suivi GPS avec Ewatrack",
+    procGpsLabel: "Service complémentaire",
+    procGpsCopy: "Si vous souhaitez localiser vos véhicules en temps réel et recevoir des alertes, nos techniciens peuvent installer un boîtier Ewatrack. Si votre flotte est déjà équipée, nous vérifions la compatibilité de vos boîtiers.",
     procPhotoAlt: "Un technicien installe un boîtier GPS dans un véhicule.",
     pGoal: "Objectif",
     pFleet: "Flotte Douala",
@@ -173,9 +177,9 @@ export function getLandingData(st, setState, actions) {
     s1tag: "Importé",
     s2head: "Tableau de bord",
     s2alert: "Retard de versement · CE 221 KD · 2 jours",
-    perBase: "de base /mois",
     priceTitle: "Choisissez la formule adaptée à votre flotte.",
-    priceSub: "Un abonnement selon le nombre de véhicules. Prélèvement automatique, résiliable.",
+    priceSub: "Un abonnement adapté au nombre de véhicules que vous gérez.",
+    priceBilling: "L’abonnement est réglé par prélèvement automatique et peut être résilié.",
     priceGps: "Le boîtier GPS Ewatrack et son installation sont proposés en plus de l'abonnement.",
     periodLabel: "Période de facturation",
     recommended: "Recommandé",
@@ -192,7 +196,7 @@ export function getLandingData(st, setState, actions) {
     helpOr: "ou par e-mail :",
     contactTitle: "Prêt à voir ce que rapporte vraiment chaque véhicule ?",
     contactIntro: "Demandez une démo : un conseiller vous montre VTC Control avec des exemples adaptés à votre flotte.",
-    contactAssurances: ["Installation du GPS par nos techniciens.","Accompagnement à la prise en main.","Une équipe basée en Côte d'Ivoire."],
+    contactAssurances: ["Accompagnement à la prise en main.", "Une équipe basée en Côte d’Ivoire.", "Installation du GPS par nos techniciens, si vous choisissez cette option."],
     contactName: "Nom complet",
     contactPhone: "Téléphone / WhatsApp",
     contactDialCode: "Indicatif téléphonique",
@@ -240,17 +244,17 @@ export function getLandingData(st, setState, actions) {
     audienceCards: [
       {
         title: "Entrepreneur, investor",
-        copy: "Do you run a few vehicles but can't be there every day? See what's happening in the mobile app, wherever you are.",
+        copy: "See what each vehicle earned today and which payments are still outstanding, wherever you are.",
         points: [
           "Today's revenue and what you still need to collect.",
           "An alert when a payment is missing or incomplete.",
-          "Vehicle locations and remote immobilisation.",
+          "With GPS tracking, locate and remotely immobilise equipped vehicles.",
           "Breakdown and maintenance tracking.",
         ],
       },
       {
         title: "Fleet company",
-        copy: "Do you manage dozens or hundreds of vehicles? The web platform gives your team a complete view of the fleet, without Excel or manual follow-ups.",
+        copy: "Your team can see expected payments across the fleet, which drivers to follow up with and how much is still due.",
         points: [
           "One dashboard for the entire fleet.",
           "Which drivers to follow up with and how much they still owe.",
@@ -260,7 +264,7 @@ export function getLandingData(st, setState, actions) {
       },
       {
         title: "What about your drivers?",
-        copy: "With the VTC Driver app, your drivers know what's expected of them and can keep you informed without calling.",
+        copy: "Drivers check their targets and report payments in VTC Driver. You can then approve those payments in your workspace.",
         points: [
           "Their revenue targets and progress.",
           "Payment reports for you to approve.",
@@ -276,7 +280,7 @@ export function getLandingData(st, setState, actions) {
     h1c: "every vehicle.",
     reelLabel: "Vehicle types",
     heroSub:
-      "Revenue, expenses, locations and breakdowns: see what each vehicle really earns and act before you lose money.",
+      "Track driver payments, fleet expenses and maintenance. See what each vehicle actually earns.",
     heroProcess: "See how it works",
     partnersTitle: "Our clients and partners",
     constatTitle: "A fleet run on WhatsApp can lose money without noticing.",
@@ -311,11 +315,10 @@ export function getLandingData(st, setState, actions) {
         ],
       },
       {
-        title: "See where your vehicles are.",
+        title: "See the margin on each vehicle.",
         points: [
-          "Track locations and trips in real time.",
-          "Get an alert when a vehicle leaves its zone or stays stopped for too long.",
-          "Trigger the alarm or immobilise a vehicle remotely.",
+          "Subtract expenses from revenue to see the actual profit on each vehicle.",
+          "Manage accounts in the same tool.",
         ],
       },
       {
@@ -336,16 +339,18 @@ export function getLandingData(st, setState, actions) {
         ],
       },
       {
-        title: "See the margin on each vehicle.",
+        title: "Track vehicles with Ewatrack.",
+        label: "Optional service · GPS",
         points: [
-          "Subtract expenses from revenue to see the actual profit on each vehicle.",
-          "Manage accounts in the same tool.",
+          "Track locations and trips in real time.",
+          "Get an alert when a vehicle leaves its zone or stays stopped for too long.",
+          "Trigger the alarm or immobilise a vehicle remotely.",
         ],
       },
       {
         title: "Sync Yango without re-entering data.",
         points: [
-          "Sync trips.",
+          "Connect your Yango partner account to sync trips.",
           "Track commissions.",
           "Reconcile payments.",
         ],
@@ -363,8 +368,11 @@ export function getLandingData(st, setState, actions) {
     resTitle: "They run their fleet with VTC Control.",
     portrait: "Portrait of ",
     ebProc: "How it works",
-    procTitle: "GPS in your vehicles. All your fleet management in one tool.",
-    procIntro: "We equip your vehicles and set up your workspace. You run your fleet.",
+    procTitle: "Get started with fleet management.",
+    procIntro: "Set up your workspace with help from our team, then find the information you need every day in one place.",
+    procGpsTitle: "GPS tracking with Ewatrack",
+    procGpsLabel: "Optional service",
+    procGpsCopy: "If you want to see vehicle locations in real time and receive alerts, our technicians can install an Ewatrack device. If your fleet already has GPS devices, we will check whether they are compatible.",
     procPhotoAlt: "A technician installs a GPS device in a vehicle.",
     pGoal: "Target",
     pFleet: "Douala fleet",
@@ -380,9 +388,9 @@ export function getLandingData(st, setState, actions) {
     s1tag: "Imported",
     s2head: "Dashboard",
     s2alert: "Late payment · CE 221 KD · 2 days",
-    perBase: "base /month",
     priceTitle: "Choose the right plan for your fleet.",
-    priceSub: "Your subscription is based on the number of vehicles. Automatic payments, cancel any time.",
+    priceSub: "A subscription based on the number of vehicles you manage.",
+    priceBilling: "Subscriptions are paid by automatic debit and can be cancelled.",
     priceGps: "The Ewatrack GPS device and installation are available at an additional cost.",
     periodLabel: "Billing period",
     recommended: "Recommended",
@@ -399,7 +407,7 @@ export function getLandingData(st, setState, actions) {
     helpOr: "or by email:",
     contactTitle: "Ready to see what each vehicle really earns?",
     contactIntro: "Request a demo. An adviser will show you VTC Control with examples tailored to your fleet.",
-    contactAssurances: ["GPS installation by our technicians.","Support to help you get started.","A team based in Côte d'Ivoire."],
+    contactAssurances: ["Support to help you get started.", "A team based in Côte d’Ivoire.", "If you choose GPS tracking, our technicians can install it."],
     contactName: "Full name",
     contactPhone: "Phone / WhatsApp",
     contactDialCode: "Country calling code",
@@ -481,30 +489,22 @@ export function getLandingData(st, setState, actions) {
   const stepsTxt = en
     ? [
         [
-          "We install your GPS.",
-          "Our technicians fit an Ewatrack device in each car, motorcycle or van, in 30 minutes to an hour per vehicle. Already fitted with GPS? We'll check whether your device is compatible.",
-        ],
-        [
-          "We set up your workspace.",
-          "We help you set up your vehicles, drivers and payment targets. You can import your Yango data.",
+          "You set up your workspace.",
+          "Add your vehicles and drivers, then set their revenue targets. Our team guides you through the setup.",
         ],
         [
           "You run your fleet.",
-          "Track revenue, vehicles and drivers in real time on your computer or phone.",
+          "See which payments came in, spot shortfalls and check each vehicle’s expenses on your computer or phone.",
         ],
       ]
     : [
         [
-          "Nous installons le GPS.",
-          "Nos techniciens posent un boîtier Ewatrack dans chaque voiture, moto ou utilitaire, en 30 minutes à 1 heure par véhicule. Vos véhicules sont déjà équipés ? Nous vérifions si votre boîtier est compatible.",
-        ],
-        [
-          "Nous configurons votre espace.",
-          "Véhicules, chauffeurs, objectifs de versement : on vous accompagne pour tout mettre en place. Vos données Yango peuvent être importées.",
+          "Vous configurez votre espace.",
+          "Ajoutez vos véhicules et vos chauffeurs, puis fixez leurs objectifs de recette. Notre équipe vous accompagne à chaque étape.",
         ],
         [
           "Vous pilotez.",
-          "Recettes, véhicules, chauffeurs : vous suivez tout en temps réel, sur ordinateur ou sur téléphone.",
+          "Vérifiez les versements reçus, repérez les écarts et consultez les dépenses de chaque véhicule sur ordinateur ou sur téléphone.",
         ],
       ];
   const pr = st.proc;
@@ -965,27 +965,24 @@ export function getLandingData(st, setState, actions) {
   const per = P[st.period];
   const amt = (n) => fmt(Math.round((n * per[2]) / 500) * 500);
   const veh = en ? "vehicles" : "véhicules";
-  const debit = en
-    ? "Auto-debit, cancel anytime"
-    : "Prélèvement auto, résiliable";
   const F = en
     ? {
-        acc: "Accounting",
-        ai: "AI assistant",
-        ch: "Expenses",
-        im: "Immobilisations",
-        co: "Contracts",
-        ma: "Breaches",
-        pl: "Planning",
+        acc: "Manage your fleet accounts in the same tool",
+        ai: "Ask the AI assistant about your fleet",
+        ch: "Track expenses by vehicle",
+        im: "See which vehicles are off the road and for how long",
+        co: "Keep track of contracts",
+        ma: "Keep track of breaches",
+        pl: "Organise your schedule",
       }
     : {
-        acc: "Comptabilité",
-        ai: "Assistant IA",
-        ch: "Charges",
-        im: "Immobilisations",
-        co: "Contrats",
-        ma: "Manquements",
-        pl: "Planning",
+        acc: "Gérez la comptabilité de votre flotte dans le même outil",
+        ai: "Interrogez l’assistant IA sur votre flotte",
+        ch: "Suivez les dépenses par véhicule",
+        im: "Voyez quels véhicules sont immobilisés et depuis quand",
+        co: "Retrouvez vos contrats",
+        ma: "Suivez les manquements enregistrés",
+        pl: "Organisez votre planning",
       };
   const plansDef = [
     {
@@ -994,8 +991,7 @@ export function getLandingData(st, setState, actions) {
       from: false,
       price: 50000,
       tiers: ["1–5", "6–10"].map((r) => r + " " + veh),
-      base: 50000,
-      features: [debit, F.acc, F.ai, F.ch, F.co, F.ma, F.pl],
+      features: [F.ch, F.acc, F.pl, F.co, F.ma, F.ai],
     },
     {
       name: "Performance",
@@ -1004,8 +1000,7 @@ export function getLandingData(st, setState, actions) {
       price: 150000,
       rec: true,
       tiers: ["11–15", "16–20", "21–25", "26–30"].map((r) => r + " " + veh),
-      base: 150000,
-      features: [debit, F.acc, F.ai, F.ch, F.im, F.co, F.ma],
+      features: [F.ch, F.im, F.acc, F.co, F.ma, F.ai],
     },
     {
       name: "Croissance",
@@ -1023,8 +1018,7 @@ export function getLandingData(st, setState, actions) {
         "301–400",
         "401–500",
       ].map((r) => r + " " + veh),
-      base: 200000,
-      features: [debit, F.acc, F.ai, F.ch, F.im, F.co, F.ma],
+      features: [F.ch, F.im, F.acc, F.co, F.ma, F.ai],
     },
     {
       name: "Sur mesure",
@@ -1073,11 +1067,8 @@ export function getLandingData(st, setState, actions) {
       isContact: !!pl.quote,
       cta: pl.quote ? t.ctaContact : (en ? "Choose " : "Choisir ") + name,
       ctaCls: pl.rec ? "rd-btn-y" : "rd-plan-cta-n",
-      features: pl.features,
-      hasBase: !!pl.base,
-      baseAmt: pl.base ? fmt(pl.base) : "",
-      shown: st.pAll ? pl.features : pl.features.slice(0, pl.base ? 3 : 4),
-      hasMore: pl.features.length > (pl.base ? 3 : 4),
+      shown: st.pAll ? pl.features : pl.features.slice(0, 4),
+      hasMore: pl.features.length > 4,
       moreExp: st.pAll ? "true" : "false",
       moreRot: st.pAll ? "180deg" : "0deg",
       moreLabel: st.pAll
@@ -1085,9 +1076,9 @@ export function getLandingData(st, setState, actions) {
           ? "See less"
           : "Voir moins"
         : en
-          ? "See all " + (pl.features.length + (pl.base ? 1 : 0)) + " features"
+          ? "See all " + pl.features.length + " features"
           : "Voir les " +
-            (pl.features.length + (pl.base ? 1 : 0)) +
+            pl.features.length +
             " avantages",
       // one toggle for every card: opening one plan opens them all
       toggleMore: () => setState({ pAll: !st.pAll }),
@@ -1103,23 +1094,19 @@ export function getLandingData(st, setState, actions) {
           ],
           [
             "What can I track with VTC Control?",
-            "Revenue and payments, expenses, vehicle locations, breakdowns, maintenance, incidents, documents and the profitability of each vehicle.",
+            "See revenue, payments and expenses, follow breakdowns and maintenance, and check how much each vehicle earns.",
           ],
           [
-            "Is GPS required?",
-            "It is recommended. The Ewatrack GPS device lets you locate your vehicles, receive alerts and immobilise them remotely.",
+            "How do I spot missing payments?",
+            "Compare the amount expected with the amount received to see what is outstanding and which drivers to follow up with.",
           ],
           [
-            "My vehicles already have GPS. Is it compatible?",
-            "We can activate tracking on a compatible device that is already installed. Contact us to check.",
+            "How do I get started?",
+            "Add your vehicles and drivers, then set their revenue targets. Our team can help you set up your workspace.",
           ],
           [
-            "How long does installation take?",
-            "Between 30 minutes and 1 hour per vehicle. Our technicians come to you, or you can visit a partner centre.",
-          ],
-          [
-            "Which vehicles can be fitted?",
-            "Cars, motorcycles, vans and trucks.",
+            "Can I connect my Yango account?",
+            "Connect your Yango partner account to sync trips, track commissions and reconcile payments.",
           ],
           [
             "Can I see the tool before buying?",
@@ -1137,6 +1124,14 @@ export function getLandingData(st, setState, actions) {
             "Which payment methods are available?",
             "Visa card and Mobile Money.",
           ],
+          [
+            "Do I need GPS to use VTC Control?",
+            "You can manage drivers, payments and expenses without GPS. The optional Ewatrack service adds live vehicle tracking, alerts and remote immobilisation for equipped vehicles.",
+          ],
+          [
+            "How do I get GPS tracking if my vehicles are already equipped or need a device?",
+            "We can check whether your existing devices are compatible. If a new device is needed, fitting takes 30 minutes to an hour per car, motorcycle, van or truck.",
+          ],
         ]
       : [
           [
@@ -1145,23 +1140,19 @@ export function getLandingData(st, setState, actions) {
           ],
           [
             "Que puis-je suivre avec VTC Control ?",
-            "Vos recettes et versements, vos dépenses, la position de vos véhicules, les pannes, entretiens et sinistres, vos documents, et la rentabilité de chaque véhicule.",
+            "Suivez vos recettes, vos versements et vos dépenses, retrouvez les pannes et les entretiens, et voyez ce que chaque véhicule vous rapporte.",
           ],
           [
-            "Le GPS est-il obligatoire ?",
-            "Il est recommandé. Le boîtier GPS Ewatrack permet de localiser vos véhicules, de recevoir des alertes et de les bloquer à distance.",
+            "Comment repérer les versements manquants ?",
+            "Comparez le montant attendu au montant encaissé pour savoir combien il reste à percevoir et quels chauffeurs relancer.",
           ],
           [
-            "Mes véhicules ont déjà un GPS. Est-ce compatible ?",
-            "Nous pouvons activer le suivi sur un boîtier compatible déjà installé. Contactez-nous pour vérifier.",
+            "Comment démarrer ?",
+            "Ajoutez vos véhicules et vos chauffeurs, puis fixez leurs objectifs de recette. Notre équipe vous accompagne dans la configuration de votre espace.",
           ],
           [
-            "Combien de temps prend l'installation ?",
-            "Entre 30 minutes et 1 heure par véhicule. Nos techniciens se déplacent, ou vous reçoivent dans un centre partenaire.",
-          ],
-          [
-            "Quels véhicules peut-on équiper ?",
-            "Voitures, motos, utilitaires et camions.",
+            "Puis-je connecter mon compte Yango ?",
+            "Reliez votre compte partenaire Yango pour synchroniser vos courses, suivre les commissions et rapprocher les versements.",
           ],
           [
             "Puis-je voir l'outil avant d'acheter ?",
@@ -1178,6 +1169,14 @@ export function getLandingData(st, setState, actions) {
           [
             "Quels sont les moyens de paiement disponibles ?",
             "Carte Visa et Mobile Money.",
+          ],
+          [
+            "Le GPS est-il nécessaire pour utiliser VTC Control ?",
+            "Vous pouvez gérer vos chauffeurs, vos versements et vos dépenses sans GPS. Le service complémentaire Ewatrack permet de localiser les véhicules équipés, de recevoir des alertes et de les bloquer à distance.",
+          ],
+          [
+            "Comment activer le suivi GPS si mes véhicules sont déjà équipés ou doivent l’être ?",
+            "Nous pouvons vérifier la compatibilité des boîtiers déjà installés. Si un nouveau boîtier est nécessaire, la pose prend de 30 minutes à 1 heure par voiture, moto, utilitaire ou camion.",
           ],
         ]
   ).map(([q, a], i) => ({ q, a, open: i === 0 }));
@@ -1306,16 +1305,16 @@ export function getLandingData(st, setState, actions) {
     testiList,
 
     procSteps,
-    proc: { s0: st.proc === 0, s1: st.proc === 1, s2: st.proc === 2 },
+    procSetup: st.proc === 0,
     s2kpis,
     procSide,
     s2bars,
-    procFleetN: ["0", "12", "12"][st.proc],
-    procDrvN: ["0", "10", "10"][st.proc],
-    procGoal: ["0 %", "24 %", "73 %"][st.proc],
-    procPaid: ["0", fmt(28500), fmt(87500)][st.proc],
-    procRing: ["0 99", "15 99", "46 99"][st.proc],
-    procBell: ["0", "2", "15"][st.proc],
+    procFleetN: "12",
+    procDrvN: "10",
+    procGoal: ["24 %", "73 %"][st.proc],
+    procPaid: [fmt(28500), fmt(87500)][st.proc],
+    procRing: ["15 99", "46 99"][st.proc],
+    procBell: ["2", "15"][st.proc],
     ui,
     revRows,
     kbCols,

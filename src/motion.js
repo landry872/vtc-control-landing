@@ -1,4 +1,4 @@
-const PROCESS_DISTANCE = 1200;
+const PROCESS_STEP_DISTANCE = 400;
 const clamp = (value) => Math.max(0, Math.min(1, value));
 
 export function createLandingMotion(page, { update }) {
@@ -6,6 +6,8 @@ export function createLandingMotion(page, { update }) {
   const process = page.querySelector(".rd-proc-sec");
   const processTrack = process.parentElement;
   const processVisual = process.querySelector("#process-visual");
+  const processSteps = process.querySelectorAll(".rd-stepper").length;
+  const processDistance = PROCESS_STEP_DISTANCE * processSteps;
   const testimonials = page.querySelector(".rd-testimonials");
   const testimonialStage = testimonials.querySelector(".rd-testimonials-stage");
   const portraits = [...testimonials.querySelectorAll(".rd-testimonial-portraits .rd-testimonial-photo")];
@@ -58,14 +60,14 @@ export function createLandingMotion(page, { update }) {
     const pinProcess = desktopMenu.matches && !media.matches;
     processTop = Math.min(0, window.innerHeight - processHeight);
     process.style.top = pinProcess ? processTop + "px" : "";
-    processTrack.style.height = pinProcess ? processHeight + PROCESS_DISTANCE + "px" : "";
+    processTrack.style.height = pinProcess ? processHeight + processDistance + "px" : "";
     for (const element of fits) {
       element.style.transform = `scale(${element.parentElement.clientWidth / Number(element.dataset.fw)})`;
     }
   }
 
   function paintProcess(selected, progress) {
-    for (let index = 0; index < 2; index++) {
+    for (let index = 0; index < processSteps - 1; index++) {
       process.style.setProperty("--pl" + index, clamp(progress - index));
     }
     if (activeProcessStep !== selected) {
@@ -123,8 +125,8 @@ export function createLandingMotion(page, { update }) {
 
     if (desktopMenu.matches) {
       const trackTop = processTrack.getBoundingClientRect().top;
-      const processProgress = clamp((processTop - trackTop) / PROCESS_DISTANCE) * 3;
-      paintProcess(Math.min(2, Math.floor(processProgress)), processProgress);
+      const processProgress = clamp((processTop - trackTop) / processDistance) * processSteps;
+      paintProcess(Math.min(processSteps - 1, Math.floor(processProgress)), processProgress);
     }
 
     paintTestimonials();
@@ -198,7 +200,7 @@ export function createLandingMotion(page, { update }) {
           window.scrollY +
           processTrack.getBoundingClientRect().top -
           processTop +
-          (PROCESS_DISTANCE * (index + 0.5)) / 3,
+          PROCESS_STEP_DISTANCE * (index + 0.5),
         behavior: "smooth",
       });
     },

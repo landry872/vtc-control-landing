@@ -6,7 +6,7 @@ export function Process({
   helloMets,
   icCar,
   icUsers,
-  proc,
+  procSetup,
   procBell,
   procDrvN,
   procFleetN,
@@ -33,7 +33,10 @@ export function Process({
           <div className="rd-wrap rd-proc">
             <div className="rd-proc-copy">
               <div className="rd-proc-heading" data-rv="">
-                <h2 id="process-title" className="rd-h2 rd-proc-title">{t.procTitle}</h2>
+                <div>
+                  <span className="rd-proc-label">{t.ebProc}</span>
+                  <h2 id="process-title" className="rd-h2 rd-proc-title">{t.procTitle}</h2>
+                </div>
                 <p>{t.procIntro}</p>
               </div>
               <div className="rd-steps" role="group" aria-label={t.ebProc}>
@@ -113,15 +116,6 @@ export function Process({
               </a>
             </div>
             <div id="process-visual" data-rv="" style={{ "--d": ".15s" }}>
-              {proc.s0 ? (
-                <img
-                  className="rd-pwin rd-proc-photo"
-                  src="/assets/installation-gps-abidjan.jpg"
-                  alt={t.procPhotoAlt}
-                  loading="lazy"
-                  decoding="async"
-                />
-              ) : (
                 <div className="rd-pwin rd-app">
                   <div className="rd-pwin-top">
                     <span
@@ -297,7 +291,7 @@ export function Process({
                       ))}
                     </div>
                     <div className="rd-pwin-main">
-                      {proc.s1 && (
+                      {procSetup && (
                         <>
                           {/* Parc › Véhicules, grid view grouped by status */}
                           <div
@@ -525,8 +519,8 @@ export function Process({
                           </div>
                         </>
                       )}
-                      {/* step 3 · dashboard, as in the real app */}
-                      {proc.s2 && (
+                      {/* step 2 · dashboard, as in the real app */}
+                      {!procSetup && (
                         <>
                           {/* Vue d'ensemble › Tableau de bord: greeting card, three money cards, last 7 days */}
                           <div
@@ -810,10 +804,21 @@ export function Process({
                     </div>
                   </div>
                 </div>
-              )}
             </div>
           </div>
         </section>
+      </div>
+      <div className="rd-section rd-proc-extra">
+        <aside className="rd-wrap" aria-labelledby="process-gps-title">
+          <div className="rd-proc-addon" data-rv="">
+            <div>
+              <span className="rd-proc-label">{t.procGpsLabel}</span>
+              <h3 id="process-gps-title">{t.procGpsTitle}</h3>
+              <p>{t.procGpsCopy}</p>
+            </div>
+            <img src="/assets/installation-gps-abidjan.jpg" alt={t.procPhotoAlt} loading="lazy" decoding="async" />
+          </div>
+        </aside>
       </div>
     </>
   );

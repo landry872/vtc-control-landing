@@ -15,8 +15,8 @@ const demo = {
     penalty: "Pénalité appliquée",
     average: "Marge moyenne de la flotte : 64 %",
     growth: "+6 pts ce mois-ci",
-    trip: "Course synchronisée · 4 500 XOF",
-    commission: "Commission suivie · 675 XOF",
+    trip: "Course importée depuis Yango",
+    payment: "Versement rapproché",
     question: "Quel véhicule m'a rapporté le moins ce mois-ci ?",
     answer: "CE 221 KD : 31 % de marge, 4 jours d'immobilisation.",
     prompts: ["Qui n'a pas versé aujourd'hui ?", "Quels entretiens arrivent cette semaine ?", "Quelle est ma recette du mois ?"],
@@ -33,8 +33,8 @@ const demo = {
     penalty: "Penalty applied",
     average: "Average fleet margin: 64%",
     growth: "+6 pts this month",
-    trip: "Trip synced · 4 500 XOF",
-    commission: "Commission tracked · 675 XOF",
+    trip: "Trip imported from Yango",
+    payment: "Payment reconciled",
     question: "Which vehicle made me the least this month?",
     answer: "CE 221 KD: 31% margin, 4 days off the road.",
     prompts: ["Who hasn't paid today?", "What servicing is due this week?", "How much have I earned this month?"],
@@ -692,7 +692,7 @@ function YangoMockup({ copy, icon }) {
       </div>
       <div className="rd-yango-events">
         <div className="rd-demo-in"><CheckIcon />{copy.trip}</div>
-        <div className="rd-demo-in"><CheckIcon />{copy.commission}</div>
+        <div className="rd-demo-in"><CheckIcon />{copy.payment}</div>
       </div>
     </div>
   );
@@ -717,14 +717,14 @@ export function Features({ c3bars, en, icAssistant, icSync, kbCols, revRows, t, 
   const copy = demo[en ? "en" : "fr"];
   const visuals = [
     <RevenueMockup revRows={revRows} t={t} ui={ui} copy={copy} />,
-    <FleetMap t={t} copy={copy} />,
+    <MarginMockup c3bars={c3bars} t={t} copy={copy} />,
     <MaintenanceMockup kbCols={kbCols} t={t} copy={copy} />,
     <GoalMockup copy={copy} />,
-    <MarginMockup c3bars={c3bars} t={t} copy={copy} />,
+    <FleetMap t={t} copy={copy} />,
     <YangoMockup copy={copy} icon={icSync} />,
     <AssistantMockup copy={copy} icon={icAssistant} />,
   ];
-  const spans = [7, 5, 6, 3, 3, 6, 6];
+  const spans = [7, 5, 5, 3, 4, 6, 6];
 
   return (
     <section id="fonctionnalites" tabIndex={-1} className="rd-section rd-features" aria-labelledby="features-title">
@@ -733,7 +733,7 @@ export function Features({ c3bars, en, icAssistant, icSync, kbCols, revRows, t, 
           <h2 id="features-title" className="rd-features-title">{t.featuresTitle}</h2>
         </div>
         <div className="rd-feature-grid">
-          {t.featureTiles.map(({ title, points, description }, index) => (
+          {t.featureTiles.map(({ title, points, description, label }, index) => (
             <article
               key={title}
               className="rd-tile rd-feature-tile"
@@ -742,6 +742,7 @@ export function Features({ c3bars, en, icAssistant, icSync, kbCols, revRows, t, 
               style={{ "--feature-span": spans[index] }}
             >
               <div className="rd-feature-copy">
+                {label && <span className="rd-feature-label">{label}</span>}
                 <h3>{title}</h3>
                 {points && (
                   <ul className="rd-feature-checks">

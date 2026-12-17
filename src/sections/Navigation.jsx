@@ -68,16 +68,16 @@ export function Navigation({
             <button
               type="button"
               className="rd-navlink"
-              onClick={goProcess}
+              onClick={goPourQui}
             >
-              {t.nav3}
+              {t.navAudience}
             </button>
             <button
               type="button"
               className="rd-navlink"
-              onClick={goPourQui}
+              onClick={goProcess}
             >
-              {t.navAudience}
+              {t.nav3}
             </button>
             <button
               type="button"
@@ -229,19 +229,6 @@ export function Navigation({
             <button
               type="button"
               className="rd-flink"
-              onClick={goProcess}
-              style={{
-                fontSize: "32px",
-                lineHeight: "40px",
-                color: "#FFFFFF",
-                borderBottom: "1px solid rgba(255, 255, 255, 0.1)",
-              }}
-            >
-              {t.nav3}
-            </button>
-            <button
-              type="button"
-              className="rd-flink"
               onClick={goPourQui}
               style={{
                 fontSize: "32px",
@@ -251,6 +238,19 @@ export function Navigation({
               }}
             >
               {t.navAudience}
+            </button>
+            <button
+              type="button"
+              className="rd-flink"
+              onClick={goProcess}
+              style={{
+                fontSize: "32px",
+                lineHeight: "40px",
+                color: "#FFFFFF",
+                borderBottom: "1px solid rgba(255, 255, 255, 0.1)",
+              }}
+            >
+              {t.nav3}
             </button>
             <button
               type="button"
