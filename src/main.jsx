@@ -123,9 +123,9 @@ function Landing() {
         <Hero {...data} />
         <Partners title={data.t.partnersTitle} />
         <Constat t={data.t} />
-        <Process {...data} />
         <Features {...data} en={state.lang === "en"} />
         <UseCases t={data.t} goContact={data.goContact} />
+        <Process {...data} />
         <Testimonials {...data} />
         <Pricing {...data} />
         <Faq {...data} />

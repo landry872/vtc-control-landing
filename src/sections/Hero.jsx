@@ -9,7 +9,7 @@ import {
   useState,
 } from "react";
 
-const stillDuration = 5000;
+const slideDuration = 4;
 const leadTypography = { fontSize: "18px", lineHeight: "28px" };
 
 function HeroBackdrop({ slide, initial, running, onProgress, onAdvance }) {
@@ -23,27 +23,30 @@ function HeroBackdrop({ slide, initial, running, onProgress, onAdvance }) {
   useEffect(() => {
     if (!running) return;
     const video = videoRef.current;
-    if (videoSrc && video) {
-      let cancelled = false;
+    let cancelled = false;
+    if (video) {
       video.play().catch((error) => {
         if (!cancelled && error.name !== "AbortError") setVideoFailed(true);
       });
-      return () => {
-        cancelled = true;
-        video.pause();
-      };
     }
 
     let frame;
-    const started = performance.now() - elapsed.current;
+    const started = performance.now() - elapsed.current * 1000;
     const tick = (now) => {
-      elapsed.current = Math.min(stillDuration, now - started);
-      onProgress(elapsed.current / stillDuration);
-      if (elapsed.current === stillDuration) onAdvance();
+      const duration = video?.duration > 0 ? Math.min(slideDuration, video.duration) : slideDuration;
+      const time = video ? video.currentTime : (now - started) / 1000;
+      if (!video) elapsed.current = time;
+      const progress = Math.min(1, time / duration);
+      onProgress(progress);
+      if (progress >= 1 || video?.ended) onAdvance();
       else frame = requestAnimationFrame(tick);
     };
     frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(frame);
+      video?.pause();
+    };
   }, [running, videoSrc, onProgress, onAdvance]);
 
   return (
@@ -58,17 +61,6 @@ function HeroBackdrop({ slide, initial, running, onProgress, onAdvance }) {
           muted
           playsInline
           preload="metadata"
-          onTimeUpdate={({ currentTarget }) => {
-            if (
-              Number.isFinite(currentTarget.duration) &&
-              currentTarget.duration > 0
-            ) {
-              onProgress(
-                Math.min(1, currentTarget.currentTime / currentTarget.duration),
-              );
-            }
-          }}
-          onEnded={onAdvance}
           onError={() => setVideoFailed(true)}
         />
       ) : (

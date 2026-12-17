@@ -1245,7 +1245,17 @@ body {
   gap: clamp(22px, 2.8vw, 40px);
 }
 
-.rd .rd-proc-title {
+.rd-proc-label,
+.rd-feature-label {
+  display: block;
+  margin-bottom: 10px;
+  color: #2554ae;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.rd-feature-label {
+  margin-bottom: -6px;
 }
 
 .rd-proc-cta {
@@ -1266,12 +1276,46 @@ body {
   bottom: calc(-1 * var(--rd-proc-step-gap));
 }
 
-.rd-pwin.rd-proc-photo {
+.rd-proc-extra {
+  padding-bottom: clamp(56px, 8vw, 112px);
+  background: #fbfaf9;
+}
+
+.rd-proc-addon {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 320px);
+  align-items: center;
+  gap: clamp(20px, 4vw, 54px);
+  padding: clamp(22px, 3vw, 42px);
+  border: 1px solid #e3eaf4;
+  border-radius: 20px;
+  background: #f4f7fc;
+}
+
+.rd-proc-addon h3 {
+  margin: 0;
+}
+
+.rd-proc-addon p {
+  margin: 12px 0 0;
+  color: #475569;
+  font-size: var(--rd-copy-size);
+  line-height: 1.6;
+}
+
+.rd-proc-addon img {
   display: block;
   width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
   object-fit: cover;
   object-position: 40% center;
-  border: 0;
+}
+
+@media (max-width: 760px) {
+  .rd-proc-addon {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 #process-visual {
@@ -1804,10 +1848,21 @@ body {
   }
 }
 
-.rd-pricing-gps {
-  margin: -20px 0 0;
+.rd-pricing-notes {
+  display: grid;
+  gap: 8px;
+  margin-top: -20px;
   color: #475569;
   text-align: center;
+}
+
+.rd-pricing-notes p {
+  margin: 0;
+}
+
+.rd-pricing-notes p:last-child {
+  font-size: var(--rd-copy-size);
+  line-height: 1.6;
 }
 
 .rd-contact {
