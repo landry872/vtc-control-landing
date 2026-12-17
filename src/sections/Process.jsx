@@ -808,7 +808,7 @@ export function Process({
           </div>
         </section>
       </div>
-      <div className="rd-proc-extra">
+      <div className="rd-section rd-proc-extra">
         <aside className="rd-wrap" aria-labelledby="process-gps-title">
           <div className="rd-proc-addon" data-rv="">
             <div>
