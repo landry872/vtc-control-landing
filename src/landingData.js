@@ -986,46 +986,25 @@ export function getLandingData(st, setState, actions) {
         ma: "Suivez les manquements enregistrés",
         pl: "Organisez votre planning",
       };
-  const tiers = (ranges, price) => ranges.map((range) => ({ label: range + " " + veh, price }));
+  const upTo = en ? "Up to" : "Jusqu’à";
+  const tiers = (limits, rate) => limits.map(limit => ({
+    label: upTo + " " + fmt(limit) + " " + veh,
+    drivers: limit * 2,
+    price: limit * rate,
+  }));
+  const advancedFeatures = [F.ch, F.im, F.acc, F.co, F.ma, F.ai];
   const plansDef = [
-    {
-      name: "Essentiel",
-      nameEn: "Essential",
-      tiers: tiers(["1–5", "6–10"], 50000),
-      features: [F.ch, F.acc, F.pl, F.co, F.ma, F.ai],
-    },
-    {
-      name: "Performance",
-      nameEn: "Performance",
-      from: true,
-      rec: true,
-      tiers: tiers(["11–15", "16–20", "21–25", "26–30"], 150000),
-      features: [F.ch, F.im, F.acc, F.co, F.ma, F.ai],
-    },
-    {
-      name: "Croissance",
-      nameEn: "Growth",
-      from: true,
+    { name: "Essentiel", nameEn: "Essential", tiers: tiers([10], 5000),
+      features: [F.ch, F.acc, F.pl, F.co, F.ma, F.ai] },
+    { name: "Performance", nameEn: "Performance", rec: true,
+      tiers: tiers([15, 20, 25, 30], 5000), features: advancedFeatures },
+    { name: "Croissance", nameEn: "Growth",
+      tiers: tiers([35, 40, 45, 50], 4000), features: advancedFeatures },
+    { name: "Élite", nameEn: "Elite",
       tiers: [
-        ...tiers(["31–35", "36–40", "41–45", "46–50"], 200000),
-        ...tiers(["51–100", "101–200", "201–300", "301–400", "401–500"]),
-      ],
-      features: [F.ch, F.im, F.acc, F.co, F.ma, F.ai],
-    },
-    {
-      name: "Sur mesure",
-      nameEn: "Custom",
-      tiers: [
-        ...tiers(["501–750", "751–1 000"]),
-        { label: en ? "1,001+ vehicles" : "1 001 véhicules et plus" },
-      ],
-      features: en
-        ? ["Everything in Growth", "A price set with you, based on your fleet"]
-        : [
-            "Tout ce que comprend Croissance",
-            "Un prix fixé avec vous, selon votre parc",
-          ],
-    },
+        ...tiers(Array.from({ length: 18 }, (_, i) => 75 + i * 25), 4000),
+        { label: en ? "501+ vehicles" : "À partir de 501 véhicules" },
+      ], features: advancedFeatures },
   ];
   const plans = plansDef.map((pl, k) => {
     const i = Math.min(st.steps[k] || 0, pl.tiers.length - 1);
@@ -1037,7 +1016,7 @@ export function getLandingData(st, setState, actions) {
       rec: !!pl.rec,
       wrapCls: pl.rec ? "rd-plan-rec" : "",
       d: k * 0.12 + "s",
-      from: hasPrice && pl.from ? (en ? "From" : "À partir de") : "",
+      from: "", capacity: tier.drivers ? upTo + " " + fmt(tier.drivers) + (en ? " drivers" : " chauffeurs") : "",
       amt: hasPrice ? amt(tier.price) : t.priceQuote,
       cur: hasPrice ? "XOF" : "",
       unit: hasPrice ? per[3] : t.priceQuoteUnit,

@@ -148,8 +148,8 @@ export function Pricing({ goPlanContact, periods, plans, t }) {
                       </div>
                     </div>
                     <div className="rd-plan-tier">
-                      <SelectField label={t.priceTier + " · " + pl.name} options={pl.tierOptions}
-                        value={pl.tierValue} onChange={pl.pickTier} />
+                      {pl.tierOptions.length === 1 ? <span>{pl.tier}</span> : <SelectField label={t.priceTier + " · " + pl.name} options={pl.tierOptions}
+                        value={pl.tierValue} onChange={pl.pickTier} />} <div className="rd-tier-capacity" aria-live="polite">{pl.capacity}</div>
                     </div>
                     <a
                       href={links.contact}
