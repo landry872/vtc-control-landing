@@ -2144,3 +2144,63 @@ body {
   from { opacity: 0; transform: translateY(5px); }
   to { opacity: 1; transform: translateY(0); }
 }
+
+.rd-product-capture {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  background: #f7f7f7;
+}
+.rd-product-compact {
+  width: auto;
+  max-width: 100%;
+  max-height: 365px;
+  margin: auto auto 0;
+  object-fit: contain;
+}
+.rd-product-icon {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  vertical-align: -.06em;
+  margin-inline-end: 8px;
+}
+.rd-finance-toggle {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 12px;
+}
+.rd-finance-toggle button {
+  border: 1px solid #62728c;
+  border-radius: 8px;
+  padding: 7px 12px;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+.rd-finance-toggle button[aria-pressed="true"] {
+  border-color: #fff;
+  background: #fff;
+  color: #102343;
+}
+.rd-finance-toggle button:focus-visible {
+  outline: 2px solid #ffc919;
+  outline-offset: 3px;
+}
+.rd-finance-capture .rd-product-capture {
+  aspect-ratio: 1.86;
+  object-fit: contain;
+}
+.rd-pwin.rd-proc-capture {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.4;
+  object-fit: contain;
+  background: #f7f7f7;
+  border: 1px solid #e2e8f0;
+}
