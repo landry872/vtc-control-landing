@@ -1,7 +1,8 @@
 import { links } from "../links.js";
 import { Fragment } from "react";
+import { SelectField } from "../SelectField.jsx";
 
-export function Pricing({ goContact, goPlanContact, periods, plans, t }) {
+export function Pricing({ goPlanContact, periods, plans, t }) {
   return (
     <>
       <section
@@ -114,6 +115,7 @@ export function Pricing({ goContact, goPlanContact, periods, plans, t }) {
                         {pl.name}
                       </h3>
                       <div
+                        aria-live="polite"
                         style={{
                           display: "flex",
                           flexDirection: "column",
@@ -145,32 +147,13 @@ export function Pricing({ goContact, goPlanContact, periods, plans, t }) {
                         </span>
                       </div>
                     </div>
-                    <div className="rd-tier">
-                      <button
-                        type="button"
-                        className="rd-step"
-                        onClick={pl.dec}
-                        disabled={pl.atMin}
-                        aria-label={t.less}
-                        style={{ opacity: pl.decOp }}
-                      >
-                        {"−"}
-                      </button>
-                      <span aria-live="polite">{pl.tier}</span>
-                      <button
-                        type="button"
-                        className="rd-step"
-                        onClick={pl.inc}
-                        disabled={pl.atMax}
-                        aria-label={t.more2}
-                        style={{ opacity: pl.incOp }}
-                      >
-                        {"+"}
-                      </button>
+                    <div className="rd-plan-tier">
+                      {pl.tierOptions.length === 1 ? <span>{pl.tier}</span> : <SelectField label={t.priceTier + " · " + pl.name} options={pl.tierOptions}
+                        value={pl.tierValue} onChange={pl.pickTier} />} <div className="rd-tier-capacity" aria-live="polite">{pl.capacity}</div>
                     </div>
                     <a
                       href={links.contact}
-                      onClick={pl.isContact ? goContact : (event) => goPlanContact(event, pl.name)}
+                      onClick={(event) => goPlanContact(event, pl)}
                       className={`rd-btn rd-plan-cta ${pl.ctaCls}`}
                     >
                       {pl.cta}
@@ -260,10 +243,6 @@ export function Pricing({ goContact, goPlanContact, periods, plans, t }) {
                 </div>
               </Fragment>
             ))}
-          </div>
-          <div className="rd-pricing-notes">
-            <p className="rd-pricing-gps">{t.priceGps}</p>
-            <p>{t.priceBilling}</p>
           </div>
         </div>
       </section>
